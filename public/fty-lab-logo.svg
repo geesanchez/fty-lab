@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield Background -->
+  <path d="M20 20 L180 20 L180 160 L100 220 L20 160 Z" fill="#000000" stroke="#B8860B" stroke-width="3"/>
+
+  <!-- FTY Text -->
+  <text x="100" y="60" text-anchor="middle" fill="#B8860B" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">FTY</text>
+
+  <!-- LAB Text -->
+  <text x="100" y="90" text-anchor="middle" fill="#B8860B" font-family="Arial Black, sans-serif" font-size="16" font-weight="900" letter-spacing="2px">- LAB -</text>
+
+  <!-- Soccer Ball -->
+  <circle cx="100" cy="140" r="35" fill="#000000" stroke="#B8860B" stroke-width="2"/>
+
+  <!-- Soccer Ball Pattern -->
+  <g fill="#B8860B">
+    <!-- Pentagon in center -->
+    <polygon points="100,115 110,125 105,138 95,138 90,125"/>
+    <!-- Surrounding hexagons (simplified) -->
+    <polygon points="85,125 90,115 95,120 90,130"/>
+    <polygon points="115,125 120,115 125,120 120,130"/>
+    <polygon points="100,165 85,160 90,150 110,150 115,160"/>
+    <polygon points="75,140 80,130 90,135 85,150"/>
+    <polygon points="125,140 120,130 130,135 125,150"/>
+  </g>
+</svg>

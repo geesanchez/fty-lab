@@ -1,0 +1,333 @@
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import Link from 'next/link';
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative bg-brand-black text-white py-24 px-4 overflow-hidden">
+        {/* Video Background */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-contain"
+            poster="/video-poster.jpg"
+          >
+            <source src="/hero-video.mp4" type="video/mp4" />
+            <source src="/hero-video.webm" type="video/webm" />
+          </video>
+        </div>
+        
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-black/85 via-brand-black/70 to-brand-black/85 z-10"></div>
+        
+        {/* Content */}
+        <div className="relative z-20 container mx-auto text-center">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in">
+            Train like a pro,<br />
+            <span className="text-brand-gold">with a pro</span>
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto animate-fade-in-delay">
+            Elite soccer training facility in Watsonville, CA
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
+            <Button
+              asChild
+              size="lg"
+              className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+            >
+              <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                Book Training
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+            >
+              <Link href="/programs">
+                View Programs
+              </Link>
+            </Button>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 mt-16 max-w-2xl mx-auto animate-fade-in-delay-3">
+            <div className="text-center transform hover:scale-110 transition-transform duration-300">
+              <div className="text-3xl font-bold text-brand-gold">Year-Round</div>
+              <div className="text-sm text-gray-300">Training</div>
+            </div>
+            <div className="text-center transform hover:scale-110 transition-transform duration-300">
+              <div className="text-3xl font-bold text-brand-gold">5-18</div>
+              <div className="text-sm text-gray-300">Age Groups</div>
+            </div>
+            <div className="text-center transform hover:scale-110 transition-transform duration-300">
+              <div className="text-3xl font-bold text-brand-gold">Pro</div>
+              <div className="text-sm text-gray-300">Level Coaching</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Why Choose FTY LAB?</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We provide elite-level training that develops technical skills, tactical understanding, and mental toughness
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-2xl">⚽</span>
+                </div>
+                <CardTitle>Professional Coaching</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Learn from current and former professional players with years of elite experience
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-2xl">👥</span>
+                </div>
+                <CardTitle>Small Group Training</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Maximum 10-15 players per session ensures personalized attention and rapid development
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-2xl">🎯</span>
+                </div>
+                <CardTitle>Technical Skills Focus</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Emphasis on ball control, passing accuracy, shooting technique, and tactical awareness
+                </CardDescription>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-2xl">🏆</span>
+                </div>
+                <CardTitle>All Skill Levels</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Programs designed for ages 5-18, from beginners to advanced competitive players
+                </CardDescription>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Programs Preview */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Our Training Programs</h2>
+            <p className="text-xl text-gray-600">
+              Choose the program that fits your schedule and goals
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <CardTitle className="text-xl">Monthly Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">$180<span className="text-lg text-gray-500">/month</span></div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-gray-600">8 sessions per month</p>
+                <p className="text-gray-600">Tuesdays & Thursdays 7-8 PM</p>
+                <p className="text-gray-600">Limited to 8 players</p>
+                <Button
+                  asChild
+                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                >
+                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                    Book Now
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 hover:border-brand-gold transition-colors relative">
+              <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
+                Most Popular
+              </Badge>
+              <CardHeader>
+                <CardTitle className="text-xl">3-Month Package</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">$540<span className="text-lg text-gray-500"> (Save $180!)</span></div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-gray-600">32 sessions total</p>
+                <p className="text-gray-600">Tuesdays & Thursdays 7-8 PM</p>
+                <p className="text-gray-600">Limited to 15 players</p>
+                <Button
+                  asChild
+                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                >
+                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                    Book Now
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 hover:border-brand-gold transition-colors">
+              <CardHeader>
+                <CardTitle className="text-xl">Private Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500">/session</span></div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-gray-600">1-on-1 personalized training</p>
+                <p className="text-gray-600">Customized programs</p>
+                <p className="text-gray-600">Flexible scheduling</p>
+                <Button
+                  asChild
+                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                >
+                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                    Book Now
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black"
+            >
+              <Link href="/programs">
+                View All Programs
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">What Players & Parents Say</h2>
+            <p className="text-xl text-gray-600">
+              Real feedback from our FTY LAB family
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="border-2">
+              <CardHeader>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">
+                    <span className="font-bold text-brand-black">JS</span>
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">John Smith</CardTitle>
+                    <CardDescription>Parent of 12-year-old player</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  "My son's ball control and confidence have improved dramatically since joining FTY LAB. The coaches really know how to develop young talent."
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2">
+              <CardHeader>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">
+                    <span className="font-bold text-brand-black">MR</span>
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">Maria Rodriguez</CardTitle>
+                    <CardDescription>16-year-old player</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  "Training at FTY LAB has taken my game to the next level. The technical drills and tactical training are exactly what I needed for high school soccer."
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2">
+              <CardHeader>
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">
+                    <span className="font-bold text-brand-black">DW</span>
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">David Wilson</CardTitle>
+                    <CardDescription>Parent of 8-year-old player</CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  "The small group sizes mean my daughter gets individual attention. She looks forward to every training session and has made great friends too."
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+
+
+      {/* Newsletter CTA */}
+      <section className="py-16 px-4 bg-brand-black text-white">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">Stay in the Game</h2>
+          <p className="text-xl mb-8 text-gray-300">
+            Get training tips, exclusive drills, and event updates delivered to your inbox
+          </p>
+          <div className="max-w-md mx-auto flex space-x-4">
+            <Input
+              type="email"
+              placeholder="Enter your email"
+              className="flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400"
+            />
+            <Button className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+              Subscribe
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

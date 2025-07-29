@@ -1,0 +1,434 @@
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+
+export default function Contact() {
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 px-4 bg-brand-black text-white">
+        <div className="container mx-auto text-center">
+          <h1 className="text-5xl font-bold mb-6">Contact Us</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Ready to start your soccer journey? Get in touch with us today to learn more about our programs or schedule a trial session.
+          </p>
+        </div>
+      </section>
+
+      {/* Contact Information & Form */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12">
+
+            {/* Contact Form */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-4">Send Us a Message</h2>
+                <p className="text-gray-600">
+                  Have questions about our programs? Want to schedule a trial session? Fill out the form below and we'll get back to you within 24 hours.
+                </p>
+              </div>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Contact Form</CardTitle>
+                  <CardDescription>
+                    We'll respond to your inquiry as soon as possible
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <form className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="firstName">First Name *</Label>
+                        <Input
+                          id="firstName"
+                          name="firstName"
+                          placeholder="Enter your first name"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="lastName">Last Name *</Label>
+                        <Input
+                          id="lastName"
+                          name="lastName"
+                          placeholder="Enter your last name"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address *</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="Enter your email address"
+                        required
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Enter your phone number"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="playerAge">Player Age (if applicable)</Label>
+                      <Input
+                        id="playerAge"
+                        name="playerAge"
+                        type="number"
+                        placeholder="Enter player's age"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="subject">Subject *</Label>
+                      <Input
+                        id="subject"
+                        name="subject"
+                        placeholder="What is your inquiry about?"
+                        required
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message">Message *</Label>
+                      <Textarea
+                        id="message"
+                        name="message"
+                        placeholder="Tell us more about your inquiry, goals, or questions..."
+                        rows={5}
+                        required
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                    >
+                      Send Message
+                    </Button>
+
+                    <p className="text-sm text-gray-500 text-center">
+                      We'll respond within 24 hours during business days
+                    </p>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Contact Information */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
+                <p className="text-gray-600">
+                  Visit our facility, give us a call, or send an email. We're here to help you achieve your soccer goals.
+                </p>
+              </div>
+
+              {/* Contact Details */}
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <span>📍</span>
+                      <span>Location</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <p className="font-semibold">121A Hall Rd</p>
+                      <p className="text-gray-600">Watsonville, CA 95076</p>
+                      <p className="text-sm text-gray-500">
+                        Professional indoor soccer training facility with ample parking
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <span>📞</span>
+                      <span>Phone</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <p className="font-semibold text-xl">(831) 359-1586</p>
+                      <p className="text-sm text-gray-500">
+                        Call or text for quick questions and program information
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <span>✉️</span>
+                      <span>Email</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <p className="font-semibold">ftylab831@gmail.com</p>
+                      <p className="text-sm text-gray-500">
+                        For detailed inquiries, program registration, and partnership opportunities
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <span>📱</span>
+                      <span>Social Media</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <a
+                        href="https://instagram.com/ftylab831"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand-gold hover:underline"
+                      >
+                        @ftylab831
+                      </a>
+                      <p className="text-sm text-gray-500">
+                        Follow us for training videos, player highlights, and facility updates
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Hours of Operation */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <span>🕒</span>
+                    <span>Hours of Operation</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="font-medium">Monday</span>
+                      <span className="text-gray-600">Closed</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Tuesday</span>
+                      <span className="text-gray-600">7:00 PM - 8:00 PM</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Wednesday</span>
+                      <span className="text-gray-600">Private Sessions</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Thursday</span>
+                      <span className="text-gray-600">7:00 PM - 10:00 PM</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Friday</span>
+                      <span className="text-gray-600">Private Sessions</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Saturday</span>
+                      <span className="text-gray-600">Camps & Events</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="font-medium">Sunday</span>
+                      <span className="text-gray-600">Camps & Events</span>
+                    </div>
+                    <div className="border-t pt-3 mt-3">
+                      <p className="text-sm text-gray-500">
+                        * Private sessions available by appointment
+                        <br />
+                        * Camp schedules vary seasonally
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quick Booking */}
+              <Card className="border-2 border-brand-gold">
+                <CardHeader>
+                  <CardTitle className="text-brand-gold">Ready to Start Training?</CardTitle>
+                  <CardDescription>
+                    Book your first session or schedule a facility tour
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Button
+                    asChild
+                    className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                  >
+                    <a href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank" rel="noopener noreferrer">
+                      Book Training Session
+                    </a>
+                  </Button>
+                  <p className="text-sm text-gray-500 text-center">
+                    New players: Ask about our trial session offer!
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Find Our Facility</h2>
+            <p className="text-xl text-gray-600">
+              Located in the heart of Watsonville with easy access and plenty of parking
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              {/* Google Map Embed */}
+              <Card className="overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="aspect-video">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3179.123456789!2d-121.7569456!3d36.9101479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s121A+Hall+Rd%2C+Watsonville%2C+CA+95076!5e0!3m2!1sen!2sus!4v1234567890"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="FTY LAB Location"
+                    ></iframe>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Directions</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <p className="font-semibold">From Highway 1 (North):</p>
+                    <p className="text-sm text-gray-600">Take Main St exit, turn left on Hall Rd. We're on the right side.</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold">From Highway 1 (South):</p>
+                    <p className="text-sm text-gray-600">Take Main St exit, turn right on Hall Rd. We're on the right side.</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold">Parking:</p>
+                    <p className="text-sm text-gray-600">Free parking available in front of the facility and adjacent lot.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Nearby Landmarks</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
+                    <span className="text-sm">Watsonville Community Hospital (0.5 mi)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
+                    <span className="text-sm">Target Watsonville (0.8 mi)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
+                    <span className="text-sm">Watsonville High School (1.2 mi)</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
+                    <span className="text-sm">Downtown Watsonville (1.5 mi)</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Quick Questions</h2>
+            <p className="text-xl text-gray-600">
+              Common questions about visiting our facility
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle>Do I need to schedule a visit?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  While training sessions require booking, you're welcome to visit during our open hours to tour the facility and speak with our staff.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Is there parking available?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Yes, we have ample free parking right in front of our facility and in the adjacent parking lot.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Can parents watch training sessions?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Absolutely! We have a comfortable viewing area where parents can watch their children train.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>How do I schedule a trial session?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Contact us by phone, email, or through our contact form. We'll help you find the best program and schedule a trial session.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
