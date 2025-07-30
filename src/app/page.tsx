@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -7,72 +9,195 @@ import Link from 'next/link';
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative bg-brand-black text-white py-24 px-4 overflow-hidden">
-        {/* Video Background */}
-        <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-contain"
-            poster="/video-poster.jpg"
-          >
-            <source src="/hero-video.mp4" type="video/mp4" />
-            <source src="/hero-video.webm" type="video/webm" />
-          </video>
-        </div>
+      <style jsx>{`
+        @keyframes slideUpOnScroll {
+          0% {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+          100% {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
         
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-black/85 via-brand-black/70 to-brand-black/85 z-10"></div>
+        .mobile-scroll-container {
+          scroll-snap-type: y mandatory;
+        }
         
-        {/* Content */}
-        <div className="relative z-20 container mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in">
-            Train like a pro,<br />
-            <span className="text-brand-gold">with a pro</span>
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto animate-fade-in-delay">
-            Elite soccer training facility in Watsonville, CA
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
-            <Button
-              asChild
-              size="lg"
-              className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
-            >
-              <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
-                Book Training
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
-            >
-              <Link href="/programs">
-                View Programs
-              </Link>
-            </Button>
-          </div>
+        .mobile-video-section {
+          scroll-snap-align: start;
+        }
+        
+        .text-overlay {
+          backdrop-filter: blur(2px);
+        }
+      `}</style>
+             {/* Hero Section */}
+       <section className="bg-brand-black text-white px-4">
+                 <div className="container mx-auto">
+           
+           {/* Mobile: Apple-style Scroll Overlay Effect - Hero Only */}
+           <div className="lg:hidden relative">
+             {/* Mobile Video Background - Contained to Hero */}
+             <div className="relative h-screen overflow-hidden">
+               <video
+                 autoPlay
+                 loop
+                 muted
+                 playsInline
+                 className="absolute inset-0 w-full h-full object-cover scale-110 animate-fade-in"
+                 poster="/video-poster.jpg"
+               >
+                 <source src="/hero-video.mp4" type="video/mp4" />
+                 <source src="/hero-video.webm" type="video/webm" />
+               </video>
+             </div>
+             
+             {/* Text Content - Half Overlays Video, Half Below */}
+             <div className="relative -mt-[90vh] z-8">
+               <div className="min-h-screen bg-gradient-to-t from-brand-black via-brand-black/95 via-30% to-transparent px-6 pt-[40vh] pb-12 text-center space-y-8">
+                 <div className="space-y-6">
+                   <h1 className="text-3xl md:text-3xl font-bold leading-tight animate-fade-in text-white">
+                     Train like a pro<br />
+                     <span className="text-brand-gold">With a pro</span>
+                   </h1>
+                   <p className="text-lg md:text-xl text-gray-300 max-w-sm mx-auto animate-fade-in-delay">
+                     Elite soccer training facility in Watsonville, CA
+                   </p>
+                 </div>
+                 
+                 <div className="flex flex-col gap-4 max-w-sm mx-auto animate-fade-in-delay-2">
+                   <Button
+                     asChild
+                     size="lg"
+                     className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                   >
+                     <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                       Book Training
+                     </Link>
+                   </Button>
+                   <Button
+                     asChild
+                     variant="outline"
+                     size="lg"
+                     className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                   >
+                     <Link href="/programs">
+                       View Programs
+                     </Link>
+                   </Button>
+                 </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 mt-16 max-w-2xl mx-auto animate-fade-in-delay-3">
-            <div className="text-center transform hover:scale-110 transition-transform duration-300">
-              <div className="text-3xl font-bold text-brand-gold">Year-Round</div>
-              <div className="text-sm text-gray-300">Training</div>
-            </div>
-            <div className="text-center transform hover:scale-110 transition-transform duration-300">
-              <div className="text-3xl font-bold text-brand-gold">5-18</div>
-              <div className="text-sm text-gray-300">Age Groups</div>
-            </div>
-            <div className="text-center transform hover:scale-110 transition-transform duration-300">
-              <div className="text-3xl font-bold text-brand-gold">Pro</div>
-              <div className="text-sm text-gray-300">Level Coaching</div>
-            </div>
-          </div>
+                 {/* Mobile Stats */}
+                 <div className="grid grid-cols-3 gap-6 pt-8 max-w-sm mx-auto animate-fade-in-delay-3">
+                   <div className="text-center">
+                     <div className="text-lg font-bold text-brand-gold">Year-Round</div>
+                     <div className="text-xs text-gray-300">Training</div>
+                   </div>
+                   <div className="text-center">
+                     <div className="text-lg font-bold text-brand-gold">5-18</div>
+                     <div className="text-xs text-gray-300">Age Groups</div>
+                   </div>
+                   <div className="text-center">
+                     <div className="text-lg font-bold text-brand-gold">Pro</div>
+                     <div className="text-xs text-gray-300">Level Coaching</div>
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+
+           {/* Desktop: Two Column Grid */}
+           <div className="hidden lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[90vh]">
+             
+             {/* Desktop Left Column - Text Content */}
+             <div className="space-y-8 py-24">
+               <div className="space-y-6">
+                 <h1 className="text-6xl xl:text-7xl font-bold leading-tight animate-fade-in">
+                   Train like a pro<br />
+                   <span className="text-brand-gold">With a pro</span>
+                 </h1>
+                 <p className="text-xl lg:text-2xl text-gray-300 animate-fade-in-delay">
+                   Elite soccer training facility in Watsonville, CA
+                 </p>
+               </div>
+               
+               <div className="flex gap-4 animate-fade-in-delay-2">
+                 <Button
+                   asChild
+                   size="lg"
+                   className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                 >
+                   <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                     Book Training
+                   </Link>
+                 </Button>
+                 <Button
+                   asChild
+                   variant="outline"
+                   size="lg"
+                   className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                 >
+                   <Link href="/programs">
+                     View Programs
+                   </Link>
+                 </Button>
+               </div>
+
+               {/* Desktop Stats */}
+               <div className="grid grid-cols-3 gap-6 pt-8 animate-fade-in-delay-3">
+                 <div className="text-left">
+                   <div className="text-3xl font-bold text-brand-gold">Year-Round</div>
+                   <div className="text-sm text-gray-300">Training</div>
+                 </div>
+                 <div className="text-left">
+                   <div className="text-3xl font-bold text-brand-gold">5-18</div>
+                   <div className="text-sm text-gray-300">Age Groups</div>
+                 </div>
+                 <div className="text-left">
+                   <div className="text-3xl font-bold text-brand-gold">Pro</div>
+                   <div className="text-sm text-gray-300">Level Coaching</div>
+                 </div>
+               </div>
+             </div>
+
+             {/* Desktop Right Column - Cinematic Video */}
+             <div className="relative w-full h-full">
+               <div className="absolute inset-0 w-full h-full">
+                 <div className="relative w-full h-full overflow-hidden">
+                   <video
+                     autoPlay
+                     loop
+                     muted
+                     playsInline
+                     className="absolute inset-0 w-full h-full object-cover scale-[1.3] animate-fade-in"
+                     poster="/video-poster.jpg"
+                   >
+                     <source src="/hero-video.mp4" type="video/mp4" />
+                     <source src="/hero-video.webm" type="video/webm" />
+                   </video>
+                   
+                   {/* Multi-layer sophisticated fade effect - Desktop only */}
+                   <div className="absolute inset-0 pointer-events-none">
+                     {/* Top and bottom fade */}
+                     <div className="absolute inset-0 bg-gradient-to-b from-brand-black via-transparent via-30% to-brand-black"></div>
+                     
+                     {/* Left edge fade for seamless blend */}
+                     <div className="absolute inset-0 bg-gradient-to-r from-brand-black/60 via-transparent via-20% to-transparent"></div>
+                     
+                     {/* Subtle vignette for cinematic effect */}
+                     <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent via-60% to-brand-black/30" 
+                          style={{
+                            background: 'radial-gradient(ellipse at center, transparent 30%, transparent 60%, rgba(0, 0, 0, 0.4) 100%)'
+                          }}></div>
+                   </div>
+                 </div>
+               </div>
+             </div>
+
+           </div>
+           
         </div>
       </section>
 
@@ -80,7 +205,7 @@ export default function HomePage() {
       <section className="py-20 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Why Choose FTY LAB?</h2>
+            <h2 className="text-4xl font-bold mb-4">Why choose FTY LAB?</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               We provide elite-level training that develops technical skills, tactical understanding, and mental toughness
             </p>

@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FTY LAB - Elite Soccer Training Facility
 
-## Getting Started
+A modern, responsive website for FTY LAB soccer training facility in Watsonville, CA, built with Next.js and featuring advanced video effects and animations.
 
-First, run the development server:
+## ✨ Key Features
 
+### 🎬 Cinematic Video Integration
+- **Desktop**: Two-column layout with dramatically zoomed video (180% scale) and sophisticated multi-layer fade effects
+- **Mobile**: Revolutionary scroll overlay effect where text content slides up over fullscreen video background
+- **Video Processing**: 10% top/bottom cropping with seamless fade-to-black transitions
+
+### 📱 Advanced Mobile Experience
+- **Scroll Overlay Effect**: Text content smoothly overlays the playing video as users scroll
+- **Fullscreen Video Background**: Immersive experience with video playing behind content
+- **Progressive Gradients**: Smooth transitions from video to text areas
+- **Responsive Design**: Perfect adaptation across all device sizes
+
+### 🎨 Visual Effects
+- **Multi-layer Fade System**: Top/bottom fades, edge blending, and radial vignette effects
+- **Smooth Animations**: CSS-powered slide-up animations with proper timing delays
+- **Backdrop Blur**: Subtle blur effects for enhanced text readability over video
+- **Brand Integration**: Consistent gold accent color throughout the experience
+
+### 💻 Technical Implementation
+- **Responsive Layout System**: Separate mobile and desktop experiences for optimal UX
+- **Video Optimization**: Multiple format support (MP4/WebM) with poster fallbacks
+- **CSS Animations**: Custom keyframe animations for smooth scroll effects
+- **Sticky Positioning**: Advanced positioning for overlay text containers
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm, yarn, pnpm, or bun
+
+### Installation
 ```bash
+# Clone the repository
+git clone [repository-url]
+cd fty-lab
+
+# Install dependencies
+npm install
+# or
+bun install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 # or
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🏗️ Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+fty-lab/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx           # Main homepage with video effects
+│   │   ├── layout.tsx         # Root layout
+│   │   ├── globals.css        # Global styles
+│   │   ├── about/             # About page
+│   │   ├── programs/          # Programs page
+│   │   └── contact/           # Contact page
+│   ├── components/
+│   │   ├── ui/                # Reusable UI components
+│   │   ├── Navigation.tsx     # Site navigation
+│   │   └── Footer.tsx         # Site footer
+│   └── lib/
+│       └── utils.ts           # Utility functions
+├── public/
+│   ├── hero-video.mp4         # Main hero video
+│   ├── hero-video.webm        # WebM video format
+│   └── video-poster.jpg       # Video poster image
+└── README.md
+```
 
-## Learn More
+## 🎥 Video Implementation Details
 
-To learn more about Next.js, take a look at the following resources:
+### Desktop Experience
+- **Layout**: Two-column grid (text left, video right)
+- **Video Scale**: 180% zoom for dramatic close-up effect
+- **Fade Effects**: 
+  - Top/bottom fade for seamless blending
+  - Left edge fade for text column integration
+  - Radial vignette for cinematic depth
+- **Positioning**: Absolute positioning with overflow hidden
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Mobile Experience  
+- **Video Background**: Fullscreen video with slight scale (110%) for subtle movement
+- **Scroll Effect**: Text container positioned with negative margin to overlay video
+- **Animation**: Custom CSS keyframes for smooth slide-up effect
+- **Gradients**: Progressive opacity gradients for natural text emergence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Design Features
 
-## Deploy on Vercel
+### Color Scheme
+- **Primary**: Brand black backgrounds
+- **Accent**: Brand gold (#[color-code]) for CTAs and highlights
+- **Text**: White primary, gray-300 secondary
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Typography
+- **Headlines**: Bold, large-scale typography (up to 7xl on desktop)
+- **Responsive**: Fluid typography scaling across device sizes
+- **Hierarchy**: Clear visual hierarchy with proper spacing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Interactive Elements
+- **Hover Effects**: Scale transforms on buttons and stats
+- **Smooth Transitions**: CSS transitions for professional feel
+- **Loading States**: Fade-in animations for content reveal
+
+## 📱 Responsive Breakpoints
+
+- **Mobile**: `< 1024px` - Stacked layout with scroll overlay
+- **Desktop**: `≥ 1024px` - Two-column grid with side-by-side content
+- **Tablet**: Intermediate scaling and spacing adjustments
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14+ (App Router)
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI primitives
+- **Typography**: Geist font family
+- **Video**: HTML5 video with multiple format support
+- **Animations**: CSS keyframes and Tailwind transforms
+
+## 🚀 Deployment
+
+The site is optimized for deployment on Vercel:
+
+```bash
+# Build for production
+npm run build
+
+# Deploy to Vercel
+vercel deploy
+```
+
+## 📄 License
+
+This project is proprietary software for FTY LAB soccer training facility.
+
+---
+
+Built with ❤️ for elite soccer training in Watsonville, CA
