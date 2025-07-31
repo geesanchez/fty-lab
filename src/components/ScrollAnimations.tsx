@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, RefObject } from 'react';
+import { useEffect, RefObject, useMemo } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion, addAnimationSupportClass, checkAnimationPerformance } from '@/lib/animation-utils';
@@ -41,6 +41,17 @@ export default function ScrollAnimations({
   contactRef,
   mapRef
 }: ScrollAnimationsProps) {
+
+  // Create a stable dependency array that only includes defined refs
+  const refs = useMemo(() => [
+    heroRef, featuresRef, programsRef, testimonialsRef, ctaRef, 
+    missionRef, coachesRef, philosophyRef, facilityRef, whyChooseRef, 
+    faqRef, contactRef, mapRef
+  ].filter(Boolean), [
+    heroRef, featuresRef, programsRef, testimonialsRef, ctaRef, 
+    missionRef, coachesRef, philosophyRef, facilityRef, whyChooseRef, 
+    faqRef, contactRef, mapRef
+  ]);
 
   useEffect(() => {
     // Add animation support classes
@@ -391,7 +402,7 @@ export default function ScrollAnimations({
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
-  }, [heroRef, featuresRef, programsRef, testimonialsRef, ctaRef, missionRef, coachesRef, philosophyRef, facilityRef, whyChooseRef, faqRef, contactRef, mapRef]);
+  }, [refs]);
 
   return null; // This component doesn't render anything visible
 } 
