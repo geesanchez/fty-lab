@@ -1,46 +1,65 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useRef } from 'react';
+import ScrollAnimations from '@/components/ScrollAnimations';
 
 export default function About() {
+  const heroRef = useRef<HTMLElement>(null);
+  const missionRef = useRef<HTMLElement>(null);
+  const coachesRef = useRef<HTMLElement>(null);
+  const philosophyRef = useRef<HTMLElement>(null);
+  const facilityRef = useRef<HTMLElement>(null);
+  const whyChooseRef = useRef<HTMLElement>(null);
+
   return (
     <div className="min-h-screen">
+      <ScrollAnimations 
+        heroRef={heroRef}
+        missionRef={missionRef}
+        coachesRef={coachesRef}
+        philosophyRef={philosophyRef}
+        facilityRef={facilityRef}
+        whyChooseRef={whyChooseRef}
+      />
       {/* Hero Section */}
-      <section className="py-20 px-4 bg-brand-black text-white">
+      <section ref={heroRef} className="py-20 px-4 bg-brand-black text-white">
         <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6">About FTY LAB</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <h1 className="text-5xl font-bold mb-6 hero-text">About FTY LAB</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text">
             More than just training - we're building the next generation of soccer players through elite coaching, proven methods, and a passion for the beautiful game.
           </p>
         </div>
       </section>
 
       {/* Our Mission */}
-      <section className="py-20 px-4">
+      <section ref={missionRef} className="py-20 px-4">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-6">Our Mission</h2>
             <div className="max-w-4xl mx-auto">
               <p className="text-xl text-gray-600 mb-8">
                 At FTY LAB, our mission is to provide elite-level soccer training that develops not just technical skills, but also tactical understanding, mental toughness, and a lifelong love for the game. We believe every player has the potential to improve, regardless of their starting level.
               </p>
               <div className="grid md:grid-cols-3 gap-8 mt-12">
-                <div className="text-center">
+                <div className="text-center mission-card apple-hover">
                   <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                     <span className="text-2xl">🎯</span>
                   </div>
                   <h3 className="text-xl font-bold mb-2">Excellence</h3>
                   <p className="text-gray-600">Pursuing the highest standards in training and player development</p>
                 </div>
-                <div className="text-center">
+                <div className="text-center mission-card apple-hover">
                   <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                     <span className="text-2xl">🤝</span>
                   </div>
                   <h3 className="text-xl font-bold mb-2">Community</h3>
                   <p className="text-gray-600">Building lasting relationships and supporting each player's journey</p>
                 </div>
-                <div className="text-center">
+                <div className="text-center mission-card apple-hover">
                   <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                     <span className="text-2xl">📈</span>
                   </div>
@@ -54,9 +73,9 @@ export default function About() {
       </section>
 
       {/* Meet the Coaches */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section ref={coachesRef} className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-4">Meet Our Elite Coaching Staff</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Learn from professional players and experienced coaches who bring international expertise and passion for developing the next generation
@@ -65,7 +84,7 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Coach Walmer Martinez */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors coach-card apple-hover">
               <CardHeader>
                 <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-3xl font-bold text-brand-black">WM</span>
@@ -94,7 +113,7 @@ export default function About() {
             </Card>
 
             {/* Coach Hugo Gonzalez */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors coach-card apple-hover">
               <CardHeader>
                 <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-3xl font-bold text-brand-black">HG</span>
@@ -123,7 +142,7 @@ export default function About() {
             </Card>
 
             {/* Coach Julio Varela */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors coach-card apple-hover">
               <CardHeader>
                 <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-3xl font-bold text-brand-black">JV</span>
@@ -152,7 +171,7 @@ export default function About() {
             </Card>
 
             {/* Coach Miguel Gonzalez */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors coach-card apple-hover">
               <CardHeader>
                 <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-3xl font-bold text-brand-black">MG</span>
@@ -181,7 +200,7 @@ export default function About() {
             </Card>
 
             {/* Coach Gabriel Sanchez */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors coach-card apple-hover">
               <CardHeader>
                 <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-3xl font-bold text-brand-black">GS</span>
@@ -213,9 +232,9 @@ export default function About() {
       </section>
 
       {/* Training Philosophy */}
-      <section className="py-20 px-4">
+      <section ref={philosophyRef} className="py-20 px-4">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-6">Our Training Philosophy</h2>
           </div>
 
@@ -237,7 +256,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-6 philosophy-card apple-hover">
               <Card className="border-2 border-brand-gold">
                 <CardHeader>
                   <CardTitle className="text-brand-gold">Our Methodology</CardTitle>
@@ -279,9 +298,9 @@ export default function About() {
       </section>
 
       {/* Facility Information */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section ref={facilityRef} className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-4">Our Facility</h2>
             <p className="text-xl text-gray-600">
               State-of-the-art indoor training facility designed for optimal player development
@@ -315,7 +334,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-4 facility-card apple-hover">
               <Card>
                 <CardHeader>
                   <CardTitle>Facility Features</CardTitle>
@@ -357,36 +376,36 @@ export default function About() {
       </section>
 
       {/* Why Choose FTY LAB */}
-      <section className="py-20 px-4">
+      <section ref={whyChooseRef} className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">Why Choose FTY LAB?</h2>
-          <p className="text-xl text-gray-600 mb-16 max-w-3xl mx-auto">
+          <h2 className="text-4xl font-bold mb-6 scroll-reveal">Why Choose FTY LAB?</h2>
+          <p className="text-xl text-gray-600 mb-16 max-w-3xl mx-auto scroll-reveal">
             We're not just another training facility. We're a community of passionate coaches and dedicated players working together to achieve soccer excellence.
           </p>
 
           <div className="grid md:grid-cols-4 gap-8">
-            <div className="text-center">
+            <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                 <span className="text-2xl">🏆</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Proven Results</h3>
               <p className="text-gray-600">500+ players trained with measurable skill improvement</p>
             </div>
-            <div className="text-center">
+            <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                 <span className="text-2xl">👨‍🏫</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Expert Coaching</h3>
               <p className="text-gray-600">Learn from current and former professional players</p>
             </div>
-            <div className="text-center">
+            <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                 <span className="text-2xl">📊</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Personalized Approach</h3>
               <p className="text-gray-600">Small groups ensure individual attention and feedback</p>
             </div>
-            <div className="text-center">
+            <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                 <span className="text-2xl">🌟</span>
               </div>
@@ -395,7 +414,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="mt-16">
+          <div className="mt-16 scroll-reveal">
             <Button
               asChild
               size="lg"

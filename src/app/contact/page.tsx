@@ -1,37 +1,52 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { useRef } from 'react';
+import ScrollAnimations from '@/components/ScrollAnimations';
 
 export default function Contact() {
+  const heroRef = useRef<HTMLElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
+  const mapRef = useRef<HTMLElement>(null);
+  const faqRef = useRef<HTMLElement>(null);
+
   return (
     <div className="min-h-screen">
+      <ScrollAnimations 
+        heroRef={heroRef}
+        contactRef={contactRef}
+        mapRef={mapRef}
+        faqRef={faqRef}
+      />
       {/* Hero Section */}
-      <section className="py-20 px-4 bg-brand-black text-white">
+      <section ref={heroRef} className="py-20 px-4 bg-brand-black text-white">
         <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6">Contact Us</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <h1 className="text-5xl font-bold mb-6 hero-text">Contact Us</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text">
             Ready to start your soccer journey? Get in touch with us today to learn more about our programs or schedule a trial session.
           </p>
         </div>
       </section>
 
       {/* Contact Information & Form */}
-      <section className="py-20 px-4">
+      <section ref={contactRef} className="py-20 px-4">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12">
 
             {/* Contact Form */}
             <div className="space-y-8">
-              <div>
+              <div className="scroll-reveal">
                 <h2 className="text-3xl font-bold mb-4">Send Us a Message</h2>
                 <p className="text-gray-600">
                   Have questions about our programs? Want to schedule a trial session? Fill out the form below and we'll get back to you within 24 hours.
                 </p>
               </div>
 
-              <Card>
+              <Card className="contact-form-card apple-hover">
                 <CardHeader>
                   <CardTitle>Contact Form</CardTitle>
                   <CardDescription>
@@ -130,7 +145,7 @@ export default function Contact() {
 
             {/* Contact Information */}
             <div className="space-y-8">
-              <div>
+              <div className="scroll-reveal">
                 <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
                 <p className="text-gray-600">
                   Visit our facility, give us a call, or send an email. We're here to help you achieve your soccer goals.
@@ -139,7 +154,7 @@ export default function Contact() {
 
               {/* Contact Details */}
               <div className="space-y-6">
-                <Card>
+                <Card className="contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📍</span>
@@ -157,7 +172,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📞</span>
@@ -174,7 +189,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>✉️</span>
@@ -191,7 +206,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📱</span>
@@ -217,7 +232,7 @@ export default function Contact() {
               </div>
 
               {/* Hours of Operation */}
-              <Card>
+              <Card className="contact-detail-card apple-hover">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
                     <span>🕒</span>
@@ -266,7 +281,7 @@ export default function Contact() {
               </Card>
 
               {/* Quick Booking */}
-              <Card className="border-2 border-brand-gold">
+              <Card className="border-2 border-brand-gold contact-detail-card apple-hover">
                 <CardHeader>
                   <CardTitle className="text-brand-gold">Ready to Start Training?</CardTitle>
                   <CardDescription>
@@ -293,9 +308,9 @@ export default function Contact() {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section ref={mapRef} className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-3xl font-bold mb-4">Find Our Facility</h2>
             <p className="text-xl text-gray-600">
               Located in the heart of Watsonville with easy access and plenty of parking
@@ -324,7 +339,7 @@ export default function Contact() {
             </div>
 
             <div className="space-y-6">
-              <Card>
+              <Card className="map-info-card apple-hover">
                 <CardHeader>
                   <CardTitle>Directions</CardTitle>
                 </CardHeader>
@@ -344,7 +359,7 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="map-info-card apple-hover">
                 <CardHeader>
                   <CardTitle>Nearby Landmarks</CardTitle>
                 </CardHeader>
@@ -373,9 +388,9 @@ export default function Contact() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 px-4">
+      <section ref={faqRef} className="py-16 px-4">
         <div className="container mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 scroll-reveal">
             <h2 className="text-3xl font-bold mb-4">Quick Questions</h2>
             <p className="text-xl text-gray-600">
               Common questions about visiting our facility
@@ -383,7 +398,7 @@ export default function Contact() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card>
+            <Card className="contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Do I need to schedule a visit?</CardTitle>
               </CardHeader>
@@ -394,7 +409,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Is there parking available?</CardTitle>
               </CardHeader>
@@ -405,7 +420,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Can parents watch training sessions?</CardTitle>
               </CardHeader>
@@ -416,7 +431,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>How do I schedule a trial session?</CardTitle>
               </CardHeader>

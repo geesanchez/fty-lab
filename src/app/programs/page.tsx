@@ -1,29 +1,44 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
+import { useRef } from 'react';
+import ScrollAnimations from '@/components/ScrollAnimations';
 
 export default function Programs() {
+  const heroRef = useRef<HTMLElement>(null);
+  const programsRef = useRef<HTMLElement>(null);
+  const faqRef = useRef<HTMLElement>(null);
+  const ctaRef = useRef<HTMLElement>(null);
+
   return (
     <div className="min-h-screen">
+      <ScrollAnimations 
+        heroRef={heroRef}
+        programsRef={programsRef}
+        faqRef={faqRef}
+        ctaRef={ctaRef}
+      />
       {/* Hero Section */}
-      <section className="py-20 px-4 bg-brand-black text-white">
+      <section ref={heroRef} className="py-20 px-4 bg-brand-black text-white">
         <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6">Training Programs</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <h1 className="text-5xl font-bold mb-6 hero-text">Training Programs</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text">
             Choose the program that fits your schedule, skill level, and goals. All programs focus on technical development and tactical understanding.
           </p>
         </div>
       </section>
 
       {/* Programs Grid */}
-      <section className="py-20 px-4">
+      <section ref={programsRef} className="py-20 px-4">
         <div className="container mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             {/* Monthly Training */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Monthly Training Membership</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$180<span className="text-lg text-gray-500">/month</span></div>
@@ -57,7 +72,7 @@ export default function Programs() {
             </Card>
 
             {/* 3-Month Package */}
-            <Card className="border-2 border-brand-gold bg-brand-black text-white hover:border-brand-gold/80 transition-colors relative">
+            <Card className="border-2 border-brand-gold bg-brand-black text-white hover:border-brand-gold/80 transition-colors relative program-card apple-hover">
               <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
                 Best Value - Save $180!
               </Badge>
@@ -94,7 +109,7 @@ export default function Programs() {
             </Card>
 
             {/* 4v4 Pickup Soccer */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">4v4 Pickup Soccer (18+)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$10<span className="text-lg text-gray-500">/session</span></div>
@@ -130,7 +145,7 @@ export default function Programs() {
 
 
             {/* Private Training 1-on-1 */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Private Training (1-on-1)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500">/session</span></div>
@@ -164,7 +179,7 @@ export default function Programs() {
             </Card>
 
             {/* Private Training Small Groups */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
+            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Private Training (Small Groups)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$40<span className="text-lg text-gray-500">/player</span></div>
@@ -202,9 +217,9 @@ export default function Programs() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-4 bg-gray-50">
+      <section ref={faqRef} className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
             <p className="text-xl text-gray-600">
               Everything you need to know about our training programs
@@ -212,7 +227,7 @@ export default function Programs() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What age groups do you train?</CardTitle>
               </CardHeader>
@@ -223,7 +238,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What should players bring to training?</CardTitle>
               </CardHeader>
@@ -234,7 +249,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Can I try a session before committing?</CardTitle>
               </CardHeader>
@@ -245,7 +260,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What if I miss a session?</CardTitle>
               </CardHeader>
@@ -256,7 +271,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Do you offer refunds?</CardTitle>
               </CardHeader>
@@ -267,7 +282,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What makes FTY LAB different?</CardTitle>
               </CardHeader>
@@ -282,13 +297,13 @@ export default function Programs() {
       </section>
 
       {/* Newsletter CTA */}
-      <section className="py-16 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center">
+      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
+        <div className="container mx-auto text-center scroll-reveal">
           <h2 className="text-3xl font-bold mb-4">Ready to Start Training?</h2>
           <p className="text-xl mb-8 text-gray-300">
             Get training tips, exclusive drills, and updates on new programs
           </p>
-          <div className="max-w-md mx-auto flex space-x-4 mb-8">
+          <div className="max-w-md mx-auto flex space-x-4 mb-8 scroll-reveal">
             <Input
               type="email"
               placeholder="Enter your email"
@@ -301,12 +316,16 @@ export default function Programs() {
           <Button
             asChild
             size="lg"
-            className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+            className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold scroll-reveal"
           >
             <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
               Book Your First Session
             </Link>
           </Button>
+          {/* Progress indicator */}
+          <div className="w-full max-w-md mx-auto mt-4 bg-gray-700 rounded-full h-1">
+            <div className="progress-bar bg-brand-gold h-1 rounded-full"></div>
+          </div>
         </div>
       </section>
     </div>
