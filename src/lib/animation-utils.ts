@@ -93,7 +93,7 @@ declare global {
   interface Window {
     gsap?: {
       ScrollTrigger?: {
-        getAll: () => any[];
+        getAll: () => Array<{ disable: () => void; enable: () => void }>;
       };
     };
   }
