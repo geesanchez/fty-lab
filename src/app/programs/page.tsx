@@ -102,7 +102,7 @@ export default function Programs() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <p className="font-semibold">Schedule:</p>
-                  <p className="text-gray-600">Thursday nights 8-10 PM</p>
+                  <p className="text-gray-600">Monday nights 8-10 PM</p>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Format:</p>
@@ -127,39 +127,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            {/* Summer Camps */}
-            <Card className="border-2 hover:border-brand-gold transition-colors">
-              <CardHeader>
-                <CardTitle className="text-2xl">Summer Camps</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">$69.99<span className="text-lg text-gray-500">/player</span></div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <p className="font-semibold">Schedule:</p>
-                  <p className="text-gray-600">Boys and Girls separate days</p>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-semibold">Duration:</p>
-                  <p className="text-gray-600">2-day camps</p>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-semibold">Age Groups:</p>
-                  <p className="text-gray-600">Ages 5-18 (split by age groups)</p>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-semibold">Focus:</p>
-                  <p className="text-gray-600">Fun-based learning, skill development, games</p>
-                </div>
-                <Button
-                  asChild
-                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
-                    Book Now
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
+
 
             {/* Private Training 1-on-1 */}
             <Card className="border-2 hover:border-brand-gold transition-colors">
@@ -199,7 +167,7 @@ export default function Programs() {
             <Card className="border-2 hover:border-brand-gold transition-colors">
               <CardHeader>
                 <CardTitle className="text-2xl">Private Training (Small Groups)</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">$25+<span className="text-lg text-gray-500">/player</span></div>
+                <div className="text-4xl font-bold text-brand-gold">$40<span className="text-lg text-gray-500">/player</span></div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -212,7 +180,7 @@ export default function Programs() {
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Group Size:</p>
-                  <p className="text-gray-600">2-6 players (price varies by group size)</p>
+                  <p className="text-gray-600">2-3 players (private training)</p>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Focus:</p>
@@ -261,7 +229,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Players should bring soccer cleats, shin guards, a water bottle, and appropriate athletic wear. We provide all training equipment including balls and cones.
+                  Players should bring soccer turf/flat shoes, shin guards, a water bottle, and appropriate athletic wear. We provide all training equipment including balls and cones.
                 </p>
               </CardContent>
             </Card>
@@ -272,7 +240,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Yes! We offer trial sessions for new players. Contact us to schedule a trial session and see if our training style is a good fit for your goals.
+                  We do not offer trial sessions before committing. We encourage you to review our programs and contact us with any questions about our training approach.
                 </p>
               </CardContent>
             </Card>
@@ -283,7 +251,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  For monthly memberships, missed sessions can be made up within the same month subject to availability. 3-month packages offer more flexibility with make-up sessions.
+                  If players miss a session, that session will count regardless. It is ultimately up to them to attend their scheduled sessions.
                 </p>
               </CardContent>
             </Card>
@@ -294,7 +262,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Refunds are available within 48 hours of purchase. After that, we offer credit for future sessions in case of injury or other circumstances.
+                  We do not offer refunds. All purchases are final once payment is processed.
                 </p>
               </CardContent>
             </Card>
