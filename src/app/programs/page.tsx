@@ -57,30 +57,30 @@ export default function Programs() {
             </Card>
 
             {/* 3-Month Package */}
-            <Card className="border-2 hover:border-brand-gold transition-colors relative">
+            <Card className="border-2 border-brand-gold bg-brand-black text-white hover:border-brand-gold/80 transition-colors relative">
               <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
                 Best Value - Save $180!
               </Badge>
               <CardHeader>
-                <CardTitle className="text-2xl">3-Month Training Package</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">$540<span className="text-lg text-gray-500"> (Get 1 FREE!)</span></div>
+                <CardTitle className="text-2xl text-white">3-Month Training Package</CardTitle>
+                <div className="text-4xl font-bold text-brand-gold">$540<span className="text-lg text-gray-300"> (Get 1 FREE!)</span></div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <p className="font-semibold">Schedule:</p>
-                  <p className="text-gray-600">Tuesdays & Thursdays 7-8 PM</p>
+                  <p className="font-semibold text-white">Schedule:</p>
+                  <p className="text-gray-300">Tuesdays & Thursdays 7-8 PM</p>
                 </div>
                 <div className="space-y-2">
-                  <p className="font-semibold">Sessions:</p>
-                  <p className="text-gray-600">32 sessions total (4 months of training)</p>
+                  <p className="font-semibold text-white">Sessions:</p>
+                  <p className="text-gray-300">32 sessions total (4 months of training)</p>
                 </div>
                 <div className="space-y-2">
-                  <p className="font-semibold">Group Size:</p>
-                  <p className="text-gray-600">Limited to 15 players</p>
+                  <p className="font-semibold text-white">Group Size:</p>
+                  <p className="text-gray-300">Limited to 15 players</p>
                 </div>
                 <div className="space-y-2">
-                  <p className="font-semibold">Focus:</p>
-                  <p className="text-gray-600">Progressive skill development, tactical awareness</p>
+                  <p className="font-semibold text-white">Focus:</p>
+                  <p className="text-gray-300">Progressive skill development, tactical awareness</p>
                 </div>
                 <Button
                   asChild
