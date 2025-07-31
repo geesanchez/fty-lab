@@ -240,7 +240,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  We do not offer trial sessions before committing. We encourage you to review our programs and contact us with any questions about our training approach.
+                  We do not offer trial sessions. We recommend reviewing our program details and contacting us with any questions about our training methodology and approach.
                 </p>
               </CardContent>
             </Card>
@@ -251,7 +251,7 @@ export default function Programs() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  If players miss a session, that session will count regardless. It is ultimately up to them to attend their scheduled sessions.
+                  Missed sessions are counted as used regardless of attendance. Players are responsible for attending their scheduled sessions.
                 </p>
               </CardContent>
             </Card>
