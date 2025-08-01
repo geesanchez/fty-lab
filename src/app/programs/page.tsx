@@ -23,12 +23,25 @@ export default function Programs() {
         ctaRef={ctaRef}
       />
       {/* Hero Section */}
-      <section ref={heroRef} className="py-20 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6 hero-text">Training Programs</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text">
+      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 overflow-hidden">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 hero-gradient">
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-gold/5 to-transparent"></div>
+        </div>
+        
+        {/* Content */}
+        <div className="container mx-auto text-center relative z-10 py-20">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-white">Training Programs</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text leading-relaxed">
             Choose the program that fits your schedule, skill level, and goals. All programs focus on technical development and tactical understanding.
           </p>
+        </div>
+        
+        {/* Bottom Wave */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" className="w-full h-20 fill-white">
+            <path d="M0,80 C360,0 1080,0 1440,80 L1440,120 L0,120 Z"></path>
+          </svg>
         </div>
       </section>
 
@@ -38,7 +51,7 @@ export default function Programs() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
             {/* Monthly Training */}
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Monthly Training Membership</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$180<span className="text-lg text-gray-500">/month</span></div>
@@ -72,7 +85,7 @@ export default function Programs() {
             </Card>
 
             {/* 3-Month Package */}
-            <Card className="border-2 border-brand-gold bg-brand-black text-white hover:border-brand-gold/80 transition-colors relative program-card apple-hover">
+            <Card className="hover-gold-border-special bg-brand-black text-white relative program-card apple-hover">
               <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
                 Best Value - Save $180!
               </Badge>
@@ -109,7 +122,7 @@ export default function Programs() {
             </Card>
 
             {/* 4v4 Pickup Soccer */}
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">4v4 Pickup Soccer (18+)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$10<span className="text-lg text-gray-500">/session</span></div>
@@ -145,7 +158,7 @@ export default function Programs() {
 
 
             {/* Private Training 1-on-1 */}
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Private Training (1-on-1)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500">/session</span></div>
@@ -179,7 +192,7 @@ export default function Programs() {
             </Card>
 
             {/* Private Training Small Groups */}
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Private Training (Small Groups)</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$40<span className="text-lg text-gray-500">/player</span></div>
@@ -227,7 +240,7 @@ export default function Programs() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What age groups do you train?</CardTitle>
               </CardHeader>
@@ -238,7 +251,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What should players bring to training?</CardTitle>
               </CardHeader>
@@ -249,7 +262,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Can I try a session before committing?</CardTitle>
               </CardHeader>
@@ -260,7 +273,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What if I miss a session?</CardTitle>
               </CardHeader>
@@ -271,7 +284,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Do you offer refunds?</CardTitle>
               </CardHeader>
@@ -282,7 +295,7 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            <Card className="faq-card apple-hover">
+            <Card className="hover-gold-border faq-card apple-hover">
               <CardHeader>
                 <CardTitle>What makes FTY LAB different?</CardTitle>
               </CardHeader>

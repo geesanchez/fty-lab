@@ -89,8 +89,8 @@ export default function ScrollAnimations({
         {
           y: 0,
           opacity: 1,
-          duration: 1,
-          stagger: 0.2,
+          duration: 0.7,
+          stagger: 0.15,
           ease: "power2.out",
           scrollTrigger: {
             trigger: heroRef.current,
@@ -111,8 +111,8 @@ export default function ScrollAnimations({
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.8,
-          stagger: 0.15,
+          duration: 0.6,
+          stagger: 0.12,
           ease: "power2.out",
           scrollTrigger: {
             trigger: featuresRef.current,
@@ -178,8 +178,8 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        stagger: 0.2,
+                  duration: 0.6,
+          stagger: 0.15,
         ease: "power2.out",
         scrollTrigger: {
           trigger: missionRef.current,
@@ -262,8 +262,8 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.7,
-        stagger: 0.1,
+                  duration: 0.5,
+          stagger: 0.08,
         ease: "power2.out",
         scrollTrigger: {
           trigger: whyChooseRef.current,
@@ -367,8 +367,8 @@ export default function ScrollAnimations({
         {
           y: 0,
           opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
+          duration: 0.5,
+          stagger: 0.08,
           ease: "power2.out",
           scrollTrigger: {
             trigger: testimonialsRef.current,

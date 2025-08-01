@@ -23,12 +23,26 @@ export default function Contact() {
         faqRef={faqRef}
       />
       {/* Hero Section */}
-      <section ref={heroRef} className="py-20 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6 hero-text">Contact Us</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text">
+      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 overflow-hidden">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 hero-gradient">
+          <div className="absolute top-20 left-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        {/* Content */}
+        <div className="container mx-auto text-center relative z-10 py-20">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-white">Contact Us</h1>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text leading-relaxed">
             Ready to start your soccer journey? Get in touch with us today to learn more about our programs or schedule a trial session.
           </p>
+        </div>
+        
+        {/* Bottom Wave */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" className="w-full h-20 fill-white">
+            <path d="M0,60 C240,20 720,20 1440,100 L1440,120 L0,120 Z"></path>
+          </svg>
         </div>
       </section>
 
@@ -46,7 +60,7 @@ export default function Contact() {
                 </p>
               </div>
 
-              <Card className="contact-form-card apple-hover">
+              <Card className="hover-gold-border contact-form-card apple-hover">
                 <CardHeader>
                   <CardTitle>Contact Form</CardTitle>
                   <CardDescription>
@@ -154,7 +168,7 @@ export default function Contact() {
 
               {/* Contact Details */}
               <div className="space-y-6">
-                <Card className="contact-detail-card apple-hover">
+                <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📍</span>
@@ -172,7 +186,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="contact-detail-card apple-hover">
+                <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📞</span>
@@ -189,7 +203,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="contact-detail-card apple-hover">
+                <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>✉️</span>
@@ -206,7 +220,7 @@ export default function Contact() {
                   </CardContent>
                 </Card>
 
-                <Card className="contact-detail-card apple-hover">
+                <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
                       <span>📱</span>
@@ -232,7 +246,7 @@ export default function Contact() {
               </div>
 
               {/* Hours of Operation */}
-              <Card className="contact-detail-card apple-hover">
+              <Card className="hover-gold-border contact-detail-card apple-hover">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
                     <span>🕒</span>
@@ -281,7 +295,7 @@ export default function Contact() {
               </Card>
 
               {/* Quick Booking */}
-              <Card className="border-2 border-brand-gold contact-detail-card apple-hover">
+              <Card className="hover-gold-border contact-detail-card apple-hover" style={{borderColor: 'hsl(var(--brand-gold))'}}>
                 <CardHeader>
                   <CardTitle className="text-brand-gold">Ready to Start Training?</CardTitle>
                   <CardDescription>
@@ -339,7 +353,7 @@ export default function Contact() {
             </div>
 
             <div className="space-y-6">
-              <Card className="map-info-card apple-hover">
+              <Card className="hover-gold-border map-info-card apple-hover">
                 <CardHeader>
                   <CardTitle>Directions</CardTitle>
                 </CardHeader>
@@ -359,7 +373,7 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <Card className="map-info-card apple-hover">
+              <Card className="hover-gold-border map-info-card apple-hover">
                 <CardHeader>
                   <CardTitle>Nearby Landmarks</CardTitle>
                 </CardHeader>
@@ -398,7 +412,7 @@ export default function Contact() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="contact-faq-card apple-hover">
+            <Card className="hover-gold-border contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Do I need to schedule a visit?</CardTitle>
               </CardHeader>
@@ -409,7 +423,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="contact-faq-card apple-hover">
+            <Card className="hover-gold-border contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Is there parking available?</CardTitle>
               </CardHeader>
@@ -420,7 +434,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="contact-faq-card apple-hover">
+            <Card className="hover-gold-border contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>Can parents watch training sessions?</CardTitle>
               </CardHeader>
@@ -431,7 +445,7 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="contact-faq-card apple-hover">
+            <Card className="hover-gold-border contact-faq-card apple-hover">
               <CardHeader>
                 <CardTitle>How do I schedule a trial session?</CardTitle>
               </CardHeader>

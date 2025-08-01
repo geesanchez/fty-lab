@@ -193,7 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section ref={featuresRef} className="py-20 px-4">
+      <section ref={featuresRef} className="py-20 px-4 section-gradient">
         <div className="container mx-auto">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-4">Why choose FTY LAB?</h2>
@@ -203,7 +203,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors feature-card apple-hover">
+            <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
                 <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl">⚽</span>
@@ -217,7 +217,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors feature-card apple-hover">
+            <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
                 <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl">👥</span>
@@ -231,7 +231,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors feature-card apple-hover">
+            <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
                 <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl">🎯</span>
@@ -245,7 +245,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors feature-card apple-hover">
+            <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
                 <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl">🏆</span>
@@ -273,7 +273,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-xl">Monthly Training</CardTitle>
                 <div className="text-3xl font-bold text-brand-gold">$180<span className="text-lg text-gray-500">/month</span></div>
@@ -293,7 +293,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 border-brand-gold bg-brand-black text-white hover:border-brand-gold/80 transition-colors relative program-card apple-hover">
+            <Card className="hover-gold-border-special bg-brand-black text-white relative program-card apple-hover">
               <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
                 Best Value - Save $180!
               </Badge>
@@ -316,7 +316,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 hover:border-brand-gold transition-colors program-card apple-hover">
+            <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-xl">Private Training</CardTitle>
                 <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500">/session</span></div>
@@ -363,7 +363,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-2 testimonial-card apple-hover">
+            <Card className="hover-gold-border testimonial-card apple-hover">
               <CardHeader>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">
@@ -382,7 +382,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 testimonial-card apple-hover">
+            <Card className="hover-gold-border testimonial-card apple-hover">
               <CardHeader>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">
@@ -401,7 +401,7 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-2 testimonial-card apple-hover">
+            <Card className="hover-gold-border testimonial-card apple-hover">
               <CardHeader>
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center">

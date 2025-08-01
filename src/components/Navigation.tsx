@@ -4,10 +4,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { usePathname } from 'next/navigation';
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,40 +27,65 @@ export default function Navigation() {
     { name: 'Contact', href: '/contact' },
   ];
 
+  // Determine if we're on a dark hero page
+  const isDarkHero = pathname !== '/';
+
   return (
     <nav
-      className="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-lg"
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-white/95 backdrop-blur-md shadow-lg py-2' 
+          : isDarkHero
+            ? 'bg-transparent py-4'
+            : 'bg-white/80 backdrop-blur-sm py-4'
+      }`}
     >
-      <div className="container mx-auto px-4 py-4">
+      <div className="container mx-auto px-6">
         <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3">
-            <div className="relative">
+          {/* Logo - No text, just the icon */}
+          <Link href="/" className="flex items-center group">
+            <div className="relative transition-transform duration-300 group-hover:scale-110">
               <Image
                 src="/ftylab-logo.png"
                 alt="FTY LAB Logo"
                 width={48}
                 height={58}
-                className="h-12 w-auto"
+                className={`transition-all duration-300 ${
+                  isScrolled ? 'h-10 w-auto' : 'h-12 w-auto'
+                }`}
               />
             </div>
-            <span className="text-2xl font-bold text-black">FTY LAB</span>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {menuItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-black hover:text-brand-gold transition-colors duration-200 font-medium text-lg"
+                className={`relative text-sm font-medium tracking-wide transition-all duration-300 ${
+                  pathname === item.href 
+                    ? 'text-brand-gold' 
+                    : isDarkHero && !isScrolled
+                      ? 'text-gray-300 hover:text-white'
+                      : 'text-gray-700 hover:text-brand-black'
+                }`}
               >
                 {item.name}
+                <span 
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-brand-gold transition-all duration-300 ${
+                    pathname === item.href ? 'w-full' : 'w-0 hover:w-full'
+                  }`}
+                />
               </Link>
             ))}
             <Button
               asChild
-              className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+              className={`font-medium px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 ${
+                isDarkHero && !isScrolled
+                  ? 'bg-brand-gold hover:bg-white text-brand-black hover:text-brand-black'
+                  : 'bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white'
+              }`}
             >
               <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
                 Book Training
@@ -68,7 +95,11 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-black"
+            className={`md:hidden p-2 transition-colors duration-300 ${
+              isDarkHero && !isScrolled
+                ? 'text-gray-300 hover:text-white'
+                : 'text-gray-700 hover:text-brand-black'
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <svg
@@ -96,31 +127,43 @@ export default function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-gray-300">
-            <div className="flex flex-col space-y-4 pt-4">
+        {/* Mobile Menu - Slide down animation */}
+        <div 
+          className={`md:hidden overflow-hidden transition-all duration-300 ${
+            isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className={`py-4 border-t ${
+            isDarkHero && !isScrolled ? 'border-gray-700' : 'border-gray-200'
+          }`}>
+            <div className="flex flex-col space-y-4">
               {menuItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-black hover:text-brand-gold transition-colors duration-200 font-medium"
+                  className={`px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                    pathname === item.href 
+                      ? 'text-brand-gold bg-gray-50 rounded-lg' 
+                      : 'text-gray-700 hover:text-brand-black hover:bg-gray-50 rounded-lg'
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
                 </Link>
               ))}
-              <Button
-                asChild
-                className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold w-fit"
-              >
-                <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
-                  Book Training
-                </Link>
-              </Button>
+              <div className="px-4 pt-2">
+                <Button
+                  asChild
+                  className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300"
+                >
+                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                    Book Training
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
