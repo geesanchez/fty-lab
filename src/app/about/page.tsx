@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useRef } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function About() {
   const heroRef = useRef<HTMLElement>(null);
@@ -32,8 +33,8 @@ export default function About() {
         
         {/* Content */}
         <div className="container mx-auto text-center relative z-10 py-20">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-white">About FTY LAB</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text leading-relaxed">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">About FTY LAB</h1>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto hero-text leading-relaxed">
             More than just training - we're building the next generation of soccer players through elite coaching, proven methods, and a passion for the beautiful game.
           </p>
         </div>
@@ -400,7 +401,7 @@ export default function About() {
                 <span className="text-2xl">🏆</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Proven Results</h3>
-              <p className="text-gray-600">500+ players trained with measurable skill improvement</p>
+              <p className="text-gray-600">Over 100+ players trained with measurable skill improvement</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
@@ -436,6 +437,17 @@ export default function About() {
               </Link>
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter CTA */}
+      <section className="py-16 px-4 bg-brand-black text-white">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">Stay Connected</h2>
+          <p className="text-xl mb-8 text-gray-300">
+            Get training tips, exclusive drills, and event updates delivered to your inbox
+          </p>
+          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
         </div>
       </section>
     </div>

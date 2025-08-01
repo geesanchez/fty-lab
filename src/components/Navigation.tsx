@@ -35,9 +35,7 @@ export default function Navigation() {
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled 
           ? 'bg-white/95 backdrop-blur-md shadow-lg py-2' 
-          : isDarkHero
-            ? 'bg-transparent py-4'
-            : 'bg-white/80 backdrop-blur-sm py-4'
+          : 'bg-white/95 backdrop-blur-md shadow-md py-4'
       }`}
     >
       <div className="container mx-auto px-6">
@@ -66,9 +64,7 @@ export default function Navigation() {
                 className={`relative text-sm font-medium tracking-wide transition-all duration-300 ${
                   pathname === item.href 
                     ? 'text-brand-gold' 
-                    : isDarkHero && !isScrolled
-                      ? 'text-gray-300 hover:text-white'
-                      : 'text-gray-700 hover:text-brand-black'
+                    : 'text-gray-700 hover:text-brand-black'
                 }`}
               >
                 {item.name}
@@ -81,11 +77,7 @@ export default function Navigation() {
             ))}
             <Button
               asChild
-              className={`font-medium px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 ${
-                isDarkHero && !isScrolled
-                  ? 'bg-brand-gold hover:bg-white text-brand-black hover:text-brand-black'
-                  : 'bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white'
-              }`}
+              className="font-medium px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white"
             >
               <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
                 Book Training
@@ -95,11 +87,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className={`md:hidden p-2 transition-colors duration-300 ${
-              isDarkHero && !isScrolled
-                ? 'text-gray-300 hover:text-white'
-                : 'text-gray-700 hover:text-brand-black'
-            }`}
+            className="md:hidden p-2 transition-colors duration-300 text-gray-700 hover:text-brand-black"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <svg

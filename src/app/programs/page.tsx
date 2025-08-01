@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { useRef } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function Programs() {
   const heroRef = useRef<HTMLElement>(null);
@@ -31,8 +32,8 @@ export default function Programs() {
         
         {/* Content */}
         <div className="container mx-auto text-center relative z-10 py-20">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-white">Training Programs</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text leading-relaxed">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">Training Programs</h1>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto hero-text leading-relaxed">
             Choose the program that fits your schedule, skill level, and goals. All programs focus on technical development and tactical understanding.
           </p>
         </div>
@@ -67,7 +68,7 @@ export default function Programs() {
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Group Size:</p>
-                  <p className="text-gray-600">Limited to 8 players</p>
+                  <p className="text-gray-600">15-20 people</p>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Focus:</p>
@@ -104,7 +105,7 @@ export default function Programs() {
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold text-white">Group Size:</p>
-                  <p className="text-gray-300">Limited to 15 players</p>
+                  <p className="text-gray-300">15-20 people</p>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold text-white">Focus:</p>
@@ -229,8 +230,69 @@ export default function Programs() {
         </div>
       </section>
 
+      {/* Hours of Operation */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16 scroll-reveal">
+            <h2 className="text-4xl font-bold mb-4">Hours of Operation</h2>
+            <p className="text-xl text-gray-600">
+              Plan your training schedule around our facility hours
+            </p>
+          </div>
+
+          <div className="max-w-2xl mx-auto">
+            <Card className="hover-gold-border hours-card apple-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center justify-center space-x-2">
+                  <span>🕒</span>
+                  <span>Hours of Operation</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 gap-3">
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Monday:</span>
+                    <span className="text-gray-600">7am-9pm</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Tuesday:</span>
+                    <span className="text-gray-600">7am-9pm</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Wednesday:</span>
+                    <span className="text-gray-600">7am-9pm</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Thursday:</span>
+                    <span className="text-gray-600">7am-9pm</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Friday:</span>
+                    <span className="text-gray-600">Private Sessions</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
+                    <span className="font-semibold">Saturday:</span>
+                    <span className="text-gray-600">Camps & Events</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2">
+                    <span className="font-semibold">Sunday:</span>
+                    <span className="text-gray-600">Camps & Events</span>
+                  </div>
+                </div>
+                <div className="mt-6 pt-4 border-t border-gray-100">
+                  <p className="text-sm text-gray-500 text-center">
+                    * Private sessions available by appointment<br />
+                    * Camp schedules vary seasonally
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
-      <section ref={faqRef} className="py-20 px-4 bg-gray-50">
+      <section ref={faqRef} className="py-20 px-4 bg-white">
         <div className="container mx-auto">
           <div className="text-center mb-16 scroll-reveal">
             <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
@@ -309,36 +371,16 @@ export default function Programs() {
         </div>
       </section>
 
+
+
       {/* Newsletter CTA */}
-      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center scroll-reveal">
+      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white -mx-4 mt-20">
+        <div className="container mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to Start Training?</h2>
           <p className="text-xl mb-8 text-gray-300">
             Get training tips, exclusive drills, and updates on new programs
           </p>
-          <div className="max-w-md mx-auto flex space-x-4 mb-8 scroll-reveal">
-            <Input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400"
-            />
-            <Button className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-              Subscribe
-            </Button>
-          </div>
-          <Button
-            asChild
-            size="lg"
-            className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold scroll-reveal"
-          >
-            <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
-              Book Your First Session
-            </Link>
-          </Button>
-          {/* Progress indicator */}
-          <div className="w-full max-w-md mx-auto mt-4 bg-gray-700 rounded-full h-1">
-            <div className="progress-bar bg-brand-gold h-1 rounded-full"></div>
-          </div>
+          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
         </div>
       </section>
     </div>

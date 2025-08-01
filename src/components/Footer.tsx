@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function Footer() {
   return (
@@ -81,22 +80,7 @@ export default function Footer() {
             {/* Newsletter Signup */}
             <div className="space-y-3">
               <p className="text-sm font-medium">Get training tips and updates!</p>
-              <div className="flex space-x-2">
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400"
-                />
-                <Button
-                  size="sm"
-                  className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                >
-                  Subscribe
-                </Button>
-              </div>
-              <p className="text-xs text-gray-400">
-                Get training tips, exclusive drills, and event updates!
-              </p>
+              <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
             </div>
           </div>
         </div>

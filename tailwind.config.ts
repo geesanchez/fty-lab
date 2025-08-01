@@ -25,14 +25,14 @@ const config: Config = {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         glow: {
-          '0%': { textShadow: '0 0 5px hsl(51, 100%, 50%), 0 0 10px hsl(51, 100%, 50%)' },
-          '100%': { textShadow: '0 0 10px hsl(51, 100%, 50%), 0 0 20px hsl(51, 100%, 50%), 0 0 30px hsl(51, 100%, 50%)' },
+          '0%': { textShadow: '0 0 5px #B8860B, 0 0 10px #B8860B' },
+          '100%': { textShadow: '0 0 10px #B8860B, 0 0 20px #B8860B, 0 0 30px #B8860B' },
         },
       },
       colors: {
         'brand': {
           black: 'hsl(0, 0%, 0%)',
-          gold: 'hsl(51, 100%, 50%)', // #FFD700 - Bright gold
+          gold: '#B8860B', // Dark goldenrod from logo
           white: 'hsl(0, 0%, 100%)',
           gray: 'hsl(0, 0%, 20%)',
         },

@@ -64,10 +64,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="smooth-scroll">
-      <body className={inter.className}>
+      <body className={`${inter.className} bg-brand-black`}>
         <GoogleAnalytics />
         <Navigation />
-        <main className="pt-20">
+        <main className="pt-20 bg-white">
           {children}
         </main>
         <Footer />

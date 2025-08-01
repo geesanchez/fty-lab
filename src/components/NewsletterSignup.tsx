@@ -1,0 +1,78 @@
+'use client';
+
+import { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+
+interface NewsletterSignupProps {
+  substackUrl?: string;
+  darkMode?: boolean;
+}
+
+export default function NewsletterSignup({ 
+  substackUrl = 'sanchez27gs', // Your actual Substack subdomain
+  darkMode = true 
+}: NewsletterSignupProps) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus('loading');
+
+    // Open Substack in new tab with email pre-filled
+    const substackSignupUrl = `https://${substackUrl}.substack.com/?utm_source=ftylab-website&email=${encodeURIComponent(email)}`;
+    window.open(substackSignupUrl, '_blank');
+    
+    // Show success message
+    setStatus('success');
+    setEmail('');
+    
+    // Reset after 3 seconds
+    setTimeout(() => setStatus('idle'), 3000);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col space-y-4">
+      <div className="flex space-x-4">
+        <Input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          required
+          disabled={status === 'loading'}
+          className={darkMode 
+            ? "flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400" 
+            : "flex-1"
+          }
+        />
+        <Button 
+          type="submit" 
+          disabled={status === 'loading'}
+          className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+        >
+          {status === 'loading' ? 'Opening...' : 'Subscribe'}
+        </Button>
+      </div>
+      
+      {status === 'success' ? (
+        <p className="text-sm text-green-500">
+          ✓ Redirecting to Substack to complete your subscription...
+        </p>
+      ) : (
+        <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+          <span className="inline-flex items-center">
+            Subscribe with 
+            <svg className="ml-1 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM12 16.918L3.46 22.29V10.812h17.08v11.478L12 16.918z"/>
+            </svg>
+            <span className="ml-1 font-medium">Substack</span>
+          </span>
+          <span className="mx-2">•</span>
+          No spam, unsubscribe anytime
+        </p>
+      )}
+    </form>
+  );
+}

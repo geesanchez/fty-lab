@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useRef } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function Contact() {
   const heroRef = useRef<HTMLElement>(null);
@@ -32,9 +33,9 @@ export default function Contact() {
         
         {/* Content */}
         <div className="container mx-auto text-center relative z-10 py-20">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-white">Contact Us</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto hero-text leading-relaxed">
-            Ready to start your soccer journey? Get in touch with us today to learn more about our programs or schedule a trial session.
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">Contact Us</h1>
+          <p className="text-xl text-gray-700 max-w-3xl mx-auto hero-text leading-relaxed">
+            Ready to start your soccer journey? Get in touch with us today to learn more about our programs.
           </p>
         </div>
         
@@ -56,7 +57,7 @@ export default function Contact() {
               <div className="scroll-reveal">
                 <h2 className="text-3xl font-bold mb-4">Send Us a Message</h2>
                 <p className="text-gray-600">
-                  Have questions about our programs? Want to schedule a trial session? Fill out the form below and we'll get back to you within 24 hours.
+                  Have questions about our programs? Fill out the form below and we'll get back to you within 24 hours.
                 </p>
               </div>
 
@@ -245,54 +246,7 @@ export default function Contact() {
                 </Card>
               </div>
 
-              {/* Hours of Operation */}
-              <Card className="hover-gold-border contact-detail-card apple-hover">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <span>🕒</span>
-                    <span>Hours of Operation</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-medium">Monday</span>
-                      <span className="text-gray-600">Closed</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Tuesday</span>
-                      <span className="text-gray-600">7:00 PM - 8:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Wednesday</span>
-                      <span className="text-gray-600">Private Sessions</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Thursday</span>
-                      <span className="text-gray-600">7:00 PM - 10:00 PM</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Friday</span>
-                      <span className="text-gray-600">Private Sessions</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Saturday</span>
-                      <span className="text-gray-600">Camps & Events</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-medium">Sunday</span>
-                      <span className="text-gray-600">Camps & Events</span>
-                    </div>
-                    <div className="border-t pt-3 mt-3">
-                      <p className="text-sm text-gray-500">
-                        * Private sessions available by appointment
-                        <br />
-                        * Camp schedules vary seasonally
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+
 
               {/* Quick Booking */}
               <Card className="hover-gold-border contact-detail-card apple-hover" style={{borderColor: 'hsl(var(--brand-gold))'}}>
@@ -312,7 +266,7 @@ export default function Contact() {
                     </a>
                   </Button>
                   <p className="text-sm text-gray-500 text-center">
-                    New players: Ask about our trial session offer!
+                    Ready to start your soccer journey!
                   </p>
                 </CardContent>
               </Card>
@@ -447,15 +401,26 @@ export default function Contact() {
 
             <Card className="hover-gold-border contact-faq-card apple-hover">
               <CardHeader>
-                <CardTitle>How do I schedule a trial session?</CardTitle>
+                <CardTitle>What should I bring to my first session?</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">
-                  Contact us by phone, email, or through our contact form. We'll help you find the best program and schedule a trial session.
+                  Bring soccer turf/flat shoes, shin guards, a water bottle, and comfortable athletic wear. We provide all training equipment including balls, cones, and other training materials.
                 </p>
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter CTA */}
+      <section className="py-16 px-4 bg-brand-black text-white">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">Don't Miss Out</h2>
+          <p className="text-xl mb-8 text-gray-300">
+            Stay updated with training tips, event announcements, and exclusive content
+          </p>
+          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
         </div>
       </section>
     </div>

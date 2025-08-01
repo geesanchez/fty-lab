@@ -3,10 +3,10 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
+import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function HomePage() {
   const heroRef = useRef<HTMLElement>(null);
@@ -281,7 +281,7 @@ export default function HomePage() {
               <CardContent className="space-y-3">
                 <p className="text-gray-600">8 sessions per month</p>
                 <p className="text-gray-600">Tuesdays & Thursdays 7-8 PM</p>
-                <p className="text-gray-600">Limited to 8 players</p>
+                                  <p className="text-gray-600">15-20 people</p>
                 <Button
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
@@ -432,15 +432,8 @@ export default function HomePage() {
           <p className="text-xl mb-8 text-gray-300">
             Get training tips, exclusive drills, and event updates delivered to your inbox
           </p>
-          <div className="max-w-md mx-auto flex space-x-4 scroll-reveal">
-            <Input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400"
-            />
-            <Button className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-              Subscribe
-            </Button>
+          <div className="scroll-reveal">
+            <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
           </div>
           {/* Progress indicator */}
           <div className="w-full max-w-md mx-auto mt-4 bg-gray-700 rounded-full h-1">
