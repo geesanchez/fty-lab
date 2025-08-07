@@ -27,7 +27,7 @@ export default function About() {
         whyChooseRef={whyChooseRef}
       />
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 pt-4 lg:pt-0 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 overflow-hidden">
         {/* Gradient Background */}
         <div className="absolute inset-0 hero-gradient"></div>
         
