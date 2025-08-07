@@ -402,7 +402,21 @@ export default function ScrollAnimations({
     return () => {
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
-  }, [refs]);
+  }, [
+    heroRef,
+    featuresRef,
+    programsRef,
+    testimonialsRef,
+    ctaRef,
+    missionRef,
+    coachesRef,
+    philosophyRef,
+    facilityRef,
+    whyChooseRef,
+    faqRef,
+    contactRef,
+    mapRef,
+  ]);
 
   return null; // This component doesn't render anything visible
 } 

@@ -62,7 +62,6 @@ export default function Footer() {
               <p>Monthly Training</p>
               <p>3-Month Package</p>
               <p>4v4 Pickup Soccer</p>
-              <p>Summer Camps</p>
               <p>Private Training</p>
             </div>
           </div>

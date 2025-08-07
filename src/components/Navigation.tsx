@@ -79,7 +79,7 @@ export default function Navigation() {
               asChild
               className="font-medium px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white"
             >
-              <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+              <Link href="https://book-ftylab.as.me/" target="_blank">
                 Book Training
               </Link>
             </Button>
@@ -144,7 +144,7 @@ export default function Navigation() {
                   asChild
                   className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Training
                   </Link>
                 </Button>

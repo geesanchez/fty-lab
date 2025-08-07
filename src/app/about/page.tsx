@@ -432,7 +432,7 @@ export default function About() {
               size="lg"
               className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
             >
-              <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+              <Link href="https://book-ftylab.as.me/" target="_blank">
                 Start Your Journey Today
               </Link>
             </Button>

@@ -78,7 +78,7 @@ export default function Programs() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
@@ -115,7 +115,7 @@ export default function Programs() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
@@ -149,7 +149,7 @@ export default function Programs() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
@@ -185,7 +185,7 @@ export default function Programs() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>

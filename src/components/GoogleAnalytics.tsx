@@ -3,10 +3,12 @@
 import Script from 'next/script';
 
 export default function GoogleAnalytics() {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-MESMT37BKS';
+  if (!gaId) return null;
   return (
     <>
       <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-MESMT37BKS"
+        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
         strategy="afterInteractive"
       />
       <Script id="google-analytics" strategy="afterInteractive">
@@ -14,7 +16,7 @@ export default function GoogleAnalytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', 'G-MESMT37BKS');
+          gtag('config', '${gaId}');
         `}
       </Script>
     </>

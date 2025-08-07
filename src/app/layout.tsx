@@ -4,6 +4,7 @@ import "./globals.css";
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import Script from 'next/script';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -39,10 +40,10 @@ export const metadata: Metadata = {
     siteName: "FTY LAB",
     images: [
       {
-        url: "https://theftylab.com/ftylab-logo.png",
-        width: 584,
-        height: 2282,
-        alt: "FTY LAB Logo",
+        url: "https://theftylab.com/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "FTY LAB - Elite Soccer Training",
       },
     ],
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FTY LAB - Elite Soccer Training in Watsonville, CA",
     description: "Train like a pro, with a pro. Elite soccer training facility in Watsonville, CA.",
-    images: ["https://theftylab.com/ftylab-logo.png"],
+    images: ["https://theftylab.com/opengraph-image"],
   },
   alternates: {
     canonical: "https://theftylab.com",
@@ -65,6 +66,40 @@ export default function RootLayout({
   return (
     <html lang="en" className="smooth-scroll">
       <body className={`${inter.className} bg-brand-black`}>
+        {/* Performance hints */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* JSON-LD: LocalBusiness / SportsActivityLocation */}
+        <Script id="jsonld-localbusiness" type="application/ld+json" strategy="afterInteractive">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'SportsActivityLocation',
+            name: 'FTY LAB',
+            url: 'https://theftylab.com',
+            logo: 'https://theftylab.com/ftylab-logo.png',
+            image: 'https://theftylab.com/ftylab-logo.png',
+            telephone: '+1-831-359-1586',
+            email: 'ftylab831@gmail.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: '121A Hall Rd',
+              addressLocality: 'Watsonville',
+              addressRegion: 'CA',
+              postalCode: '95076',
+              addressCountry: 'US',
+            },
+            sameAs: [
+              'https://www.instagram.com/ftylab831/',
+              'https://book-ftylab.as.me/',
+            ],
+            openingHoursSpecification: [
+              { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday'], opens: '07:00', closes: '21:00' },
+              { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday'], opens: '07:00', closes: '21:00' },
+              { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday','Sunday'], opens: '08:00', closes: '20:00' },
+            ],
+            priceRange: '$$'
+          })}
+        </Script>
         <GoogleAnalytics />
         <Navigation />
         <main className="pt-20 bg-white">

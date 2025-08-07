@@ -261,7 +261,7 @@ export default function Contact() {
                     asChild
                     className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                   >
-                    <a href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank" rel="noopener noreferrer">
+                    <a href="https://book-ftylab.as.me/" target="_blank" rel="noopener noreferrer">
                       Book Training Session
                     </a>
                   </Button>

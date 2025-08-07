@@ -64,7 +64,7 @@ export default function HomePage() {
                      size="lg"
                      className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
                    >
-                     <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                      <Link href="https://book-ftylab.as.me/" target="_blank">
                        Book Training
                      </Link>
                    </Button>
@@ -120,7 +120,7 @@ export default function HomePage() {
                    size="lg"
                    className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
                  >
-                   <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                    <Link href="https://book-ftylab.as.me/" target="_blank">
                      Book Training
                    </Link>
                  </Button>
@@ -286,7 +286,7 @@ export default function HomePage() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
@@ -309,7 +309,7 @@ export default function HomePage() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                 <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
@@ -329,7 +329,7 @@ export default function HomePage() {
                   asChild
                   className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                 >
-                  <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Now
                   </Link>
                 </Button>
