@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 
@@ -12,12 +13,16 @@ export default function Navigation() {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Mount flag for portals
+  useEffect(() => setIsMounted(true), []);
 
   // Lock body scroll when mobile menu is open and focus trap basic handling
   useEffect(() => {
@@ -185,69 +190,74 @@ export default function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu - Overlay and Drawer */}
-        {isMobileMenuOpen && (
-          <div
-            className="fixed inset-0 z-40 bg-black/40 md:hidden"
-            aria-hidden="true"
-            onClick={() => setIsMobileMenuOpen(false)}
-          />
-        )}
-        <div
-          id="mobile-menu"
-          ref={menuRef}
-          className={`md:hidden fixed top-0 right-0 z-50 h-full w-[85%] max-w-sm bg-white shadow-xl transition-transform duration-300 ease-out ${
-            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className={`pt-[calc(env(safe-area-inset-top)+16px)] pb-6 border-b ${
-            isDarkHero && !isScrolled ? 'border-gray-700' : 'border-gray-200'
-          }`}>
-            <div className="px-4 flex items-center justify-between">
-              <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-                <Image src="/ftylab-logo.png" alt="FTY LAB Logo" width={32} height={38} />
-              </Link>
-              <button
-                className="p-2 text-gray-700 hover:text-brand-black"
+        {/* Mobile Menu - Overlay and Drawer via Portal to body */}
+        {isMounted && createPortal(
+          <>
+            {isMobileMenuOpen && (
+              <div
+                className="fixed inset-0 z-[55] bg-black/40 md:hidden"
+                aria-hidden="true"
                 onClick={() => setIsMobileMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div className="px-4 py-6 flex flex-col space-y-4 overflow-y-auto">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                className={`px-3 py-2 text-base font-medium rounded-lg transition-all duration-300 ${
-                    pathname === item.href 
-                    ? 'text-brand-gold bg-gray-50' 
-                    : 'text-gray-700 hover:text-brand-black hover:bg-gray-50'
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                aria-current={pathname === item.href ? 'page' : undefined}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            <div className="pt-2">
-                <Button
-                  asChild
-                className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                >
-                  <Link href="https://book-ftylab.as.me/" target="_blank">
-                    Book Training
+              />
+            )}
+            <div
+              id="mobile-menu"
+              ref={menuRef}
+              className={`md:hidden fixed top-0 right-0 z-[60] h-full w-[85%] max-w-sm bg-white shadow-xl transition-transform duration-300 ease-out ${
+                isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+              }`}
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className={`pt-[calc(env(safe-area-inset-top)+16px)] pb-6 border-b ${
+                isDarkHero && !isScrolled ? 'border-gray-700' : 'border-gray-200'
+              }`}>
+                <div className="px-4 flex items-center justify-between">
+                  <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Image src="/ftylab-logo.png" alt="FTY LAB Logo" width={32} height={38} />
                   </Link>
-                </Button>
+                  <button
+                    className="p-2 text-gray-700 hover:text-brand-black"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    aria-label="Close menu"
+                  >
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="px-4 py-6 flex flex-col space-y-4 overflow-y-auto">
+                {menuItems.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className={`px-3 py-2 text-base font-medium rounded-lg transition-all duration-300 ${
+                      pathname === item.href 
+                        ? 'text-brand-gold bg-gray-50' 
+                        : 'text-gray-700 hover:text-brand-black hover:bg-gray-50'
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    aria-current={pathname === item.href ? 'page' : undefined}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+                <div className="pt-2 pb-6">
+                  <Button
+                    asChild
+                    className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                  >
+                    <Link href="https://book-ftylab.as.me/" target="_blank">
+                      Book Training
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
-        </div>
+          </>,
+          document.body
+        )}
       </div>
     </nav>
   );
