@@ -9,6 +9,7 @@ import Script from 'next/script';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://theftylab.com"),
   title: "FTY LAB - Elite Soccer Training in Watsonville, CA",
   icons: {
     icon: "/ftylab-logo.png",
