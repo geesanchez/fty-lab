@@ -8,6 +8,9 @@ import { prefersReducedMotion, addAnimationSupportClass, checkAnimationPerforman
 // Register GSAP plugins
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  // Reduce pin jitter and make scroll-linked effects feel more responsive
+  // Cast to any to avoid TS type mismatch from gsap types package
+  (ScrollTrigger as unknown as { config: (opts: Record<string, unknown>) => void }).config({ anticipatePin: 1 });
 }
 
 interface ScrollAnimationsProps {
@@ -85,21 +88,20 @@ export default function ScrollAnimations({
       });
       }
 
-      // Staggered text reveals
+      // Staggered text reveals (faster, non-scrubbed for smoother feel)
       gsap.fromTo(
         heroRef.current.querySelectorAll('.hero-text'),
         { y: 50, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.15,
-          ease: "power2.out",
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: heroRef.current,
-            start: "top 60%",
-            end: "bottom 40%",
-            scrub: 1
+            start: "top 70%",
+            once: true
           }
         }
       );
@@ -114,14 +116,13 @@ export default function ScrollAnimations({
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: "power2.out",
+          duration: 0.45,
+          stagger: 0.08,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: featuresRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            scrub: 1
+            start: "top 80%",
+            once: true
           }
         }
       );
@@ -137,14 +138,13 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
+        duration: 0.55,
+        stagger: 0.1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: programsRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 80%",
+          once: true
         }
       }
     );
@@ -158,14 +158,13 @@ export default function ScrollAnimations({
       {
         y: 0,
         opacity: 1,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out",
+        duration: 0.4,
+        stagger: 0.08,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: faqRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -181,14 +180,13 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-                  duration: 0.6,
-          stagger: 0.15,
-        ease: "power2.out",
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: missionRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 80%",
+          once: true
         }
       }
     );
@@ -203,14 +201,13 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
+        duration: 0.55,
+        stagger: 0.1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: coachesRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 80%",
+          once: true
         }
       }
     );
@@ -224,13 +221,12 @@ export default function ScrollAnimations({
       {
         x: 0,
         opacity: 1,
-        duration: 0.8,
-        ease: "power2.out",
+        duration: 0.5,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: philosophyRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -244,13 +240,12 @@ export default function ScrollAnimations({
       {
         x: 0,
         opacity: 1,
-        duration: 0.8,
-        ease: "power2.out",
+        duration: 0.5,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: facilityRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -265,14 +260,13 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-                  duration: 0.5,
-          stagger: 0.08,
-        ease: "power2.out",
+        duration: 0.45,
+        stagger: 0.08,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: whyChooseRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -288,13 +282,12 @@ export default function ScrollAnimations({
         y: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        ease: "power2.out",
+        duration: 0.55,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: contactRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -306,14 +299,13 @@ export default function ScrollAnimations({
         x: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: contactRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -328,14 +320,13 @@ export default function ScrollAnimations({
         x: 0,
         opacity: 1,
         scale: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
+        duration: 0.5,
+        stagger: 0.1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: mapRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -349,14 +340,13 @@ export default function ScrollAnimations({
       {
         y: 0,
         opacity: 1,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out",
+        duration: 0.4,
+        stagger: 0.08,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: faqRef.current,
-          start: "top 70%",
-          end: "bottom 30%",
-          scrub: 1
+          start: "top 85%",
+          once: true
         }
       }
     );
@@ -370,14 +360,13 @@ export default function ScrollAnimations({
         {
           y: 0,
           opacity: 1,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: "power2.out",
+          duration: 0.45,
+          stagger: 0.06,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: testimonialsRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            scrub: 1
+            start: "top 85%",
+            once: true
           }
         }
       );
