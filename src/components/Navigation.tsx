@@ -105,21 +105,26 @@ export default function Navigation() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? 'bg-transparent py-2' : 'bg-transparent py-4'
+        isScrolled 
+          ? 'bg-white/95 backdrop-blur-md shadow-lg py-2' 
+          : 'bg-white/95 backdrop-blur-md shadow-md py-4'
       }`}
     >
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-center">
-          {/* Logo - floating, no background */}
-          <Link href="/" className="flex items-center" aria-label="FTY LAB Home">
-            <Image
-              src="/ftylab-logo.png"
-              alt="FTY LAB Logo"
-              width={48}
-              height={58}
-              className={`transition-transform duration-300 ${isScrolled ? 'scale-95' : 'scale-100'}`}
-              priority
-            />
+          {/* Logo - No text, just the icon */}
+          <Link href="/" className="flex items-center group">
+            <div className="relative transition-transform duration-300 group-hover:scale-110">
+              <Image
+                src="/ftylab-logo.png"
+                alt="FTY LAB Logo"
+                width={48}
+                height={58}
+                className={`transition-all duration-300 ${
+                  isScrolled ? 'h-10 w-auto' : 'h-12 w-auto'
+                }`}
+              />
+            </div>
           </Link>
 
           {/* Desktop Menu */}
@@ -154,9 +159,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className={`md:hidden p-2 transition-colors duration-300 ${
-              pathname === '/' ? 'text-white hover:text-brand-gold' : 'text-gray-700 hover:text-brand-black'
-            }`}
+            className="md:hidden p-2 transition-colors duration-300 text-gray-700 hover:text-brand-black"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
