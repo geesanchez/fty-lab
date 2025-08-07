@@ -288,63 +288,39 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
-                <CardTitle className="text-xl">Monthly Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">$180<span className="text-lg text-gray-500">/month</span></div>
+                <CardTitle className="text-xl">2-on-1 Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-gray-600">8 sessions per month</p>
-                <p className="text-gray-600">Tuesdays & Thursdays 7-8 PM</p>
-                                  <p className="text-gray-600">15-20 people</p>
-                <Button
-                  asChild
-                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                >
-                  <Link href="https://book-ftylab.as.me/" target="_blank">
-                    Book Now
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="hover-gold-border-special bg-brand-black text-white relative program-card apple-hover">
-              <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-black">
-                Best Value - Save $180!
-              </Badge>
-              <CardHeader>
-                <CardTitle className="text-xl text-white">3-Month Package</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">$540<span className="text-lg text-gray-300"> (Get 1 FREE!)</span></div>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-gray-300">32 sessions total</p>
-                <p className="text-gray-300">Tuesdays & Thursdays 7-8 PM</p>
-                <p className="text-gray-300">Limited to 15 players</p>
-                <Button
-                  asChild
-                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                >
-                 <Link href="https://book-ftylab.as.me/" target="_blank">
-                    Book Now
-                  </Link>
+                <p className="text-gray-600">Partner training with high reps and targeted coaching</p>
+                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
                 </Button>
               </CardContent>
             </Card>
 
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
-                <CardTitle className="text-xl">Private Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500">/session</span></div>
+                <CardTitle className="text-xl">3-on-1 Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-gray-600">1-on-1 personalized training</p>
-                <p className="text-gray-600">Customized programs</p>
-                <p className="text-gray-600">Flexible scheduling</p>
-                <Button
-                  asChild
-                  className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                >
-                  <Link href="https://book-ftylab.as.me/" target="_blank">
-                    Book Now
-                  </Link>
+                <p className="text-gray-600">Small unit play (triangles/combos) with feedback</p>
+                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="hover-gold-border program-card apple-hover">
+              <CardHeader>
+                <CardTitle className="text-xl">Group Sessions</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">Varies<span className="text-lg text-gray-500"> /player</span></div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-gray-600">3–6 players (60m), 7–10 players (60m), 11+ players (75m)</p>
+                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
                 </Button>
               </CardContent>
             </Card>

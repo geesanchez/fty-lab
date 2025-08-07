@@ -59,10 +59,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Programs</h3>
             <div className="space-y-2 text-sm text-gray-300">
-              <p>Monthly Training</p>
-              <p>3-Month Package</p>
-              <p>4v4 Pickup Soccer</p>
-              <p>Private Training</p>
+              <p>2-on-1 Training</p>
+              <p>3-on-1 Training</p>
+              <p>Group Sessions</p>
+              <p>Private Pick-up</p>
+              <p>Field Rentals</p>
             </div>
           </div>
 
