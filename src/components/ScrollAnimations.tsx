@@ -65,8 +65,10 @@ export default function ScrollAnimations({
     // Monitor animation performance
     checkAnimationPerformance();
 
-    // Hero Section - Pin with scrubbed video
+    // Hero Section - Pin with scrubbed video (desktop only)
     if (heroRef?.current) {
+      const isSmallScreen = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+      if (!isSmallScreen) {
       ScrollTrigger.create({
         trigger: heroRef.current,
         start: "top top",
@@ -81,6 +83,7 @@ export default function ScrollAnimations({
           }
         }
       });
+      }
 
       // Staggered text reveals
       gsap.fromTo(

@@ -10,10 +10,22 @@ import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function HomePage() {
   const heroRef = useRef<HTMLElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
   const featuresRef = useRef<HTMLElement>(null);
   const programsRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const v = mobileVideoRef.current;
+    if (!v) return;
+    const tryPlay = async () => {
+      try {
+        await v.play();
+      } catch {}
+    };
+    tryPlay();
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -33,6 +45,7 @@ export default function HomePage() {
              {/* Mobile Video Background - Contained to Hero */}
              <div className="relative h-screen overflow-hidden">
                <video
+                 ref={mobileVideoRef}
                  autoPlay
                  loop
                  muted

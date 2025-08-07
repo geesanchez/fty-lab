@@ -51,6 +51,11 @@ export default function Navigation() {
     }
   }, [isMobileMenuOpen]);
 
+  // Auto-close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
   // Desktop CTA magnetic hover (reduced-motion aware)
   useEffect(() => {
     const el = ctaRef.current;
