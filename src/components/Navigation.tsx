@@ -11,6 +11,7 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -50,6 +51,37 @@ export default function Navigation() {
     }
   }, [isMobileMenuOpen]);
 
+  // Desktop CTA magnetic hover (reduced-motion aware)
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const max = 8; // px
+    const onMove = (e: MouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const tx = (x / (rect.width / 2)) * max;
+        const ty = (y / (rect.height / 2)) * max;
+        el.style.transform = `translate(${tx}px, ${ty}px)`;
+      });
+    };
+    const reset = () => {
+      cancelAnimationFrame(raf);
+      el.style.transform = 'translate(0, 0)';
+    };
+    el.addEventListener('mousemove', onMove);
+    el.addEventListener('mouseleave', reset);
+    return () => {
+      el.removeEventListener('mousemove', onMove);
+      el.removeEventListener('mouseleave', reset);
+      reset();
+    };
+  }, []);
+
   const menuItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
@@ -86,7 +118,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className={`hidden md:flex items-center ${isScrolled ? 'space-x-8' : 'space-x-10'}`}>
             {menuItems.map((item) => (
               <Link
                 key={item.name}
@@ -107,9 +139,9 @@ export default function Navigation() {
             ))}
             <Button
               asChild
-              className="font-medium px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white"
+              className="font-medium px-6 py-2 rounded-full transition-transform duration-200 bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
             >
-              <Link href="https://book-ftylab.as.me/" target="_blank">
+              <Link ref={ctaRef} href="https://book-ftylab.as.me/" target="_blank">
                 Book Training
               </Link>
             </Button>
