@@ -27,7 +27,7 @@ export default function RootLayout({
     <html lang="en" className="smooth-scroll">
       <body className={inter.className}>
         <Navigation />
-        <main className="pt-20">
+        <main>
           {children}
         </main>
         <Footer />

@@ -10,6 +10,7 @@ To complete the animated homepage, you need to add video files to the `public` d
 ## Video Recommendations:
 - **Duration**: 10-30 seconds (loops seamlessly)
 - **Resolution**: 1920x1080 or higher
+- **Framing**: Subject should be well-centered; the site applies a 4:5 crop via container aspect-ratio + object-cover
 - **Content**: Soccer training, players practicing, or facility shots
 - **File Size**: Keep under 10MB for fast loading
 
@@ -30,3 +31,4 @@ The video background includes:
 - Fallback poster image
 - Proper overlay for text readability
 - Smooth animations for content 
+ - 4:5 aspect-ratio crop on both mobile and desktop for consistent framing

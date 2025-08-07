@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Award, Users, Target, Trophy } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
@@ -34,75 +35,74 @@ export default function HomePage() {
         }
       `}</style>
              {/* Hero Section */}
-       <section className="bg-brand-black text-white px-4">
+       <section className="bg-brand-black text-white px-4 pt-20 lg:pt-12">
                  <div className="container mx-auto">
            
-           {/* Mobile: Apple-style Scroll Overlay Effect - Hero Only */}
-           <div className="lg:hidden relative">
-             {/* Mobile Video Background - Contained to Hero */}
-             <div className="relative h-screen overflow-hidden">
+           {/* Mobile: 4:5 cropped hero */}
+           <div className="lg:hidden">
+             <div
+               className="relative w-full overflow-hidden"
+               style={{ aspectRatio: '4 / 5' }}
+             >
                <video
                  autoPlay
                  loop
                  muted
                  playsInline
-                 className="absolute inset-0 w-full h-full object-cover scale-110 animate-fade-in"
+                 className="absolute inset-0 w-full h-full object-cover animate-fade-in"
                  poster="/video-poster.jpg"
                >
                  <source src="/hero-video.mp4" type="video/mp4" />
                  <source src="/hero-video.webm" type="video/webm" />
                </video>
              </div>
-             
-             {/* Text Content - Half Overlays Video, Half Below */}
-             <div className="relative -mt-[90vh] z-8">
-               <div className="min-h-screen bg-gradient-to-t from-brand-black via-brand-black/95 via-30% to-transparent px-6 pt-[40vh] pb-12 text-center space-y-8">
-                 <div className="space-y-6">
-                   <h1 className="text-3xl md:text-3xl font-bold leading-tight animate-fade-in text-white">
-                     Train like a pro<br />
-                     <span className="text-brand-gold">With a pro</span>
-                   </h1>
-                   <p className="text-lg md:text-xl text-gray-300 max-w-sm mx-auto animate-fade-in-delay">
-                     Elite soccer training facility in Watsonville, CA
-                   </p>
-                 </div>
-                 
-                 <div className="flex flex-col gap-4 max-w-sm mx-auto animate-fade-in-delay-2">
-                   <Button
-                     asChild
-                     size="lg"
-                     className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
-                   >
-                     <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
-                       Book Training
-                     </Link>
-                   </Button>
-                   <Button
-                     asChild
-                     variant="outline"
-                     size="lg"
-                     className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
-                   >
-                     <Link href="/programs">
-                       View Programs
-                     </Link>
-                   </Button>
-                 </div>
 
-                 {/* Mobile Stats */}
-                 <div className="grid grid-cols-3 gap-6 pt-8 max-w-sm mx-auto animate-fade-in-delay-3">
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">Year-Round</div>
-                     <div className="text-xs text-gray-300">Training</div>
-                   </div>
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">5-18</div>
-                     <div className="text-xs text-gray-300">Age Groups</div>
-                   </div>
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">Pro</div>
-                     <div className="text-xs text-gray-300">Level Coaching</div>
-                   </div>
+             <div className="px-6 py-10 text-center space-y-8">
+               <div className="space-y-6">
+                 <h1 className="text-3xl md:text-3xl font-bold leading-tight animate-fade-in text-white">
+                   Train like a pro<br />
+                   <span className="text-brand-gold">With a pro</span>
+                 </h1>
+                 <p className="text-lg md:text-xl text-gray-300 max-w-sm mx-auto animate-fade-in-delay">
+                   Elite soccer training facility in Watsonville, CA
+                 </p>
+               </div>
+
+               <div className="flex flex-col gap-4 max-w-sm mx-auto animate-fade-in-delay-2">
+                 <Button
+                   asChild
+                   size="lg"
+                   className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                 >
+                   <Link href="https://book-ftylab.as.me/?appointmentType=category:Training%20Programs" target="_blank">
+                     Book Training
+                   </Link>
+                 </Button>
+                 <Button
+                   asChild
+                   variant="outline"
+                   size="lg"
+                   className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                 >
+                   <Link href="/programs">
+                     View Programs
+                   </Link>
+                 </Button>
+               </div>
+
+               {/* Mobile Stats */}
+               <div className="grid grid-cols-3 gap-6 pt-4 max-w-sm mx-auto animate-fade-in-delay-3">
+                 <div className="text-center">
+                   <div className="text-lg font-bold text-brand-gold">Year-Round</div>
+                   <div className="text-xs text-gray-300">Training</div>
+                 </div>
+                 <div className="text-center">
+                   <div className="text-lg font-bold text-brand-gold">5-18</div>
+                   <div className="text-xs text-gray-300">Age Groups</div>
+                 </div>
+                 <div className="text-center">
+                   <div className="text-lg font-bold text-brand-gold">Pro</div>
+                   <div className="text-xs text-gray-300">Level Coaching</div>
                  </div>
                </div>
              </div>
@@ -162,39 +162,38 @@ export default function HomePage() {
                </div>
              </div>
 
-             {/* Desktop Right Column - Cinematic Video */}
-             <div className="relative w-full h-full">
-               <div className="absolute inset-0 w-full h-full">
-                 <div className="relative w-full h-full overflow-hidden">
-                   <video
-                     autoPlay
-                     loop
-                     muted
-                     playsInline
-                     className="absolute inset-0 w-full h-full object-cover scale-[1.3] animate-fade-in"
-                     poster="/video-poster.jpg"
-                   >
-                     <source src="/hero-video.mp4" type="video/mp4" />
-                     <source src="/hero-video.webm" type="video/webm" />
-                   </video>
-                   
-                   {/* Multi-layer sophisticated fade effect - Desktop only */}
-                   <div className="absolute inset-0 pointer-events-none">
-                     {/* Top and bottom fade */}
-                     <div className="absolute inset-0 bg-gradient-to-b from-brand-black via-transparent via-30% to-brand-black"></div>
-                     
-                     {/* Left edge fade for seamless blend */}
-                     <div className="absolute inset-0 bg-gradient-to-r from-brand-black/60 via-transparent via-20% to-transparent"></div>
-                     
-                     {/* Subtle vignette for cinematic effect */}
-                     <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent via-60% to-brand-black/30" 
-                          style={{
-                            background: 'radial-gradient(ellipse at center, transparent 30%, transparent 60%, rgba(0, 0, 0, 0.4) 100%)'
-                          }}></div>
-                   </div>
-                 </div>
-               </div>
-             </div>
+               {/* Desktop Right Column - Cinematic Video (4:5 cropped) */}
+              <div
+                className="relative w-full overflow-hidden"
+                 style={{ aspectRatio: '4 / 5' }}
+              >
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover scale-[1.3] animate-fade-in"
+                  poster="/video-poster.jpg"
+                >
+                  <source src="/hero-video.mp4" type="video/mp4" />
+                  <source src="/hero-video.webm" type="video/webm" />
+                </video>
+                
+                {/* Multi-layer sophisticated fade effect - Desktop only */}
+                <div className="absolute inset-0 pointer-events-none">
+                  {/* Top and bottom fade */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-brand-black via-transparent via-30% to-brand-black"></div>
+                  
+                  {/* Left edge fade for seamless blend */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-brand-black/60 via-transparent via-20% to-transparent"></div>
+                  
+                  {/* Subtle vignette for cinematic effect */}
+                  <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent via-60% to-brand-black/30" 
+                       style={{
+                         background: 'radial-gradient(ellipse at center, transparent 30%, transparent 60%, rgba(0, 0, 0, 0.4) 100%)'
+                       }}></div>
+                </div>
+              </div>
 
            </div>
            
@@ -212,12 +211,13 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+            <Card className="relative border border-gray-200 hover:border-brand-gold transition-all hover:shadow-lg rounded-2xl bg-white">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent opacity-40" />
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">⚽</span>
+                <div className="flex items-center gap-3">
+                  <Award className="h-6 w-6 text-brand-gold" />
+                  <CardTitle>Professional Coaching</CardTitle>
                 </div>
-                <CardTitle>Professional Coaching</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
@@ -226,12 +226,13 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+            <Card className="relative border border-gray-200 hover:border-brand-gold transition-all hover:shadow-lg rounded-2xl bg-white">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent opacity-40" />
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👥</span>
+                <div className="flex items-center gap-3">
+                  <Users className="h-6 w-6 text-brand-gold" />
+                  <CardTitle>Small Group Training</CardTitle>
                 </div>
-                <CardTitle>Small Group Training</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
@@ -240,12 +241,13 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+            <Card className="relative border border-gray-200 hover:border-brand-gold transition-all hover:shadow-lg rounded-2xl bg-white">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent opacity-40" />
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🎯</span>
+                <div className="flex items-center gap-3">
+                  <Target className="h-6 w-6 text-brand-gold" />
+                  <CardTitle>Technical Skills Focus</CardTitle>
                 </div>
-                <CardTitle>Technical Skills Focus</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
@@ -254,12 +256,13 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card className="text-center border-2 hover:border-brand-gold transition-colors">
+            <Card className="relative border border-gray-200 hover:border-brand-gold transition-all hover:shadow-lg rounded-2xl bg-white">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent opacity-40" />
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🏆</span>
+                <div className="flex items-center gap-3">
+                  <Trophy className="h-6 w-6 text-brand-gold" />
+                  <CardTitle>All Skill Levels</CardTitle>
                 </div>
-                <CardTitle>All Skill Levels</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>

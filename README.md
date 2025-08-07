@@ -5,9 +5,9 @@ A modern, responsive website for FTY LAB soccer training facility in Watsonville
 ## ✨ Key Features
 
 ### 🎬 Cinematic Video Integration
-- **Desktop**: Two-column layout with dramatically zoomed video (180% scale) and sophisticated multi-layer fade effects
-- **Mobile**: Revolutionary scroll overlay effect where text content slides up over fullscreen video background
-- **Video Processing**: 10% top/bottom cropping with seamless fade-to-black transitions
+- **Desktop**: Two-column layout with dramatically zoomed video (180% scale), sophisticated multi-layer fade effects, and a 4:5 cropped frame
+- **Mobile**: 4:5 cropped video at the top; content follows below for better readability
+- **Video Processing**: 4:5 aspect-ratio crop via container aspect-ratio + object-cover for consistent framing
 
 ### 📱 Advanced Mobile Experience
 - **Scroll Overlay Effect**: Text content smoothly overlays the playing video as users scroll
@@ -81,6 +81,7 @@ fty-lab/
 
 ### Desktop Experience
 - **Layout**: Two-column grid (text left, video right)
+- **Aspect Ratio**: 4:5 crop enforced by container aspect-ratio + object-cover
 - **Video Scale**: 180% zoom for dramatic close-up effect
 - **Fade Effects**: 
   - Top/bottom fade for seamless blending
@@ -89,10 +90,10 @@ fty-lab/
 - **Positioning**: Absolute positioning with overflow hidden
 
 ### Mobile Experience  
-- **Video Background**: Fullscreen video with slight scale (110%) for subtle movement
-- **Scroll Effect**: Text container positioned with negative margin to overlay video
-- **Animation**: Custom CSS keyframes for smooth slide-up effect
-- **Gradients**: Progressive opacity gradients for natural text emergence
+- **Video**: 4:5 cropped video at the top using container aspect-ratio + object-cover
+- **Layout**: Text content sits below the video for clarity and accessibility
+- **Animation**: Subtle fade-in animations for content reveal
+- **Gradients**: Optional, minimal gradients retained for cohesion
 
 ## 🎨 Design Features
 
