@@ -67,6 +67,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="smooth-scroll">
       <body className={`${inter.className} bg-brand-black`}>
+        {/* Skip link for keyboard users */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only fixed top-2 left-2 z-[100] bg-black text-white px-4 py-2 rounded"
+        >
+          Skip to content
+        </a>
         {/* Performance hints */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -103,7 +110,7 @@ export default function RootLayout({
         </Script>
         <GoogleAnalytics />
         <Navigation />
-        <main className="pt-20 bg-white">
+        <main id="main-content" className="pt-20 bg-white">
           {children}
         </main>
         <Footer />

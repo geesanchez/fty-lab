@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 
@@ -10,15 +10,45 @@ export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Lock body scroll when mobile menu is open and focus trap basic handling
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const onKeydown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setIsMobileMenuOpen(false);
+        if (e.key === 'Tab' && menuRef.current) {
+          const focusable = menuRef.current.querySelectorAll<HTMLElement>(
+            'a, button, [tabindex]:not([tabindex="-1"])'
+          );
+          if (focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          const active = document.activeElement as HTMLElement | null;
+          if (e.shiftKey && active === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && active === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+      window.addEventListener('keydown', onKeydown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', onKeydown);
+      };
+    }
+  }, [isMobileMenuOpen]);
 
   const menuItems = [
     { name: 'Home', href: '/' },
@@ -89,6 +119,9 @@ export default function Navigation() {
           <button
             className="md:hidden p-2 transition-colors duration-300 text-gray-700 hover:text-brand-black"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
           >
             <svg
               className="w-6 h-6"
@@ -115,34 +148,61 @@ export default function Navigation() {
           </button>
         </div>
 
-        {/* Mobile Menu - Slide down animation */}
-        <div 
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        {/* Mobile Menu - Overlay and Drawer */}
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/40 md:hidden"
+            aria-hidden="true"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
+        <div
+          id="mobile-menu"
+          ref={menuRef}
+          className={`md:hidden fixed top-0 right-0 z-50 h-full w-[85%] max-w-sm bg-white shadow-xl transition-transform duration-300 ease-out ${
+            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
+          role="dialog"
+          aria-modal="true"
         >
-          <div className={`py-4 border-t ${
+          <div className={`pt-[calc(env(safe-area-inset-top)+16px)] pb-6 border-b ${
             isDarkHero && !isScrolled ? 'border-gray-700' : 'border-gray-200'
           }`}>
-            <div className="flex flex-col space-y-4">
+            <div className="px-4 flex items-center justify-between">
+              <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                <Image src="/ftylab-logo.png" alt="FTY LAB Logo" width={32} height={38} />
+              </Link>
+              <button
+                className="p-2 text-gray-700 hover:text-brand-black"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div className="px-4 py-6 flex flex-col space-y-4 overflow-y-auto">
               {menuItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                className={`px-3 py-2 text-base font-medium rounded-lg transition-all duration-300 ${
                     pathname === item.href 
-                      ? 'text-brand-gold bg-gray-50 rounded-lg' 
-                      : 'text-gray-700 hover:text-brand-black hover:bg-gray-50 rounded-lg'
+                    ? 'text-brand-gold bg-gray-50' 
+                    : 'text-gray-700 hover:text-brand-black hover:bg-gray-50'
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
+                aria-current={pathname === item.href ? 'page' : undefined}
                 >
                   {item.name}
                 </Link>
               ))}
-              <div className="px-4 pt-2">
+            <div className="pt-2">
                 <Button
                   asChild
-                  className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300"
+                className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                 >
                   <Link href="https://book-ftylab.as.me/" target="_blank">
                     Book Training
@@ -150,7 +210,6 @@ export default function Navigation() {
                 </Button>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </nav>
