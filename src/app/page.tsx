@@ -37,7 +37,7 @@ export default function HomePage() {
         ctaRef={ctaRef}
       />
              {/* Hero Section */}
-       <section ref={heroRef} className="bg-brand-black text-white px-4">
+       <section ref={heroRef} className="bg-brand-black text-white px-4 pt-4 lg:pt-0">
                  <div className="container mx-auto">
            
            {/* Mobile: Apple-style Scroll Overlay Effect - Hero Only */}

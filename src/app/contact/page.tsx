@@ -24,7 +24,7 @@ export default function Contact() {
         faqRef={faqRef}
       />
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center px-4 pt-4 lg:pt-0 overflow-hidden">
         {/* Gradient Background */}
         <div className="absolute inset-0 hero-gradient">
           <div className="absolute top-20 left-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
