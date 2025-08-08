@@ -69,4 +69,11 @@ export function buildAcuityUrl(params: { appointmentType?: string; calendarId?: 
   return `${ACUITY_BASE_URL}?${query.toString()}`;
 }
 
+// Direct purchase links for packages (provided by Acuity)
+// 2-on-1 Packs
+export const ACUITY_PACK_TWO_ON_ONE_12 =
+  'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2025038';
+export const ACUITY_PACK_TWO_ON_ONE_8 =
+  'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2025037';
+
 

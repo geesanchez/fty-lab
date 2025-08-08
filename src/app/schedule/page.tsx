@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import CoachScheduler from '@/components/CoachScheduler';
 import AcuityEmbed from '@/components/AcuityEmbed';
-import { OFFERINGS } from '@/lib/acuity';
+import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8 } from '@/lib/acuity';
+import Link from 'next/link';
+ 
 
 type TabKey = 'twoOnOne' | 'threeOnOne' | 'groups' | 'pickup' | 'rentals';
 
@@ -86,6 +88,21 @@ export default function SchedulePage() {
 
       <h2 className="text-2xl font-semibold mb-2">{title}</h2>
       {description ? <p className="text-gray-600 mb-6">{description}</p> : null}
+
+      {active === 'twoOnOne' ? (
+        <div className="flex flex-wrap gap-3 mb-6">
+          <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
+            <Link href={ACUITY_PACK_TWO_ON_ONE_8} target="_blank" rel="noopener noreferrer">
+              Buy 8‑Pack ($400)
+            </Link>
+          </Button>
+          <Button asChild className="bg-brand-gold text-brand-black hover:bg-brand-gold/90">
+            <Link href={ACUITY_PACK_TWO_ON_ONE_12} target="_blank" rel="noopener noreferrer">
+              Buy 12‑Pack ($540)
+            </Link>
+          </Button>
+        </div>
+      ) : null}
 
       {renderActive()}
     </div>
