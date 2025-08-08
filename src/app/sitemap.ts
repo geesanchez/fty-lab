@@ -20,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    { url: 'https://theftylab.com/programs/two-on-one', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: 'https://theftylab.com/programs/three-on-one', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: 'https://theftylab.com/programs/groups', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: 'https://theftylab.com/programs/pickup', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: 'https://theftylab.com/programs/rentals', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    { url: 'https://theftylab.com/schedule', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     {
       url: 'https://theftylab.com/contact',
       lastModified: new Date(),

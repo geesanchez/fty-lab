@@ -126,6 +126,23 @@ fty-lab/
 - **Video**: HTML5 video with multiple format support
 - **Animations**: CSS keyframes and Tailwind transforms
 
+## Environment
+
+Create a `.env.local` with:
+
+```env
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_ACUITY_WALMER=
+NEXT_PUBLIC_ACUITY_HUGO=
+NEXT_PUBLIC_ACUITY_JULIO=
+NEXT_PUBLIC_ACUITY_MIGUEL=
+NEXT_PUBLIC_ACUITY_APPT_TWO_ON_ONE=
+NEXT_PUBLIC_ACUITY_APPT_THREE_ON_ONE=
+NEXT_PUBLIC_ACUITY_APPT_GROUPS=
+NEXT_PUBLIC_ACUITY_APPT_PICKUP=
+NEXT_PUBLIC_ACUITY_APPT_RENTALS=
+```
+
 ## 🚀 Deployment
 
 The site is optimized for deployment on Vercel:

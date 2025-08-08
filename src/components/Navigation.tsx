@@ -96,6 +96,7 @@ export default function Navigation() {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Programs', href: '/programs' },
+    { name: 'Schedule', href: '/schedule' },
     { name: 'Contact', href: '/contact' },
   ];
 

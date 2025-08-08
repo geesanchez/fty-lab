@@ -49,6 +49,9 @@ export default function Footer() {
               <Link href="/programs" className="block text-gray-300 hover:text-brand-gold transition-colors">
                 Programs
               </Link>
+              <Link href="/schedule" className="block text-gray-300 hover:text-brand-gold transition-colors">
+                Schedule
+              </Link>
               <Link href="/contact" className="block text-gray-300 hover:text-brand-gold transition-colors">
                 Contact
               </Link>
@@ -59,11 +62,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Programs</h3>
             <div className="space-y-2 text-sm text-gray-300">
-              <p>2-on-1 Training</p>
-              <p>3-on-1 Training</p>
-              <p>Group Sessions</p>
-              <p>Private Pick-up</p>
-              <p>Field Rentals</p>
+              <Link href="/programs/two-on-one" className="block hover:text-brand-gold transition-colors">2-on-1 Training</Link>
+              <Link href="/programs/three-on-one" className="block hover:text-brand-gold transition-colors">3-on-1 Training</Link>
+              <Link href="/programs/groups" className="block hover:text-brand-gold transition-colors">Group Sessions</Link>
+              <Link href="/programs/pickup" className="block hover:text-brand-gold transition-colors">Private Pick-up</Link>
+              <Link href="/programs/rentals" className="block hover:text-brand-gold transition-colors">Field Rentals</Link>
             </div>
           </div>
 
