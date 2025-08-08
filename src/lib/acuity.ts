@@ -18,6 +18,8 @@ export const COACHES: Coach[] = [
   { name: 'Hugo Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_HUGO || '' },
   { name: 'Julio Varela', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
   { name: 'Miguel Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_MIGUEL || '' },
+  { name: 'Gabriel Sanchez', calendarId: process.env.NEXT_PUBLIC_ACUITY_GABRIEL || '' },
+  { name: 'Adrian Rebollar', calendarId: process.env.NEXT_PUBLIC_ACUITY_ADRIAN || '' },
 ];
 
 export const OFFERINGS: Record<string, OfferingConfig> = {
