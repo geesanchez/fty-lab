@@ -4,13 +4,14 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import CoachScheduler from '@/components/CoachScheduler';
 import AcuityEmbed from '@/components/AcuityEmbed';
-import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8 } from '@/lib/acuity';
+import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_12 } from '@/lib/acuity';
 import Link from 'next/link';
  
 
-type TabKey = 'twoOnOne' | 'threeOnOne' | 'groups' | 'pickup' | 'rentals';
+type TabKey = 'oneOnOne' | 'twoOnOne' | 'threeOnOne' | 'groups' | 'pickup' | 'rentals';
 
 const TABS: Array<{ key: TabKey; label: string }> = [
+  { key: 'oneOnOne', label: '1-on-1' },
   { key: 'twoOnOne', label: '2-on-1' },
   { key: 'threeOnOne', label: '3-on-1' },
   { key: 'groups', label: 'Groups' },
@@ -23,6 +24,8 @@ export default function SchedulePage() {
 
   const renderActive = () => {
     switch (active) {
+      case 'oneOnOne':
+        return <CoachScheduler appointmentType={OFFERINGS.oneOnOne.appointmentType} />;
       case 'twoOnOne':
         return <CoachScheduler appointmentType={OFFERINGS.twoOnOne.appointmentType} />;
       case 'threeOnOne':
@@ -101,6 +104,25 @@ export default function SchedulePage() {
               Buy 12‑Pack ($540)
             </Link>
           </Button>
+        </div>
+      ) : null}
+
+      {active === 'oneOnOne' && (ACUITY_PACK_ONE_ON_ONE_8 || ACUITY_PACK_ONE_ON_ONE_12) ? (
+        <div className="flex flex-wrap gap-3 mb-6">
+          {ACUITY_PACK_ONE_ON_ONE_8 && (
+            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
+              <Link href={ACUITY_PACK_ONE_ON_ONE_8} target="_blank" rel="noopener noreferrer">
+                Buy 8‑Pack
+              </Link>
+            </Button>
+          )}
+          {ACUITY_PACK_ONE_ON_ONE_12 && (
+            <Button asChild className="bg-brand-gold text-brand-black hover:bg-brand-gold/90">
+              <Link href={ACUITY_PACK_ONE_ON_ONE_12} target="_blank" rel="noopener noreferrer">
+                Buy 12‑Pack
+              </Link>
+            </Button>
+          )}
         </div>
       ) : null}
 
