@@ -67,7 +67,7 @@ export default function Programs() {
                   <p className="text-gray-600">60 minutes</p>
                 </div>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/two-on-one">View Availability</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -88,7 +88,7 @@ export default function Programs() {
                   <p className="text-gray-600">60 minutes</p>
                 </div>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/three-on-one">View Availability</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -142,7 +142,7 @@ export default function Programs() {
                   <li><span className="font-semibold">11+ players:</span> 75 minutes</li>
                 </ul>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/groups">See Upcoming Sessions</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -156,7 +156,7 @@ export default function Programs() {
               <CardContent className="space-y-4">
                 <p className="text-gray-600">Reserve the facility for team training, events, or private sessions.</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Rental</Link>
+                  <Link href="/programs/rentals">Reserve Field</Link>
                 </Button>
               </CardContent>
             </Card>

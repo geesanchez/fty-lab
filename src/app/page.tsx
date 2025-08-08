@@ -294,7 +294,7 @@ export default function HomePage() {
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Partner training with high reps and targeted coaching</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/two-on-one">View Availability</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -307,7 +307,7 @@ export default function HomePage() {
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Small unit play (triangles/combos) with feedback</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/three-on-one">View Availability</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -320,7 +320,7 @@ export default function HomePage() {
               <CardContent className="space-y-3">
                 <p className="text-gray-600">3–6 players (60m), 7–10 players (60m), 11+ players (75m)</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="https://book-ftylab.as.me/" target="_blank">Book Now</Link>
+                  <Link href="/programs/groups">See Upcoming Sessions</Link>
                 </Button>
               </CardContent>
             </Card>

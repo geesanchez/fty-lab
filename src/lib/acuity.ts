@@ -1,0 +1,72 @@
+export interface Coach {
+  name: string;
+  calendarId?: string; // Acuity calendarID
+}
+
+export interface OfferingConfig {
+  slug: string;
+  title: string;
+  description?: string;
+  appointmentType?: string; // numeric ID or category:XYZ
+  coaches?: Coach[];
+}
+
+export const ACUITY_BASE_URL = 'https://book-ftylab.as.me/';
+
+export const COACHES: Coach[] = [
+  { name: 'Walmer Martinez', calendarId: process.env.NEXT_PUBLIC_ACUITY_WALMER || '' },
+  { name: 'Hugo Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_HUGO || '' },
+  { name: 'Julio Varela', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
+  { name: 'Miguel Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_MIGUEL || '' },
+];
+
+export const OFFERINGS: Record<string, OfferingConfig> = {
+  twoOnOne: {
+    slug: 'two-on-one',
+    title: '2-on-1 Training',
+    description: 'Focused partner training with high reps and detailed feedback.',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_TWO_ON_ONE || '',
+    coaches: COACHES,
+  },
+  threeOnOne: {
+    slug: 'three-on-one',
+    title: '3-on-1 Training',
+    description: 'Small unit play (triangles/combos) with individual coaching.',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_THREE_ON_ONE || '',
+    coaches: COACHES,
+  },
+  groups: {
+    slug: 'groups',
+    title: 'Group Sessions',
+    description: '3–6 players (60m), 7–10 players (60m), 11+ players (75m).',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_GROUPS || '',
+    coaches: COACHES,
+  },
+  pickup: {
+    slug: 'pickup',
+    title: 'Private Pick-up',
+    description: 'Schedule a private pick-up game.',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_PICKUP || '',
+    coaches: COACHES,
+  },
+  rentals: {
+    slug: 'rentals',
+    title: 'Field Rentals',
+    description: 'Reserve the facility for team training, events, or private sessions.',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_RENTALS || '',
+  },
+};
+
+export function buildAcuityUrl(params: { appointmentType?: string; calendarId?: string }) {
+  const query = new URLSearchParams();
+  query.set('embed', 'true');
+  if (params.appointmentType && params.appointmentType.trim().length > 0) {
+    query.set('appointmentType', params.appointmentType);
+  }
+  if (params.calendarId && params.calendarId.trim().length > 0) {
+    query.set('calendarID', params.calendarId);
+  }
+  return `${ACUITY_BASE_URL}?${query.toString()}`;
+}
+
+
