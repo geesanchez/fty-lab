@@ -21,6 +21,13 @@ export const COACHES: Coach[] = [
 ];
 
 export const OFFERINGS: Record<string, OfferingConfig> = {
+  oneOnOne: {
+    slug: 'one-on-one',
+    title: '1-on-1 Training',
+    description: 'Private training tailored to the individual. Maximum reps and fully customized coaching.',
+    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_ONE_ON_ONE || '',
+    coaches: COACHES,
+  },
   twoOnOne: {
     slug: 'two-on-one',
     title: '2-on-1 Training',
@@ -75,5 +82,9 @@ export const ACUITY_PACK_TWO_ON_ONE_12 =
   'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2025038';
 export const ACUITY_PACK_TWO_ON_ONE_8 =
   'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2025037';
+
+// 1-on-1 Packs (add your real links when created)
+export const ACUITY_PACK_ONE_ON_ONE_8 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_8 || '';
+export const ACUITY_PACK_ONE_ON_ONE_12 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_12 || '';
 
 
