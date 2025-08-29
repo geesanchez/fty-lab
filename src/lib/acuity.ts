@@ -18,7 +18,6 @@ export const COACHES: Coach[] = [
   { name: 'Hugo Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_HUGO || '' },
   { name: 'Julio Varela', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
   { name: 'Miguel Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_MIGUEL || '' },
-  { name: 'Gabriel Sanchez', calendarId: process.env.NEXT_PUBLIC_ACUITY_GABRIEL || '' },
   { name: 'Adrian Rebollar', calendarId: process.env.NEXT_PUBLIC_ACUITY_ADRIAN || '' },
 ];
 
@@ -61,7 +60,7 @@ export const OFFERINGS: Record<string, OfferingConfig> = {
   rentals: {
     slug: 'rentals',
     title: 'Field Rentals',
-    description: 'Reserve the facility for team training, events, or private sessions.',
+    description: 'Reserve the facility for team training, events, or private sessions. $250 per hour.',
     appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_RENTALS || '',
   },
 };
@@ -88,5 +87,7 @@ export const ACUITY_PACK_TWO_ON_ONE_8 =
 // 1-on-1 Packs (add your real links when created)
 export const ACUITY_PACK_ONE_ON_ONE_8 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_8 || '';
 export const ACUITY_PACK_ONE_ON_ONE_12 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_12 || '';
+export const ACUITY_PACK_ONE_ON_ONE_4 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_4 || '';
+export const ACUITY_PACK_ONE_ON_ONE_1 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_1 || '';
 
 

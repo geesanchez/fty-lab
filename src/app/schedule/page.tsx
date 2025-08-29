@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import CoachScheduler from '@/components/CoachScheduler';
 import AcuityEmbed from '@/components/AcuityEmbed';
-import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_12 } from '@/lib/acuity';
+import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_1, ACUITY_PACK_ONE_ON_ONE_4, ACUITY_PACK_ONE_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_12 } from '@/lib/acuity';
 import Link from 'next/link';
  
 
@@ -107,8 +107,22 @@ export default function SchedulePage() {
         </div>
       ) : null}
 
-      {active === 'oneOnOne' && (ACUITY_PACK_ONE_ON_ONE_8 || ACUITY_PACK_ONE_ON_ONE_12) ? (
+      {active === 'oneOnOne' && (ACUITY_PACK_ONE_ON_ONE_1 || ACUITY_PACK_ONE_ON_ONE_4 || ACUITY_PACK_ONE_ON_ONE_8 || ACUITY_PACK_ONE_ON_ONE_12) ? (
         <div className="flex flex-wrap gap-3 mb-6">
+          {ACUITY_PACK_ONE_ON_ONE_1 && (
+            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
+              <Link href={ACUITY_PACK_ONE_ON_ONE_1} target="_blank" rel="noopener noreferrer">
+                Single Session
+              </Link>
+            </Button>
+          )}
+          {ACUITY_PACK_ONE_ON_ONE_4 && (
+            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
+              <Link href={ACUITY_PACK_ONE_ON_ONE_4} target="_blank" rel="noopener noreferrer">
+                Buy 4‑Pack
+              </Link>
+            </Button>
+          )}
           {ACUITY_PACK_ONE_ON_ONE_8 && (
             <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
               <Link href={ACUITY_PACK_ONE_ON_ONE_8} target="_blank" rel="noopener noreferrer">
