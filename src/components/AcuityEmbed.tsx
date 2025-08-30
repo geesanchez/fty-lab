@@ -1,7 +1,7 @@
 'use client';
 
 import Script from 'next/script';
-import { buildAcuityUrl } from '@/lib/acuity';
+import { buildAcuityUrl, buildAcuityEmbedDirectUrl } from '@/lib/acuity';
 
 interface AcuityEmbedProps {
   appointmentType?: string;
@@ -10,7 +10,8 @@ interface AcuityEmbedProps {
 }
 
 export default function AcuityEmbed({ appointmentType, calendarId, height = 900 }: AcuityEmbedProps) {
-  const src = buildAcuityUrl({ appointmentType, calendarId });
+  // Use the direct grid when possible (appointmentType+calendarId)
+  const src = buildAcuityEmbedDirectUrl({ appointmentType, calendarId }) || buildAcuityUrl({ appointmentType, calendarId });
   return (
     <div className="w-full">
       <Script src="https://embed.acuityscheduling.com/js/embed.js" strategy="lazyOnload" />

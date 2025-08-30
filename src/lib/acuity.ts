@@ -88,8 +88,27 @@ export function buildAcuityExternalUrl(params: { appointmentType?: string; calen
   }
   if (params.calendarId && params.calendarId.trim().length > 0) {
     query.set('calendarID', params.calendarId);
+    // Some deep links use plural "calendarIds"
+    query.set('calendarIds', params.calendarId);
   }
   query.set('ref', 'booking_button');
+  return `${base}?${query.toString()}`;
+}
+
+// Build a URL intended for embedding the direct date/time grid view
+export function buildAcuityEmbedDirectUrl(params: { appointmentType?: string; calendarId?: string }) {
+  const base = 'https://app.acuityscheduling.com/schedule.php';
+  const query = new URLSearchParams();
+  query.set('owner', ACUITY_OWNER_ID);
+  if (params.appointmentType && params.appointmentType.trim().length > 0) {
+    query.set('appointmentType', params.appointmentType);
+  }
+  if (params.calendarId && params.calendarId.trim().length > 0) {
+    query.set('calendarID', params.calendarId);
+    query.set('calendarIds', params.calendarId);
+  }
+  // This ref allows the page to be embedded in iframes
+  query.set('ref', 'embedded_csp');
   return `${base}?${query.toString()}`;
 }
 
