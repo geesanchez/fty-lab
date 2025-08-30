@@ -12,6 +12,7 @@ export interface OfferingConfig {
 }
 
 export const ACUITY_BASE_URL = 'https://book-ftylab.as.me/';
+export const ACUITY_OWNER_ID = process.env.NEXT_PUBLIC_ACUITY_OWNER_ID || '36478958';
 
 export const COACHES: Coach[] = [
   { name: 'Walmer Martinez', calendarId: process.env.NEXT_PUBLIC_ACUITY_WALMER || '' },
@@ -75,6 +76,21 @@ export function buildAcuityUrl(params: { appointmentType?: string; calendarId?: 
     query.set('calendarID', params.calendarId);
   }
   return `${ACUITY_BASE_URL}?${query.toString()}`;
+}
+
+// Build a URL for opening the full Acuity calendar in a new tab, filtered by type and coach
+export function buildAcuityExternalUrl(params: { appointmentType?: string; calendarId?: string }) {
+  const base = 'https://app.acuityscheduling.com/schedule.php';
+  const query = new URLSearchParams();
+  query.set('owner', ACUITY_OWNER_ID);
+  if (params.appointmentType && params.appointmentType.trim().length > 0) {
+    query.set('appointmentType', params.appointmentType);
+  }
+  if (params.calendarId && params.calendarId.trim().length > 0) {
+    query.set('calendarID', params.calendarId);
+  }
+  query.set('ref', 'booking_button');
+  return `${base}?${query.toString()}`;
 }
 
 // Direct purchase links for packages (provided by Acuity)

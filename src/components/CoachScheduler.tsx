@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { COACHES, buildAcuityUrl } from '@/lib/acuity';
+import { COACHES, buildAcuityUrl, buildAcuityExternalUrl } from '@/lib/acuity';
 import { Button } from '@/components/ui/button';
 import AcuityEmbed from '@/components/AcuityEmbed';
 import Link from 'next/link';
@@ -13,7 +13,7 @@ interface CoachSchedulerProps {
 export default function CoachScheduler({ appointmentType }: CoachSchedulerProps) {
   const [coachIdx, setCoachIdx] = useState(0);
   const coach = COACHES[coachIdx];
-  const externalHref = buildAcuityUrl({ appointmentType, calendarId: coach.calendarId });
+  const externalHref = buildAcuityExternalUrl({ appointmentType, calendarId: coach.calendarId });
 
   return (
     <div>
