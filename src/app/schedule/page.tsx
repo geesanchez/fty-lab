@@ -43,6 +43,8 @@ export default function SchedulePage() {
 
   const title = (() => {
     switch (active) {
+      case 'oneOnOne':
+        return OFFERINGS.oneOnOne.title;
       case 'twoOnOne':
         return OFFERINGS.twoOnOne.title;
       case 'threeOnOne':
@@ -58,6 +60,8 @@ export default function SchedulePage() {
 
   const description = (() => {
     switch (active) {
+      case 'oneOnOne':
+        return OFFERINGS.oneOnOne.description;
       case 'twoOnOne':
         return OFFERINGS.twoOnOne.description;
       case 'threeOnOne':
