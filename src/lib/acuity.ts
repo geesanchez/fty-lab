@@ -84,10 +84,16 @@ export const ACUITY_PACK_TWO_ON_ONE_12 =
 export const ACUITY_PACK_TWO_ON_ONE_8 =
   'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2025037';
 
-// 1-on-1 Packs (add your real links when created)
-export const ACUITY_PACK_ONE_ON_ONE_8 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_8 || '';
-export const ACUITY_PACK_ONE_ON_ONE_12 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_12 || '';
-export const ACUITY_PACK_ONE_ON_ONE_4 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_4 || '';
+// 1-on-1 Packs (fall back to known catalog links if env is missing)
+export const ACUITY_PACK_ONE_ON_ONE_4 =
+  process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_4 ||
+  'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2038183';
+export const ACUITY_PACK_ONE_ON_ONE_8 =
+  process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_8 ||
+  'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2038185';
+export const ACUITY_PACK_ONE_ON_ONE_12 =
+  process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_12 ||
+  'https://app.acuityscheduling.com/catalog.php?owner=36478958&action=addCart&clear=1&id=2038186';
 export const ACUITY_PACK_ONE_ON_ONE_1 = process.env.NEXT_PUBLIC_ACUITY_PACK_ONE_ON_ONE_1 || '';
 
 
