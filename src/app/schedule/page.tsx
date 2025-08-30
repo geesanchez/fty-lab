@@ -20,7 +20,7 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 ];
 
 export default function SchedulePage() {
-  const [active, setActive] = useState<TabKey>('twoOnOne');
+  const [active, setActive] = useState<TabKey>('oneOnOne');
 
   const renderActive = () => {
     switch (active) {
