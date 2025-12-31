@@ -124,35 +124,6 @@ export default function About() {
               </CardContent>
             </Card>
 
-            {/* Coach Hugo Gonzalez */}
-            <Card className="hover-gold-border coach-card apple-hover">
-              <CardHeader>
-                <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-brand-black">HG</span>
-                </div>
-                <CardTitle className="text-xl text-center">Coach Hugo Gonzalez</CardTitle>
-                <CardDescription className="text-center">Strength & Conditioning Specialist</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3 text-sm">
-                  <p className="text-gray-600">
-                    14+ years of experience dedicated to physical and mental health transformation. Elite soccer coach with over a decade at collegiate level.
-                  </p>
-                  <div className="space-y-1">
-                    <p className="font-semibold">Specializes in:</p>
-                    <ul className="list-disc list-inside text-gray-600 space-y-1">
-                      <li>Movement mechanics and injury prevention</li>
-                      <li>Coordination and nutrition</li>
-                      <li>Youth development (ages 5+)</li>
-                    </ul>
-                  </div>
-                  <p className="text-gray-600 italic">
-                    True wellness comes from positive behavioral changes that support lifelong habits.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Coach Julio Varela */}
             <Card className="hover-gold-border coach-card apple-hover">
               <CardHeader>
@@ -177,35 +148,6 @@ export default function About() {
                   </div>
                   <p className="text-gray-600 italic">
                     Specializes in technical ability, awareness, and speed of play through indoor and futsal training.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Coach Miguel Gonzalez */}
-            <Card className="hover-gold-border coach-card apple-hover">
-              <CardHeader>
-                <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-3xl font-bold text-brand-black">MG</span>
-                </div>
-                <CardTitle className="text-xl text-center">Coach Miguel Gonzalez</CardTitle>
-                <CardDescription className="text-center">Personal Trainer & Movement Specialist</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3 text-sm">
-                  <p className="text-gray-600">
-                    14+ years transforming bodies, mindsets, and movement patterns. Specializes in long-term health and performance.
-                  </p>
-                  <div className="space-y-1">
-                    <p className="font-semibold">Focus Areas:</p>
-                    <ul className="list-disc list-inside text-gray-600 space-y-1">
-                      <li>Rehabilitation & corrective exercise</li>
-                      <li>Long-term health solutions</li>
-                      <li>Healing, strength & performance</li>
-                    </ul>
-                  </div>
-                  <p className="text-gray-600 italic">
-                    Committed to being the trusted resource for lasting solutions that support total wellness.
                   </p>
                 </div>
               </CardContent>

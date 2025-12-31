@@ -16,9 +16,7 @@ export const ACUITY_OWNER_ID = process.env.NEXT_PUBLIC_ACUITY_OWNER_ID || '36478
 
 export const COACHES: Coach[] = [
   { name: 'Walmer Martinez', calendarId: process.env.NEXT_PUBLIC_ACUITY_WALMER || '' },
-  { name: 'Hugo Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_HUGO || '' },
   { name: 'Julio Varela', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
-  { name: 'Miguel Gonzalez', calendarId: process.env.NEXT_PUBLIC_ACUITY_MIGUEL || '' },
   { name: 'Adrian Rebollar', calendarId: process.env.NEXT_PUBLIC_ACUITY_ADRIAN || '' },
 ];
 
