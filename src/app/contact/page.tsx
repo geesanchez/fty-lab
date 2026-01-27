@@ -283,7 +283,7 @@ export default function Contact() {
                   <CardContent>
                     <div className="space-y-2">
                       <a
-                        href="https://instagram.com/ftylab831"
+                        href="https://instagram.com/fty.lab"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-semibold text-brand-gold hover:underline"
