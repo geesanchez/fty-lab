@@ -116,28 +116,28 @@ export default function SchedulePage() {
           {ACUITY_PACK_ONE_ON_ONE_1 && (
             <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
               <Link href={ACUITY_PACK_ONE_ON_ONE_1} target="_blank" rel="noopener noreferrer">
-                Single Session
+                Single ($100)
               </Link>
             </Button>
           )}
           {ACUITY_PACK_ONE_ON_ONE_4 && (
             <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
               <Link href={ACUITY_PACK_ONE_ON_ONE_4} target="_blank" rel="noopener noreferrer">
-                Buy 4‑Pack
+                Buy 4‑Pack ($360)
               </Link>
             </Button>
           )}
           {ACUITY_PACK_ONE_ON_ONE_8 && (
             <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
               <Link href={ACUITY_PACK_ONE_ON_ONE_8} target="_blank" rel="noopener noreferrer">
-                Buy 8‑Pack
+                Buy 8‑Pack ($680)
               </Link>
             </Button>
           )}
           {ACUITY_PACK_ONE_ON_ONE_12 && (
             <Button asChild className="bg-brand-gold text-brand-black hover:bg-brand-gold/90">
               <Link href={ACUITY_PACK_ONE_ON_ONE_12} target="_blank" rel="noopener noreferrer">
-                Buy 12‑Pack
+                Buy 12‑Pack ($900)
               </Link>
             </Button>
           )}

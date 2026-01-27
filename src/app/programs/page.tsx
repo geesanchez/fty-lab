@@ -55,7 +55,8 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">1-on-1 Training</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
+                <div className="text-4xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500"> /session</span></div>
+                <p className="text-sm text-gray-500">Packs from $75/session</p>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -76,7 +77,8 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">2-on-1 Training</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
+                <div className="text-4xl font-bold text-brand-gold">From $45<span className="text-lg text-gray-500"> /session</span></div>
+                <p className="text-sm text-gray-500">8-Pack $400 | 12-Pack $540</p>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -97,7 +99,7 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">3-on-1 Training</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
+                <div className="text-4xl font-bold text-brand-gold">Contact<span className="text-lg text-gray-500"> for pricing</span></div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -154,13 +156,13 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Group Sessions</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">Varies<span className="text-lg text-gray-500"> /player</span></div>
+                <div className="text-4xl font-bold text-brand-gold">$25–40<span className="text-lg text-gray-500"> /player</span></div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <ul className="text-gray-600 space-y-1">
-                  <li><span className="font-semibold">3–6 players:</span> 60 minutes</li>
-                  <li><span className="font-semibold">7–10 players:</span> 60 minutes</li>
-                  <li><span className="font-semibold">11+ players:</span> 75 minutes</li>
+                  <li><span className="font-semibold">3–6 players:</span> $40/each, 1 hour</li>
+                  <li><span className="font-semibold">7–10 players:</span> $30/each, 1 hour</li>
+                  <li><span className="font-semibold">11+ players:</span> $25/each, 1 hr 15 min</li>
                 </ul>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                   <Link href="/programs/groups">See Upcoming Sessions</Link>
