@@ -13,8 +13,8 @@ export default function RentalsPage() {
       <p className="text-gray-600 mb-8">{config.description}</p>
 
       <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-        <Link href="https://book-ftylab.as.me/" target="_blank">
-          Reserve Field
+        <Link href="/contact">
+          Contact Us to Reserve
         </Link>
       </Button>
     </div>

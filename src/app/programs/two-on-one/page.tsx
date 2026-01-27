@@ -20,8 +20,8 @@ export default function TwoOnOnePage() {
       </div>
 
       <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-        <Link href="https://book-ftylab.as.me/" target="_blank">
-          Book 2-on-1 Training
+        <Link href="/contact">
+          Contact Us to Book
         </Link>
       </Button>
     </div>

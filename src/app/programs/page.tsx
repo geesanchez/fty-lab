@@ -68,7 +68,7 @@ export default function Programs() {
                   <p className="text-gray-600">60 minutes</p>
                 </div>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/programs/one-on-one">View Availability</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -90,7 +90,7 @@ export default function Programs() {
                   <p className="text-gray-600">60 minutes</p>
                 </div>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/programs/two-on-one">View Availability</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -111,7 +111,7 @@ export default function Programs() {
                   <p className="text-gray-600">60 minutes</p>
                 </div>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/programs/three-on-one">View Availability</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -165,7 +165,7 @@ export default function Programs() {
                   <li><span className="font-semibold">11+ players:</span> $25/each, 1 hr 15 min</li>
                 </ul>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/programs/groups">See Upcoming Sessions</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -179,7 +179,7 @@ export default function Programs() {
               <CardContent className="space-y-4">
                 <p className="text-gray-600">Reserve the facility for team training, events, or private sessions.</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/programs/rentals">Reserve Field</Link>
+                  <Link href="/contact">Contact Us</Link>
                 </Button>
               </CardContent>
             </Card>
