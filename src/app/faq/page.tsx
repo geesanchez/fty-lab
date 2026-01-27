@@ -27,11 +27,11 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'Do packages expire?',
-        answer: 'Packages are valid for 6 months from the date of purchase. We recommend scheduling sessions promptly to get the most value from your training.',
+        answer: 'Packages are valid for 1 month from the date of purchase. We recommend scheduling sessions promptly to get the most value from your training.',
       },
       {
         question: 'What payment methods do you accept?',
-        answer: 'We accept all major credit cards through our online booking system. Payment is required at the time of booking.',
+        answer: 'We accept major credit cards through our online booking system, as well as cash and Zelle.',
       },
       {
         question: 'Do you offer refunds?',
