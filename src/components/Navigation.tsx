@@ -148,14 +148,6 @@ export default function Navigation() {
                 />
               </Link>
             ))}
-            <Button
-              asChild
-              className="font-medium px-6 py-2 rounded-full transition-transform duration-200 bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-            >
-              <Link ref={ctaRef} href="https://book-ftylab.as.me/" target="_blank">
-                Book Training
-              </Link>
-            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -244,16 +236,6 @@ export default function Navigation() {
                     {item.name}
                   </Link>
                 ))}
-                <div className="pt-2 pb-6">
-                  <Button
-                    asChild
-                    className="bg-brand-black hover:bg-brand-gold hover:text-brand-black text-white font-medium w-full rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                  >
-                    <Link href="https://book-ftylab.as.me/" target="_blank">
-                      Book Training
-                    </Link>
-                  </Button>
-                </div>
               </div>
             </div>
           </>,

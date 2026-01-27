@@ -56,17 +56,17 @@ export default function Programs() {
               <CardHeader>
                 <CardTitle className="text-2xl">1-on-1 Training</CardTitle>
                 <div className="text-4xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500"> /session</span></div>
-                <p className="text-sm text-gray-500">Packs from $75/session</p>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <p className="font-semibold">Ideal for:</p>
                   <p className="text-gray-600">Private training tailored to the individual. Maximum reps and fully customized coaching.</p>
                 </div>
-                <div className="space-y-2">
-                  <p className="font-semibold">Duration:</p>
-                  <p className="text-gray-600">60 minutes</p>
-                </div>
+                <ul className="text-gray-600 space-y-1 text-sm">
+                  <li><span className="font-semibold">4-Pack:</span> $360 ($90/session)</li>
+                  <li><span className="font-semibold">8-Pack:</span> $680 ($85/session)</li>
+                  <li><span className="font-semibold">12-Pack:</span> $900 ($75/session)</li>
+                </ul>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                   <Link href="/contact">Contact Us</Link>
                 </Button>
