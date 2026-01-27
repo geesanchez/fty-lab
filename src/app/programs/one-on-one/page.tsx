@@ -1,7 +1,6 @@
 'use client';
 
-import { OFFERINGS, ACUITY_PACK_ONE_ON_ONE_1, ACUITY_PACK_ONE_ON_ONE_4, ACUITY_PACK_ONE_ON_ONE_8, ACUITY_PACK_ONE_ON_ONE_12 } from '@/lib/acuity';
-import CoachScheduler from '@/components/CoachScheduler';
+import { OFFERINGS } from '@/lib/acuity';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -10,44 +9,23 @@ export default function OneOnOnePage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
-      <p className="text-gray-600 mb-6">{config.description}</p>
+      <p className="text-gray-600 mb-4">{config.description}</p>
 
-      {(ACUITY_PACK_ONE_ON_ONE_1 || ACUITY_PACK_ONE_ON_ONE_4 || ACUITY_PACK_ONE_ON_ONE_8 || ACUITY_PACK_ONE_ON_ONE_12) && (
-        <div className="flex flex-wrap gap-3 mb-8">
-          {ACUITY_PACK_ONE_ON_ONE_1 && (
-            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
-              <Link href={ACUITY_PACK_ONE_ON_ONE_1} target="_blank" rel="noopener noreferrer">
-                Single ($100)
-              </Link>
-            </Button>
-          )}
-          {ACUITY_PACK_ONE_ON_ONE_4 && (
-            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
-              <Link href={ACUITY_PACK_ONE_ON_ONE_4} target="_blank" rel="noopener noreferrer">
-                Buy 4‑Pack ($360)
-              </Link>
-            </Button>
-          )}
-          {ACUITY_PACK_ONE_ON_ONE_8 && (
-            <Button asChild variant="outline" className="border-brand-gold text-brand-gold">
-              <Link href={ACUITY_PACK_ONE_ON_ONE_8} target="_blank" rel="noopener noreferrer">
-                Buy 8‑Pack ($680)
-              </Link>
-            </Button>
-          )}
-          {ACUITY_PACK_ONE_ON_ONE_12 && (
-            <Button asChild className="bg-brand-gold text-brand-black hover:bg-brand-gold/90">
-              <Link href={ACUITY_PACK_ONE_ON_ONE_12} target="_blank" rel="noopener noreferrer">
-                Buy 12‑Pack ($900)
-              </Link>
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="bg-gray-50 rounded-lg p-6 mb-8 max-w-md">
+        <h2 className="text-xl font-semibold mb-4">Pricing</h2>
+        <ul className="space-y-2 text-gray-700">
+          <li className="flex justify-between"><span>Single Session</span><span className="font-semibold">$100</span></li>
+          <li className="flex justify-between"><span>4-Pack</span><span className="font-semibold">$360 <span className="text-sm text-gray-500">($90/session)</span></span></li>
+          <li className="flex justify-between"><span>8-Pack</span><span className="font-semibold">$680 <span className="text-sm text-gray-500">($85/session)</span></span></li>
+          <li className="flex justify-between"><span>12-Pack</span><span className="font-semibold">$900 <span className="text-sm text-gray-500">($75/session)</span></span></li>
+        </ul>
+      </div>
 
-      <CoachScheduler appointmentType={config.appointmentType} />
+      <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+        <Link href="https://book-ftylab.as.me/" target="_blank">
+          Book 1-on-1 Training
+        </Link>
+      </Button>
     </div>
   );
 }
-
-
