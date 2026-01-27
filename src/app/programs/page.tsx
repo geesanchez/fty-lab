@@ -74,7 +74,7 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">2-on-1 Training</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">From $45<span className="text-lg text-gray-500"> /session</span></div>
+                <div className="text-4xl font-bold text-brand-gold">From $45<span className="text-lg text-gray-500"> /player</span></div>
                 <p className="text-sm text-gray-500">8-Pack $400 | 12-Pack $540</p>
               </CardHeader>
               <CardContent className="space-y-4">
