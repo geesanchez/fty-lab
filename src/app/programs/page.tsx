@@ -67,9 +67,6 @@ export default function Programs() {
                   <li><span className="font-semibold">8-Pack:</span> $680 ($85/session)</li>
                   <li><span className="font-semibold">12-Pack:</span> $900 ($75/session)</li>
                 </ul>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
               </CardContent>
             </Card>
 
@@ -89,9 +86,6 @@ export default function Programs() {
                   <p className="font-semibold">Duration:</p>
                   <p className="text-gray-600">60 minutes</p>
                 </div>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
               </CardContent>
             </Card>
 
@@ -143,9 +137,6 @@ export default function Programs() {
                   <li><span className="font-semibold">7–10 players:</span> $30/each, 1 hour</li>
                   <li><span className="font-semibold">11+ players:</span> $25/each, 1 hr 15 min</li>
                 </ul>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
               </CardContent>
             </Card>
 
@@ -157,12 +148,17 @@ export default function Programs() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-gray-600">Reserve the facility for team training, events, or private sessions.</p>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
               </CardContent>
             </Card>
 
+          </div>
+
+          {/* CTA */}
+          <div className="text-center mt-16 scroll-reveal">
+            <h3 className="text-2xl font-bold mb-4">Ready to train?</h3>
+            <Button asChild size="lg" className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+              <Link href="/contact">Contact Us to Book</Link>
+            </Button>
           </div>
         </div>
       </section>
