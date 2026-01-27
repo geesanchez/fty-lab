@@ -26,7 +26,7 @@ export default function Footer() {
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://instagram.com/ftylab831"
+                href="https://instagram.com/fty.lab"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-300 hover:text-brand-gold transition-colors"

@@ -97,7 +97,7 @@ export default function RootLayout({
               addressCountry: 'US',
             },
             sameAs: [
-              'https://www.instagram.com/ftylab831/',
+              'https://www.instagram.com/fty.lab/',
               'https://book-ftylab.as.me/',
             ],
             openingHoursSpecification: [

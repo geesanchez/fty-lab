@@ -288,7 +288,7 @@ export default function Contact() {
                         rel="noopener noreferrer"
                         className="font-semibold text-brand-gold hover:underline"
                       >
-                        @ftylab831
+                        @fty.lab
                       </a>
                       <p className="text-sm text-gray-500">
                         Follow us for training videos, player highlights, and facility updates
