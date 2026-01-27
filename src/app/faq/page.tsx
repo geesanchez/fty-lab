@@ -139,7 +139,7 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'What\'s the 4v4 pickup soccer?',
-        answer: 'Monday nights 8-10pm, $10/session, limited to 20 adult players (18+). Winner-stays-on format focused on competitive play and fitness.',
+        answer: '$10/session, limited to 20 adult players (18+). Winner-stays-on format focused on competitive play and fitness. Check our booking page for upcoming dates.',
       },
     ],
   },

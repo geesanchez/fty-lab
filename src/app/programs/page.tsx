@@ -125,7 +125,7 @@ export default function Programs() {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <p className="font-semibold">Schedule:</p>
-                  <p className="text-gray-600">Monday nights 8-10 PM</p>
+                  <p className="text-gray-600">Check booking for dates</p>
                 </div>
                 <div className="space-y-2">
                   <p className="font-semibold">Format:</p>
