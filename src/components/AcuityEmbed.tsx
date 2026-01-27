@@ -5,13 +5,14 @@ import { buildAcuityUrl, buildAcuityEmbedDirectUrl } from '@/lib/acuity';
 
 interface AcuityEmbedProps {
   appointmentType?: string;
+  coachSlug?: string;
   calendarId?: string;
   height?: number;
 }
 
-export default function AcuityEmbed({ appointmentType, calendarId, height = 900 }: AcuityEmbedProps) {
-  // Use the direct grid when possible (appointmentType+calendarId)
-  const src = buildAcuityEmbedDirectUrl({ appointmentType, calendarId }) || buildAcuityUrl({ appointmentType, calendarId });
+export default function AcuityEmbed({ appointmentType, coachSlug, calendarId, height = 900 }: AcuityEmbedProps) {
+  // Use coach slug for direct URLs, fall back to calendarId
+  const src = buildAcuityEmbedDirectUrl({ appointmentType, coachSlug, calendarId }) || buildAcuityUrl({ appointmentType, coachSlug, calendarId });
   return (
     <div className="w-full">
       <Script src="https://embed.acuityscheduling.com/js/embed.js" strategy="lazyOnload" />

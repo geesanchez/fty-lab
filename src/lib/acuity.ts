@@ -1,6 +1,7 @@
 export interface Coach {
   name: string;
-  calendarId?: string; // Acuity calendarID
+  slug: string; // URL slug like "coach-walmer"
+  calendarId?: string; // Acuity calendarID (for API use)
 }
 
 export interface OfferingConfig {
@@ -15,9 +16,9 @@ export const ACUITY_BASE_URL = 'https://book-ftylab.as.me/';
 export const ACUITY_OWNER_ID = process.env.NEXT_PUBLIC_ACUITY_OWNER_ID || '36478958';
 
 export const COACHES: Coach[] = [
-  { name: 'Walmer Martinez', calendarId: process.env.NEXT_PUBLIC_ACUITY_WALMER || '' },
-  { name: 'Julio Varela', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
-  { name: 'Adrian Rebollar', calendarId: process.env.NEXT_PUBLIC_ACUITY_ADRIAN || '' },
+  { name: 'Walmer Martinez', slug: 'coach-walmer', calendarId: process.env.NEXT_PUBLIC_ACUITY_WALMER || '' },
+  { name: 'Julio Varela', slug: 'coach-julio', calendarId: process.env.NEXT_PUBLIC_ACUITY_JULIO || '' },
+  { name: 'Adrian Rebollar', slug: 'coach-adrian', calendarId: process.env.NEXT_PUBLIC_ACUITY_ADRIAN || '' },
 ];
 
 export const OFFERINGS: Record<string, OfferingConfig> = {
@@ -59,12 +60,23 @@ export const OFFERINGS: Record<string, OfferingConfig> = {
   rentals: {
     slug: 'rentals',
     title: 'Field Rentals',
-    description: 'Reserve the facility for team training, events, or private sessions. $250 per hour.',
+    description: 'Reserve the facility for team training, events, or private sessions. $200 per hour.',
     appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_RENTALS || '',
   },
 };
 
-export function buildAcuityUrl(params: { appointmentType?: string; calendarId?: string }) {
+export function buildAcuityUrl(params: { appointmentType?: string; coachSlug?: string; calendarId?: string }) {
+  // If we have a coach slug, use the direct URL format
+  if (params.coachSlug) {
+    const base = `${ACUITY_BASE_URL}${params.coachSlug}`;
+    const query = new URLSearchParams();
+    query.set('embed', 'true');
+    if (params.appointmentType && params.appointmentType.trim().length > 0) {
+      query.set('appointmentType', params.appointmentType);
+    }
+    return `${base}?${query.toString()}`;
+  }
+  // Fallback to calendarId approach
   const query = new URLSearchParams();
   query.set('embed', 'true');
   if (params.appointmentType && params.appointmentType.trim().length > 0) {
@@ -77,7 +89,17 @@ export function buildAcuityUrl(params: { appointmentType?: string; calendarId?: 
 }
 
 // Build a URL for opening the full Acuity calendar in a new tab, filtered by type and coach
-export function buildAcuityExternalUrl(params: { appointmentType?: string; calendarId?: string }) {
+export function buildAcuityExternalUrl(params: { appointmentType?: string; coachSlug?: string; calendarId?: string }) {
+  // If we have a coach slug, use the direct URL format
+  if (params.coachSlug) {
+    const base = `${ACUITY_BASE_URL}${params.coachSlug}`;
+    const query = new URLSearchParams();
+    if (params.appointmentType && params.appointmentType.trim().length > 0) {
+      query.set('appointmentType', params.appointmentType);
+    }
+    return `${base}?${query.toString()}`;
+  }
+  // Fallback to schedule.php with calendarId
   const base = 'https://app.acuityscheduling.com/schedule.php';
   const query = new URLSearchParams();
   query.set('owner', ACUITY_OWNER_ID);
@@ -86,7 +108,6 @@ export function buildAcuityExternalUrl(params: { appointmentType?: string; calen
   }
   if (params.calendarId && params.calendarId.trim().length > 0) {
     query.set('calendarID', params.calendarId);
-    // Some deep links use plural "calendarIds"
     query.set('calendarIds', params.calendarId);
   }
   query.set('ref', 'booking_button');
@@ -94,7 +115,18 @@ export function buildAcuityExternalUrl(params: { appointmentType?: string; calen
 }
 
 // Build a URL intended for embedding the direct date/time grid view
-export function buildAcuityEmbedDirectUrl(params: { appointmentType?: string; calendarId?: string }) {
+export function buildAcuityEmbedDirectUrl(params: { appointmentType?: string; coachSlug?: string; calendarId?: string }) {
+  // If we have a coach slug, use the direct URL format for embedding
+  if (params.coachSlug) {
+    const base = `${ACUITY_BASE_URL}${params.coachSlug}`;
+    const query = new URLSearchParams();
+    query.set('embed', 'true');
+    if (params.appointmentType && params.appointmentType.trim().length > 0) {
+      query.set('appointmentType', params.appointmentType);
+    }
+    return `${base}?${query.toString()}`;
+  }
+  // Fallback to schedule.php approach
   const base = 'https://app.acuityscheduling.com/schedule.php';
   const query = new URLSearchParams();
   query.set('owner', ACUITY_OWNER_ID);
@@ -105,7 +137,6 @@ export function buildAcuityEmbedDirectUrl(params: { appointmentType?: string; ca
     query.set('calendarID', params.calendarId);
     query.set('calendarIds', params.calendarId);
   }
-  // This ref allows the page to be embedded in iframes
   query.set('ref', 'embedded_csp');
   return `${base}?${query.toString()}`;
 }

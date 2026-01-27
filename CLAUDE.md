@@ -43,7 +43,7 @@ The scheduling system uses Acuity Scheduling with:
 - **2-on-1**: 8-Pack $400, 12-Pack $540
 - **Groups**: 3-6 players $40/each, 7-10 $30/each, 11+ $25/each
 - **Pick-up**: $10/player
-- **Field Rentals**: $250/hour
+- **Field Rentals**: $200/hour
 - **3-on-1**: Contact for pricing
 
 ### Animation System

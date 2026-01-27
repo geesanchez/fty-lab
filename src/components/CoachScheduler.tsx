@@ -13,7 +13,7 @@ interface CoachSchedulerProps {
 export default function CoachScheduler({ appointmentType }: CoachSchedulerProps) {
   const [coachIdx, setCoachIdx] = useState(0);
   const coach = COACHES[coachIdx];
-  const externalHref = buildAcuityExternalUrl({ appointmentType, calendarId: coach.calendarId });
+  const externalHref = buildAcuityExternalUrl({ appointmentType, coachSlug: coach.slug });
 
   return (
     <div>
@@ -39,7 +39,7 @@ export default function CoachScheduler({ appointmentType }: CoachSchedulerProps)
         </Button>
       </div>
 
-      <AcuityEmbed appointmentType={appointmentType} calendarId={coach.calendarId} />
+      <AcuityEmbed appointmentType={appointmentType} coachSlug={coach.slug} />
     </div>
   );
 }
