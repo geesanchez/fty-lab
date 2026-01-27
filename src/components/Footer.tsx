@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function Footer() {
   return (
@@ -69,20 +68,14 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact & Newsletter */}
+          {/* Contact */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold">Stay Connected</h3>
+            <h3 className="text-lg font-semibold">Contact</h3>
             <div className="space-y-2 text-sm text-gray-300">
               <p>121A Hall Rd</p>
               <p>Watsonville, CA 95076</p>
               <p>(831) 359-1586</p>
               <p>ftylab831@gmail.com</p>
-            </div>
-
-            {/* Newsletter Signup */}
-            <div className="space-y-3">
-              <p className="text-sm font-medium">Get training tips and updates!</p>
-              <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
             </div>
           </div>
         </div>
