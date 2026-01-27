@@ -279,35 +279,37 @@ export default function HomePage() {
       <section ref={programsRef} className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto programs-content">
           <div className="text-center mb-16 scroll-reveal">
-            <h2 className="text-4xl font-bold mb-4">Our Training Programs</h2>
+            <h2 className="text-4xl font-bold mb-4">Most Popular Programs</h2>
             <p className="text-xl text-gray-600">
-              Choose the program that fits your schedule and goals
+              Personalized training to elevate your game
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
-                <CardTitle className="text-xl">2-on-1 Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
+                <CardTitle className="text-xl">1-on-1 Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500"> /session</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-gray-600">Partner training with high reps and targeted coaching</p>
+                <p className="text-gray-600">Private training with maximum reps and fully customized coaching</p>
+                <p className="text-sm text-gray-500">Packs available from $75/session</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
+                  <Link href="/contact">Get Started</Link>
                 </Button>
               </CardContent>
             </Card>
 
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
-                <CardTitle className="text-xl">Group Sessions</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">Varies<span className="text-lg text-gray-500"> /player</span></div>
+                <CardTitle className="text-xl">2-on-1 Training</CardTitle>
+                <div className="text-3xl font-bold text-brand-gold">From $45<span className="text-lg text-gray-500"> /session</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="text-gray-600">3–6 players (60m), 7–10 players (60m), 11+ players (75m)</p>
+                <p className="text-gray-600">Partner training with high reps and detailed feedback</p>
+                <p className="text-sm text-gray-500">8-Pack $400 | 12-Pack $540</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
+                  <Link href="/contact">Get Started</Link>
                 </Button>
               </CardContent>
             </Card>
