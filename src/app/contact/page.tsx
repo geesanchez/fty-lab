@@ -5,15 +5,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import NewsletterSignup from '@/components/NewsletterSignup';
+
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || '';
 
 export default function Contact() {
   const heroRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLElement>(null);
   const faqRef = useRef<HTMLElement>(null);
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   return (
     <div className="min-h-screen">
@@ -69,91 +72,140 @@ export default function Contact() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <form className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName">First Name *</Label>
-                        <Input
-                          id="firstName"
-                          name="firstName"
-                          placeholder="Enter your first name"
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName">Last Name *</Label>
-                        <Input
-                          id="lastName"
-                          name="lastName"
-                          placeholder="Enter your last name"
-                          required
-                        />
-                      </div>
+                  {formStatus === 'success' ? (
+                    <div className="text-center py-8">
+                      <div className="text-4xl mb-4">✓</div>
+                      <h3 className="text-xl font-semibold text-green-600 mb-2">Message Sent!</h3>
+                      <p className="text-gray-600">We'll get back to you within 24 hours.</p>
+                      <Button
+                        onClick={() => setFormStatus('idle')}
+                        variant="outline"
+                        className="mt-4"
+                      >
+                        Send Another Message
+                      </Button>
                     </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address *</Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="Enter your email address"
-                        required
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="playerAge">Player Age (if applicable)</Label>
-                      <Input
-                        id="playerAge"
-                        name="playerAge"
-                        type="number"
-                        placeholder="Enter player's age"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="subject">Subject *</Label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        placeholder="What is your inquiry about?"
-                        required
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Message *</Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        placeholder="Tell us more about your inquiry, goals, or questions..."
-                        rows={5}
-                        required
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                  ) : (
+                    <form
+                      action={FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : '#'}
+                      method="POST"
+                      className="space-y-6"
+                      onSubmit={async (e) => {
+                        if (!FORMSPREE_ID) {
+                          e.preventDefault();
+                          window.location.href = `mailto:ftylab831@gmail.com?subject=${encodeURIComponent((e.currentTarget.elements.namedItem('subject') as HTMLInputElement)?.value || 'Contact Form')}&body=${encodeURIComponent((e.currentTarget.elements.namedItem('message') as HTMLTextAreaElement)?.value || '')}`;
+                          return;
+                        }
+                        e.preventDefault();
+                        setFormStatus('submitting');
+                        try {
+                          const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+                            method: 'POST',
+                            body: new FormData(e.currentTarget),
+                            headers: { 'Accept': 'application/json' }
+                          });
+                          if (response.ok) {
+                            setFormStatus('success');
+                          } else {
+                            setFormStatus('error');
+                          }
+                        } catch {
+                          setFormStatus('error');
+                        }
+                      }}
                     >
-                      Send Message
-                    </Button>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="firstName">First Name *</Label>
+                          <Input
+                            id="firstName"
+                            name="firstName"
+                            placeholder="Enter your first name"
+                            required
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="lastName">Last Name *</Label>
+                          <Input
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Enter your last name"
+                            required
+                          />
+                        </div>
+                      </div>
 
-                    <p className="text-sm text-gray-500 text-center">
-                      We'll respond within 24 hours during business days
-                    </p>
-                  </form>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email Address *</Label>
+                        <Input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="Enter your email address"
+                          required
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Phone Number</Label>
+                        <Input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          placeholder="Enter your phone number"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="playerAge">Player Age (if applicable)</Label>
+                        <Input
+                          id="playerAge"
+                          name="playerAge"
+                          type="number"
+                          placeholder="Enter player's age"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="subject">Subject *</Label>
+                        <Input
+                          id="subject"
+                          name="subject"
+                          placeholder="What is your inquiry about?"
+                          required
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="message">Message *</Label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          placeholder="Tell us more about your inquiry, goals, or questions..."
+                          rows={5}
+                          required
+                        />
+                      </div>
+
+                      {formStatus === 'error' && (
+                        <p className="text-red-600 text-sm text-center">
+                          Something went wrong. Please try again or email us directly at ftylab831@gmail.com
+                        </p>
+                      )}
+
+                      <Button
+                        type="submit"
+                        disabled={formStatus === 'submitting'}
+                        className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                      >
+                        {formStatus === 'submitting' ? 'Sending...' : 'Send Message'}
+                      </Button>
+
+                      <p className="text-sm text-gray-500 text-center">
+                        We'll respond within 24 hours during business days
+                      </p>
+                    </form>
+                  )}
                 </CardContent>
               </Card>
             </div>
