@@ -63,7 +63,6 @@ export default function Footer() {
             <h3 className="text-lg font-semibold">Programs</h3>
             <div className="space-y-2 text-sm text-gray-300">
               <Link href="/programs/two-on-one" className="block hover:text-brand-gold transition-colors">2-on-1 Training</Link>
-              <Link href="/programs/three-on-one" className="block hover:text-brand-gold transition-colors">3-on-1 Training</Link>
               <Link href="/programs/groups" className="block hover:text-brand-gold transition-colors">Group Sessions</Link>
               <Link href="/programs/pickup" className="block hover:text-brand-gold transition-colors">Private Pick-up</Link>
               <Link href="/programs/rentals" className="block hover:text-brand-gold transition-colors">Field Rentals</Link>

@@ -95,27 +95,6 @@ export default function Programs() {
               </CardContent>
             </Card>
 
-            {/* 3-on-1 Training */}
-            <Card className="hover-gold-border program-card apple-hover">
-              <CardHeader>
-                <CardTitle className="text-2xl">3-on-1 Training</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">Contact<span className="text-lg text-gray-500"> for pricing</span></div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <p className="font-semibold">Ideal for:</p>
-                  <p className="text-gray-600">Small unit work (triangles/combos) with individual coaching</p>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-semibold">Duration:</p>
-                  <p className="text-gray-600">60 minutes</p>
-                </div>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
             {/* 4v4 Pickup Soccer */}
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>

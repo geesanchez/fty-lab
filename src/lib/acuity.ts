@@ -36,13 +36,6 @@ export const OFFERINGS: Record<string, OfferingConfig> = {
     appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_TWO_ON_ONE || '',
     coaches: COACHES,
   },
-  threeOnOne: {
-    slug: 'three-on-one',
-    title: '3-on-1 Training',
-    description: 'Small unit play (triangles/combos) with individual coaching.',
-    appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_THREE_ON_ONE || '',
-    coaches: COACHES,
-  },
   groups: {
     slug: 'groups',
     title: 'Group Sessions',

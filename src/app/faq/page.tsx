@@ -74,8 +74,8 @@ const FAQ_DATA: FAQCategory[] = [
         answer: 'We welcome players aged 5-18, with programs designed for different skill levels and developmental stages. Our coaches adapt training methods to each age group\'s needs.',
       },
       {
-        question: 'What\'s the difference between 1-on-1, 2-on-1, and 3-on-1?',
-        answer: '1-on-1 offers maximum personalized attention and reps. 2-on-1 allows partner work and competitive drills. 3-on-1 enables small-sided tactical exercises like triangles and combinations.',
+        question: 'What\'s the difference between 1-on-1 and 2-on-1?',
+        answer: '1-on-1 offers maximum personalized attention and reps. 2-on-1 allows partner work and competitive drills with a training partner.',
       },
       {
         question: 'Can I try a session before committing to a package?',

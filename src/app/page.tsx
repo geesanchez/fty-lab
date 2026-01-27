@@ -301,19 +301,6 @@ export default function HomePage() {
 
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
-                <CardTitle className="text-xl">3-on-1 Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">Custom<span className="text-lg text-gray-500"> /session</span></div>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-gray-600">Small unit play (triangles/combos) with feedback</p>
-                <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-                  <Link href="/contact">Contact Us</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="hover-gold-border program-card apple-hover">
-              <CardHeader>
                 <CardTitle className="text-xl">Group Sessions</CardTitle>
                 <div className="text-3xl font-bold text-brand-gold">Varies<span className="text-lg text-gray-500"> /player</span></div>
               </CardHeader>
