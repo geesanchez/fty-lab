@@ -210,14 +210,9 @@ export default function FAQPage() {
           <p className="text-gray-300 mb-8">
             Can't find what you're looking for? Reach out and we'll get back to you within 24 hours.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-              <Link href="/contact">Contact Us</Link>
-            </Button>
-            <Button asChild variant="outline" className="border-white text-white hover:bg-white/10">
-              <Link href="/schedule">Book a Session</Link>
-            </Button>
-          </div>
+          <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+            <Link href="/contact">Contact Us</Link>
+          </Button>
         </div>
       </section>
     </div>
