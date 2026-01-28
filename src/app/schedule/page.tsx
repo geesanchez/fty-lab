@@ -8,14 +8,13 @@ import { OFFERINGS, ACUITY_PACK_TWO_ON_ONE_12, ACUITY_PACK_TWO_ON_ONE_8, ACUITY_
 import Link from 'next/link';
  
 
-type TabKey = 'oneOnOne' | 'twoOnOne' | 'threeOnOne' | 'groups' | 'pickup' | 'rentals';
+type TabKey = 'oneOnOne' | 'twoOnOne' | 'groups' | 'pickup' | 'rentals';
 
 const TABS: Array<{ key: TabKey; label: string }> = [
   { key: 'oneOnOne', label: '1-on-1' },
   { key: 'twoOnOne', label: '2-on-1' },
-  { key: 'threeOnOne', label: '3-on-1' },
   { key: 'groups', label: 'Groups' },
-  { key: 'pickup', label: 'Private Pick-up' },
+  { key: 'pickup', label: '4v4 Pickup' },
   { key: 'rentals', label: 'Field Rentals' },
 ];
 
@@ -28,8 +27,6 @@ export default function SchedulePage() {
         return <CoachScheduler appointmentType={OFFERINGS.oneOnOne.appointmentType} />;
       case 'twoOnOne':
         return <CoachScheduler appointmentType={OFFERINGS.twoOnOne.appointmentType} />;
-      case 'threeOnOne':
-        return <CoachScheduler appointmentType={OFFERINGS.threeOnOne.appointmentType} />;
       case 'groups':
         return <AcuityEmbed appointmentType={OFFERINGS.groups.appointmentType} />;
       case 'pickup':
@@ -47,8 +44,6 @@ export default function SchedulePage() {
         return OFFERINGS.oneOnOne.title;
       case 'twoOnOne':
         return OFFERINGS.twoOnOne.title;
-      case 'threeOnOne':
-        return OFFERINGS.threeOnOne.title;
       case 'groups':
         return OFFERINGS.groups.title;
       case 'pickup':
@@ -64,8 +59,6 @@ export default function SchedulePage() {
         return OFFERINGS.oneOnOne.description;
       case 'twoOnOne':
         return OFFERINGS.twoOnOne.description;
-      case 'threeOnOne':
-        return OFFERINGS.threeOnOne.description;
       case 'groups':
         return OFFERINGS.groups.description;
       case 'pickup':

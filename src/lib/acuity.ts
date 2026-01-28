@@ -45,8 +45,8 @@ export const OFFERINGS: Record<string, OfferingConfig> = {
   },
   pickup: {
     slug: 'pickup',
-    title: 'Private Pick-up',
-    description: 'Schedule a private pick-up game.',
+    title: '4v4 Pickup Soccer',
+    description: '$10/session for adults 18+. Winner-stays-on format, limited to 20 players.',
     appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_PICKUP || '',
     coaches: COACHES,
   },
