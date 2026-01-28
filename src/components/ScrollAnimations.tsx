@@ -72,6 +72,7 @@ export default function ScrollAnimations({
     if (heroRef?.current) {
       const isSmallScreen = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
       if (!isSmallScreen) {
+      let videoRaf = 0;
       ScrollTrigger.create({
         trigger: heroRef.current,
         start: "top top",
@@ -79,11 +80,14 @@ export default function ScrollAnimations({
         pin: true,
         scrub: 1,
         onUpdate: (self) => {
-          // Scrubbed video effect (if video exists)
-          const video = heroRef.current?.querySelector('video');
-          if (video && video.duration) {
-            video.currentTime = self.progress * video.duration;
-          }
+          // Scrubbed video effect with requestAnimationFrame for performance
+          cancelAnimationFrame(videoRaf);
+          videoRaf = requestAnimationFrame(() => {
+            const video = heroRef.current?.querySelector('video');
+            if (video && video.duration) {
+              video.currentTime = self.progress * video.duration;
+            }
+          });
         }
       });
       }

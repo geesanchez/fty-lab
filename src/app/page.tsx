@@ -44,6 +44,8 @@ export default function HomePage() {
            <div className="lg:hidden relative">
              {/* Mobile Video Background - Contained to Hero */}
              <div className="relative h-screen overflow-hidden">
+               {/* Animated gradient mesh */}
+               <div className="hero-mesh"></div>
                <video
                  ref={mobileVideoRef}
                  autoPlay
@@ -57,25 +59,25 @@ export default function HomePage() {
                  <source src="/hero-video.webm" type="video/webm" />
                </video>
              </div>
-             
+
              {/* Text Content - Half Overlays Video, Half Below */}
              <div className="relative -mt-[90vh] z-8">
                <div className="min-h-screen bg-gradient-to-t from-brand-black via-brand-black/95 via-30% to-transparent px-6 pt-[40vh] pb-12 text-center space-y-8">
                  <div className="space-y-6">
-                   <h1 className="text-3xl md:text-3xl font-bold leading-tight hero-text text-white">
-                     Train like a pro<br />
-                     <span className="text-brand-gold">With a pro</span>
+                   <h1 className="font-display text-5xl md:text-6xl leading-none hero-text text-white hero-reveal hero-reveal-1">
+                     <span className="block">TRAIN LIKE A PRO</span>
+                     <span className="text-brand-gold text-glow accent-line">WITH A PRO</span>
                    </h1>
-                   <p className="text-lg md:text-xl text-gray-300 max-w-sm mx-auto hero-text">
+                   <p className="text-lg md:text-xl text-gray-300 max-w-sm mx-auto hero-text hero-reveal hero-reveal-2">
                      Elite soccer training facility in Watsonville, CA
                    </p>
                  </div>
-                 
-                 <div className="flex flex-col gap-4 max-w-sm mx-auto hero-text">
+
+                 <div className="flex flex-col gap-4 max-w-sm mx-auto hero-text hero-reveal hero-reveal-3">
                    <Button
                      asChild
                      size="lg"
-                     className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                     className="hero-btn-primary bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
                    >
                       <Link href="/contact">
                        Book Training
@@ -93,19 +95,19 @@ export default function HomePage() {
                    </Button>
                  </div>
 
-                 {/* Mobile Stats */}
-                 <div className="grid grid-cols-3 gap-6 pt-8 max-w-sm mx-auto hero-text">
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">Year-Round</div>
-                     <div className="text-xs text-gray-300">Training</div>
+                 {/* Mobile Stats with hover glow */}
+                 <div className="grid grid-cols-3 gap-4 pt-8 max-w-sm mx-auto hero-text hero-reveal hero-reveal-4">
+                   <div className="stat-card text-center">
+                     <div className="stat-value text-lg font-bold text-brand-gold">Year-Round</div>
+                     <div className="text-xs text-gray-300 mt-1">Training</div>
                    </div>
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">5-18</div>
-                     <div className="text-xs text-gray-300">Age Groups</div>
+                   <div className="stat-card text-center">
+                     <div className="stat-value text-lg font-bold text-brand-gold">5-18</div>
+                     <div className="text-xs text-gray-300 mt-1">Age Groups</div>
                    </div>
-                   <div className="text-center">
-                     <div className="text-lg font-bold text-brand-gold">Pro</div>
-                     <div className="text-xs text-gray-300">Level Coaching</div>
+                   <div className="stat-card text-center">
+                     <div className="stat-value text-lg font-bold text-brand-gold">Pro</div>
+                     <div className="text-xs text-gray-300 mt-1">Level Coaching</div>
                    </div>
                  </div>
                </div>
@@ -113,25 +115,28 @@ export default function HomePage() {
            </div>
 
            {/* Desktop: Two Column Grid */}
-           <div className="hidden lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[90vh]">
-             
+           <div className="hidden lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[90vh] relative">
+             {/* Geometric accent shapes */}
+             <div className="hero-geometric hero-geometric-1"></div>
+             <div className="hero-geometric hero-geometric-2"></div>
+
              {/* Desktop Left Column - Text Content */}
-             <div className="space-y-8 py-24">
+             <div className="space-y-8 py-24 relative z-10">
                <div className="space-y-6">
-                 <h1 className="text-6xl xl:text-7xl font-bold leading-tight hero-text">
-                   Train like a pro<br />
-                   <span className="text-brand-gold">With a pro</span>
+                 <h1 className="font-display text-7xl xl:text-8xl leading-none hero-text hero-reveal hero-reveal-1">
+                   <span className="block text-white">TRAIN LIKE A PRO</span>
+                   <span className="text-brand-gold text-glow accent-line">WITH A PRO</span>
                  </h1>
-                 <p className="text-xl lg:text-2xl text-gray-300 hero-text">
+                 <p className="text-xl lg:text-2xl text-gray-300 hero-text hero-reveal hero-reveal-2 max-w-lg">
                    Elite soccer training facility in Watsonville, CA
                  </p>
                </div>
                
-               <div className="flex gap-4 hero-text">
+               <div className="flex gap-4 hero-text hero-reveal hero-reveal-3">
                  <Button
                    asChild
                    size="lg"
-                   className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
+                   className="hero-btn-primary bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold text-lg px-8 py-4 transform hover:scale-105 transition-all duration-300"
                  >
                     <Link href="/contact">
                      Book Training
@@ -149,25 +154,27 @@ export default function HomePage() {
                  </Button>
                </div>
 
-               {/* Desktop Stats */}
-               <div className="grid grid-cols-3 gap-6 pt-8 hero-text">
-                 <div className="text-left">
-                   <div className="text-3xl font-bold text-brand-gold">Year-Round</div>
-                   <div className="text-sm text-gray-300">Training</div>
+               {/* Desktop Stats with hover glow */}
+               <div className="grid grid-cols-3 gap-4 pt-8 hero-text hero-reveal hero-reveal-4">
+                 <div className="stat-card">
+                   <div className="stat-value text-3xl font-bold text-brand-gold">Year-Round</div>
+                   <div className="text-sm text-gray-300 mt-1">Training</div>
                  </div>
-                 <div className="text-left">
-                   <div className="text-3xl font-bold text-brand-gold">5-18</div>
-                   <div className="text-sm text-gray-300">Age Groups</div>
+                 <div className="stat-card">
+                   <div className="stat-value text-3xl font-bold text-brand-gold">5-18</div>
+                   <div className="text-sm text-gray-300 mt-1">Age Groups</div>
                  </div>
-                 <div className="text-left">
-                   <div className="text-3xl font-bold text-brand-gold">Pro</div>
-                   <div className="text-sm text-gray-300">Level Coaching</div>
+                 <div className="stat-card">
+                   <div className="stat-value text-3xl font-bold text-brand-gold">Pro</div>
+                   <div className="text-sm text-gray-300 mt-1">Level Coaching</div>
                  </div>
                </div>
              </div>
 
              {/* Desktop Right Column - Cinematic Video */}
              <div className="relative w-full h-full">
+               {/* Animated gradient mesh */}
+               <div className="hero-mesh"></div>
                <div className="absolute inset-0 w-full h-full">
                  <div className="relative w-full h-full overflow-hidden">
                    <video
@@ -218,7 +225,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                   <span className="text-2xl">⚽</span>
                 </div>
                 <CardTitle>Professional Coaching</CardTitle>
@@ -232,7 +239,7 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                   <span className="text-2xl">👥</span>
                 </div>
                 <CardTitle>Small Group Training</CardTitle>
@@ -246,7 +253,7 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                   <span className="text-2xl">🎯</span>
                 </div>
                 <CardTitle>Technical Skills Focus</CardTitle>
@@ -260,7 +267,7 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                   <span className="text-2xl">🏆</span>
                 </div>
                 <CardTitle>All Skill Levels</CardTitle>

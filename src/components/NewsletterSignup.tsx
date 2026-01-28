@@ -33,17 +33,20 @@ export default function NewsletterSignup({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col space-y-4">
+    <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col space-y-4" aria-label="Newsletter signup">
       <div className="flex space-x-4">
+        <label htmlFor="newsletter-email" className="sr-only">Email address</label>
         <Input
+          id="newsletter-email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           required
           disabled={status === 'loading'}
-          className={darkMode 
-            ? "flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400" 
+          aria-describedby="newsletter-hint"
+          className={darkMode
+            ? "flex-1 bg-gray-800 border-gray-700 text-white placeholder-gray-400"
             : "flex-1"
           }
         />
@@ -57,11 +60,11 @@ export default function NewsletterSignup({
       </div>
       
       {status === 'success' ? (
-        <p className="text-sm text-green-500">
-          ✓ Redirecting to Substack to complete your subscription...
+        <p className="text-sm text-green-500" role="status" aria-live="polite">
+          <span aria-hidden="true">✓</span> Redirecting to Substack to complete your subscription...
         </p>
       ) : (
-        <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+        <p id="newsletter-hint" className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
           <span className="inline-flex items-center">
             Subscribe with 
             <svg className="ml-1 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">

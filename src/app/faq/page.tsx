@@ -157,15 +157,17 @@ function FAQAccordion({ items }: { items: FAQItem[] }) {
         >
           <button
             onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-            className="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
+            aria-expanded={openIndex === idx}
+            aria-controls={`faq-answer-${idx}`}
+            className="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             <span className="font-medium text-gray-900">{item.question}</span>
-            <span className="text-brand-gold text-xl">
+            <span className="text-brand-gold text-xl" aria-hidden="true">
               {openIndex === idx ? '−' : '+'}
             </span>
           </button>
           {openIndex === idx && (
-            <div className="px-4 pb-4 text-gray-600">
+            <div id={`faq-answer-${idx}`} className="px-4 pb-4 text-gray-600">
               {item.answer}
             </div>
           )}

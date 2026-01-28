@@ -73,8 +73,8 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {formStatus === 'success' ? (
-                    <div className="text-center py-8">
-                      <div className="text-4xl mb-4">✓</div>
+                    <div className="text-center py-8" role="status" aria-live="polite">
+                      <div className="text-4xl mb-4" aria-hidden="true">✓</div>
                       <h3 className="text-xl font-semibold text-green-600 mb-2">Message Sent!</h3>
                       <p className="text-gray-600">We'll get back to you within 24 hours.</p>
                       <Button
@@ -224,7 +224,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span>📍</span>
+                      <span aria-hidden="true">📍</span>
                       <span>Location</span>
                     </CardTitle>
                   </CardHeader>
@@ -242,7 +242,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span>📞</span>
+                      <span aria-hidden="true">📞</span>
                       <span>Phone</span>
                     </CardTitle>
                   </CardHeader>
@@ -259,7 +259,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span>✉️</span>
+                      <span aria-hidden="true">✉️</span>
                       <span>Email</span>
                     </CardTitle>
                   </CardHeader>
@@ -276,7 +276,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span>📱</span>
+                      <span aria-hidden="true">📱</span>
                       <span>Social Media</span>
                     </CardTitle>
                   </CardHeader>
@@ -286,9 +286,11 @@ export default function Contact() {
                         href="https://instagram.com/fty.lab"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-brand-gold hover:underline"
+                        aria-label="FTY LAB on Instagram (opens in new window)"
+                        className="font-semibold text-brand-gold hover:underline inline-flex items-center gap-1"
                       >
                         @fty.lab
+                        <span aria-hidden="true" className="text-xs">↗</span>
                       </a>
                       <p className="text-sm text-gray-500">
                         Follow us for training videos, player highlights, and facility updates
