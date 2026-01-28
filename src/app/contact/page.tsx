@@ -297,31 +297,6 @@ export default function Contact() {
                   </CardContent>
                 </Card>
               </div>
-
-
-
-              {/* Quick Booking */}
-              <Card className="hover-gold-border contact-detail-card apple-hover" style={{borderColor: 'hsl(var(--brand-gold))'}}>
-                <CardHeader>
-                  <CardTitle className="text-brand-gold">Ready to Start Training?</CardTitle>
-                  <CardDescription>
-                    Book your first session or schedule a facility tour
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Button
-                    asChild
-                    className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
-                  >
-                    <a href="https://book-ftylab.as.me/" target="_blank" rel="noopener noreferrer">
-                      Book Training Session
-                    </a>
-                  </Button>
-                  <p className="text-sm text-gray-500 text-center">
-                    Ready to start your soccer journey!
-                  </p>
-                </CardContent>
-              </Card>
             </div>
           </div>
         </div>
