@@ -28,6 +28,7 @@ export default function HomePage() {
   }, []);
 
   return (
+    <>
     <div className="min-h-screen bg-white">
       <ScrollAnimations 
         heroRef={heroRef}
@@ -407,19 +408,18 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-
-
-      {/* Newsletter CTA */}
-      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Stay in the Game</h2>
-          <p className="text-xl mb-8 text-gray-300">
-            Get training tips, exclusive drills, and event updates delivered to your inbox
-          </p>
-          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
-        </div>
-      </section>
     </div>
+
+    {/* Newsletter CTA - Outside white wrapper to prevent gap */}
+    <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
+      <div className="container mx-auto text-center">
+        <h2 className="text-3xl font-bold mb-4">Stay in the Game</h2>
+        <p className="text-xl mb-8 text-gray-300">
+          Get training tips, exclusive drills, and event updates delivered to your inbox
+        </p>
+        <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
+      </div>
+    </section>
+  </>
   );
 }

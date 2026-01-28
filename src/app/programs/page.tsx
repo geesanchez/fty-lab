@@ -16,8 +16,9 @@ export default function Programs() {
   const ctaRef = useRef<HTMLElement>(null);
 
   return (
+    <>
     <div className="min-h-screen bg-white">
-      <ScrollAnimations 
+      <ScrollAnimations
         heroRef={heroRef}
         programsRef={programsRef}
         faqRef={faqRef}
@@ -304,19 +305,18 @@ export default function Programs() {
           </div>
         </div>
       </section>
-
-
-
-      {/* Newsletter CTA */}
-      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Start Training?</h2>
-          <p className="text-xl mb-8 text-gray-300">
-            Get training tips, exclusive drills, and updates on new programs
-          </p>
-          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
-        </div>
-      </section>
     </div>
+
+    {/* Newsletter CTA - Outside white wrapper to prevent gap */}
+    <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
+      <div className="container mx-auto text-center">
+        <h2 className="text-3xl font-bold mb-4">Ready to Start Training?</h2>
+        <p className="text-xl mb-8 text-gray-300">
+          Get training tips, exclusive drills, and updates on new programs
+        </p>
+        <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
+      </div>
+    </section>
+    </>
   );
 }
