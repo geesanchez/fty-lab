@@ -144,10 +144,11 @@ export default function Programs() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-2xl">Field Rentals</CardTitle>
-                <div className="text-4xl font-bold text-brand-gold">$200<span className="text-lg text-gray-500"> /hour</span></div>
+                <div className="text-4xl font-bold text-brand-gold">From $150<span className="text-lg text-gray-500"> /hour</span></div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-gray-600">Reserve the facility for team training, events, or private sessions.</p>
+                <p className="text-gray-600">Reserve the facility for team training, events, or private sessions. All equipment included.</p>
+                <p className="text-sm text-gray-500">Single hour $200 | 3+ hours $150/hr</p>
               </CardContent>
             </Card>
 

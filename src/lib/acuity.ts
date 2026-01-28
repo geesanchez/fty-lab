@@ -53,7 +53,7 @@ export const OFFERINGS: Record<string, OfferingConfig> = {
   rentals: {
     slug: 'rentals',
     title: 'Field Rentals',
-    description: 'Reserve the facility for team training, events, or private sessions. $200 per hour.',
+    description: 'Reserve the facility for team training, events, or private sessions. Multi-session packages available.',
     appointmentType: process.env.NEXT_PUBLIC_ACUITY_APPT_RENTALS || '',
   },
 };
