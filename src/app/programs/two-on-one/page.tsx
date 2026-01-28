@@ -14,8 +14,9 @@ export default function TwoOnOnePage() {
       <div className="bg-gray-50 rounded-lg p-6 mb-8 max-w-md">
         <h2 className="text-xl font-semibold mb-4">Pricing</h2>
         <ul className="space-y-2 text-gray-700">
-          <li className="flex justify-between"><span>8-Pack</span><span className="font-semibold">$400 <span className="text-sm text-gray-500">($50/session)</span></span></li>
-          <li className="flex justify-between"><span>12-Pack</span><span className="font-semibold">$540 <span className="text-sm text-gray-500">($45/session)</span></span></li>
+          <li className="flex justify-between"><span>Single Session</span><span className="font-semibold">$50/player</span></li>
+          <li className="flex justify-between"><span>8-Pack</span><span className="font-semibold">$400 <span className="text-sm text-gray-500">($50/player)</span></span></li>
+          <li className="flex justify-between"><span>12-Pack</span><span className="font-semibold">$540 <span className="text-sm text-gray-500">($45/player)</span></span></li>
         </ul>
       </div>
 

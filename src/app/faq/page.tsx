@@ -23,7 +23,7 @@ const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         question: 'How much does training cost?',
-        answer: '1-on-1: $100/session or packs from $75/session (4-pack $360, 8-pack $680, 12-pack $900). 2-on-1: 8-pack $400, 12-pack $540. Groups: $25-40/player depending on size. Field rentals: $200/hour.',
+        answer: '1-on-1: $100/session or packs from $75/session (4-pack $360, 8-pack $680, 12-pack $900). 2-on-1: $50/player or 8-pack $400, 12-pack $540. Groups: $25-40/player depending on size. Field rentals: $200/hour.',
       },
       {
         question: 'Do packages expire?',
@@ -127,7 +127,7 @@ const FAQ_DATA: FAQCategory[] = [
     items: [
       {
         question: 'How does group pricing work?',
-        answer: '3-6 players: $40/player (1 hour). 7-10 players: $30/player (1 hour). 11+ players: $25/player (1 hr 15 min).',
+        answer: '3-6 players: $40/player (1 hour). 7-10 players: $30/player (1 hour). 11+ players: $25/player (1 hour).',
       },
       {
         question: 'Can I book training for my team?',

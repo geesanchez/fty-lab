@@ -303,11 +303,11 @@ export default function HomePage() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-xl">2-on-1 Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">From $45<span className="text-lg text-gray-500"> /player</span></div>
+                <div className="text-3xl font-bold text-brand-gold">$50<span className="text-lg text-gray-500"> /player</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Partner training with high reps and detailed feedback</p>
-                <p className="text-sm text-gray-500">8-Pack $400 | 12-Pack $540</p>
+                <p className="text-sm text-gray-500">8-Pack $400 ($50/ea) | 12-Pack $540 ($45/ea)</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                   <Link href="/contact">Get Started</Link>
                 </Button>

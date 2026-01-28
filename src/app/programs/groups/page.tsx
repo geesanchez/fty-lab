@@ -16,7 +16,7 @@ export default function GroupsPage() {
         <ul className="space-y-2 text-gray-700">
           <li className="flex justify-between"><span>3-6 players</span><span className="font-semibold">$40/player <span className="text-sm text-gray-500">(1 hour)</span></span></li>
           <li className="flex justify-between"><span>7-10 players</span><span className="font-semibold">$30/player <span className="text-sm text-gray-500">(1 hour)</span></span></li>
-          <li className="flex justify-between"><span>11+ players</span><span className="font-semibold">$25/player <span className="text-sm text-gray-500">(1 hr 15 min)</span></span></li>
+          <li className="flex justify-between"><span>11+ players</span><span className="font-semibold">$25/player <span className="text-sm text-gray-500">(1 hour)</span></span></li>
         </ul>
       </div>
 
