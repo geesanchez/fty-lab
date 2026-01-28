@@ -58,21 +58,21 @@ export default function About() {
               </p>
               <div className="grid md:grid-cols-3 gap-8 mt-12">
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle">
+                  <div className="icon-circle" aria-hidden="true">
                     <span>🎯</span>
                   </div>
                   <h3 className="text-xl font-bold mb-2">Excellence</h3>
                   <p className="text-gray-600">Pursuing the highest standards in training and player development</p>
                 </div>
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle">
+                  <div className="icon-circle" aria-hidden="true">
                     <span>🤝</span>
                   </div>
                   <h3 className="text-xl font-bold mb-2">Community</h3>
                   <p className="text-gray-600">Building lasting relationships and supporting each player's journey</p>
                 </div>
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle">
+                  <div className="icon-circle" aria-hidden="true">
                     <span>📈</span>
                   </div>
                   <h3 className="text-xl font-bold mb-2">Growth</h3>
@@ -339,28 +339,28 @@ export default function About() {
 
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">🏆</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Proven Results</h3>
               <p className="text-gray-600">Over 100+ players trained with measurable skill improvement</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">👨‍🏫</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Expert Coaching</h3>
               <p className="text-gray-600">Learn from current and former professional players</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">📊</span>
               </div>
               <h3 className="text-xl font-bold mb-2">Personalized Approach</h3>
               <p className="text-gray-600">Small groups ensure individual attention and feedback</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">🌟</span>
               </div>
               <h3 className="text-xl font-bold mb-2">All Levels Welcome</h3>
