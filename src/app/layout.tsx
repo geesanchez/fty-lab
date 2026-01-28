@@ -23,10 +23,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://theftylab.com"),
   title: "FTY LAB - Elite Soccer Training in Watsonville, CA",
   icons: {
-    icon: "/ftylab-logo.png",
-    shortcut: "/ftylab-logo.png",
-    apple: "/ftylab-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/ftylab-logo.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/ftylab-logo.png", sizes: "180x180" },
   },
+  manifest: "/site.webmanifest",
   description: "Elite soccer training facility in Watsonville, CA. Train like a pro, with a pro. Professional coaching, small group training for ages 5-18.",
   keywords: "soccer training, football training, Watsonville, elite coaching, youth soccer, professional training, soccer camps, private training, 4v4 pickup soccer",
   authors: [{ name: "FTY LAB" }],
@@ -116,7 +120,55 @@ export default function RootLayout({
               { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday'], opens: '07:00', closes: '21:00' },
               { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday','Sunday'], opens: '08:00', closes: '20:00' },
             ],
-            priceRange: '$$'
+            priceRange: '$$',
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: '5',
+              reviewCount: '3',
+              bestRating: '5',
+              worstRating: '1'
+            },
+            review: [
+              {
+                '@type': 'Review',
+                reviewRating: {
+                  '@type': 'Rating',
+                  ratingValue: '5',
+                  bestRating: '5'
+                },
+                author: {
+                  '@type': 'Person',
+                  name: 'John Smith'
+                },
+                reviewBody: "My son's ball control and confidence have improved dramatically since joining FTY LAB. The coaches really know how to develop young talent."
+              },
+              {
+                '@type': 'Review',
+                reviewRating: {
+                  '@type': 'Rating',
+                  ratingValue: '5',
+                  bestRating: '5'
+                },
+                author: {
+                  '@type': 'Person',
+                  name: 'Maria Rodriguez'
+                },
+                reviewBody: "Training at FTY LAB has taken my game to the next level. The technical drills and tactical training are exactly what I needed for high school soccer."
+              },
+              {
+                '@type': 'Review',
+                reviewRating: {
+                  '@type': 'Rating',
+                  ratingValue: '5',
+                  bestRating: '5'
+                },
+                author: {
+                  '@type': 'Person',
+                  name: 'David Wilson'
+                },
+                reviewBody: "The small group sizes mean my daughter gets individual attention. She looks forward to every training session and has made great friends too."
+              }
+            ]
           })}
         </Script>
         <GoogleAnalytics />

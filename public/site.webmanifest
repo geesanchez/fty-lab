@@ -1,0 +1,23 @@
+{
+  "name": "FTY LAB",
+  "short_name": "FTY LAB",
+  "description": "Elite Soccer Training in Watsonville, CA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#B8860B",
+  "icons": [
+    {
+      "src": "/ftylab-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/ftylab-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
