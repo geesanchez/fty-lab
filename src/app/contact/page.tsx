@@ -19,7 +19,7 @@ export default function Contact() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <ScrollAnimations 
         heroRef={heroRef}
         contactRef={contactRef}

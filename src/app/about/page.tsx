@@ -17,7 +17,7 @@ export default function About() {
   const whyChooseRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <ScrollAnimations 
         heroRef={heroRef}
         missionRef={missionRef}

@@ -16,7 +16,7 @@ export default function Programs() {
   const ctaRef = useRef<HTMLElement>(null);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <ScrollAnimations 
         heroRef={heroRef}
         programsRef={programsRef}
@@ -308,7 +308,7 @@ export default function Programs() {
 
 
       {/* Newsletter CTA */}
-      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white -mx-4 mt-20">
+      <section ref={ctaRef} className="py-16 px-4 bg-brand-black text-white">
         <div className="container mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">Ready to Start Training?</h2>
           <p className="text-xl mb-8 text-gray-300">

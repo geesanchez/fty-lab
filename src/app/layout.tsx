@@ -173,7 +173,7 @@ export default function RootLayout({
         </Script>
         <GoogleAnalytics />
         <Navigation />
-        <main id="main-content" className="pt-20 bg-white">
+        <main id="main-content" className="pt-20">
           {children}
         </main>
         <Footer />

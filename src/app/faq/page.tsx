@@ -179,7 +179,7 @@ function FAQAccordion({ items }: { items: FAQItem[] }) {
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       {/* Hero */}
       <section className="relative py-16 px-4 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto text-center">
