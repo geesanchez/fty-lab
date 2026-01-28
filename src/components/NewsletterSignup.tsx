@@ -66,13 +66,13 @@ export default function NewsletterSignup({
       ) : (
         <p id="newsletter-hint" className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
           <span className="inline-flex items-center">
-            Subscribe with 
-            <svg className="ml-1 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM12 16.918L3.46 22.29V10.812h17.08v11.478L12 16.918z"/>
+            Powered by
+            <svg className="ml-1.5 mr-1 h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
             </svg>
-            <span className="ml-1 font-medium">Substack</span>
+            <span className="font-medium">Substack</span>
           </span>
-          <span className="mx-2">•</span>
+          <span className="mx-2" aria-hidden="true">•</span>
           No spam, unsubscribe anytime
         </p>
       )}
