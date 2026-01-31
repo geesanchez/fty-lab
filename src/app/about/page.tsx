@@ -114,7 +114,7 @@ export default function About() {
                     <ul className="list-disc list-inside text-gray-600 space-y-1">
                       <li>83 games for Monterey Bay FC</li>
                       <li>19 games for Hartford Athletic</li>
-                      <li>12 games for AV Alta FC (current)</li>
+                      <li>26 games for AV Alta FC (current)</li>
                     </ul>
                   </div>
                   <p className="text-gray-600 italic">
