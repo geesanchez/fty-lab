@@ -153,6 +153,36 @@ export default function About() {
               </CardContent>
             </Card>
 
+            {/* Coach Adrian Rebollar */}
+            <Card className="hover-gold-border coach-card apple-hover">
+              <CardHeader>
+                <div className="w-24 h-24 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <span className="text-3xl font-bold text-brand-black">AR</span>
+                </div>
+                <CardTitle className="text-xl text-center">Coach Adrian Rebollar</CardTitle>
+                <CardDescription className="text-center">USL Professional & Monterey Bay FC Midfielder</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3 text-sm">
+                  <p className="text-gray-600">
+                    American professional midfielder for Monterey Bay FC, known for his work rate, defensive presence, and timely attacking contributions. A Watsonville native, he joined the club in its inaugural 2022 season and has become a key figure in the midfield.
+                  </p>
+                  <div className="space-y-1">
+                    <p className="font-semibold">Career Highlights:</p>
+                    <ul className="list-disc list-inside text-gray-600 space-y-1">
+                      <li>130 professional matches</li>
+                      <li>4+ years as professional soccer player</li>
+                      <li>18 goals/assists</li>
+                      <li>2+ years coaching group/1-on-1 sessions</li>
+                    </ul>
+                  </div>
+                  <p className="text-gray-600 italic">
+                    Brings professional-level experience and a deep connection to the Watsonville community to develop the next generation of players.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Coach Gabriel Sanchez */}
             <Card className="hover-gold-border coach-card apple-hover">
               <CardHeader>
