@@ -5,6 +5,12 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'FTY LAB - Links',
   description: 'Train like a pro, with a pro. Small group & 1-on-1 sessions available in Watsonville, CA.',
+  openGraph: {
+    title: 'FTY LAB - Elite Soccer Training',
+    description: 'Train like a pro, with a pro. Small group & 1-on-1 sessions in Watsonville, CA.',
+    url: 'https://theftylab.com/links',
+    images: [{ url: 'https://theftylab.com/ftylab-logo.png', width: 512, height: 512, alt: 'FTY LAB Logo' }],
+  },
 };
 
 const links = [
@@ -101,10 +107,6 @@ export default function LinksPage() {
         })}
       </div>
 
-      {/* Footer */}
-      <p className="text-gray-600 text-xs mt-12">
-        theftylab.com
-      </p>
     </div>
   );
 }
