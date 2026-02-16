@@ -37,6 +37,38 @@ yarn-error.log*
 # vercel
 .vercel
 
+# AI tools
+CLAUDE.md
+.claude/
+.agents/
+.agent/
+.cursor/
+.cline/
+.codebuddy/
+.codex/
+.commandcode/
+.continue/
+.crush/
+.factory/
+.gemini/
+.github/
+.goose/
+.kilocode/
+.kiro/
+.mcpjam/
+.mux/
+.neovate/
+.opencode/
+.openhands/
+.pi/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.windsurf/
+.zencoder/
+skills/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
