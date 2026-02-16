@@ -26,7 +26,7 @@ npm run format      # Biome formatter
 - **Acuity Scheduling** for booking via iframe embeds
 
 ### Key Directories
-- `src/app/` - Pages using App Router (programs/, schedule/, about/, contact/)
+- `src/app/` - Pages using App Router (programs/, about/, contact/)
 - `src/components/` - Reusable components (Navigation, Footer, ScrollAnimations, CoachScheduler, AcuityEmbed)
 - `src/lib/acuity.ts` - Acuity Scheduling configuration (coaches, offerings, URL builders)
 - `src/lib/utils.ts` - `cn()` utility for Tailwind class merging
@@ -81,4 +81,4 @@ NEXT_PUBLIC_TIDIO_KEY=<your_tidio_public_key>
 
 ## Deployment
 
-Deployed to Netlify with `@netlify/plugin-nextjs`. Configuration in `netlify.toml`.
+Deployed to Vercel.
