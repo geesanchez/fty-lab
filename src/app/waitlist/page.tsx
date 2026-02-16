@@ -80,47 +80,75 @@ export default function WaitlistPage() {
                     }
                   }}
                 >
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name *</Label>
-                      <Input
-                        id="firstName"
-                        name="firstName"
-                        placeholder="First name"
-                        required
-                      />
+                  {/* Player Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Player Information</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="playerFirstName">First Name *</Label>
+                        <Input
+                          id="playerFirstName"
+                          name="playerFirstName"
+                          placeholder="First name"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="playerLastName">Last Name *</Label>
+                        <Input
+                          id="playerLastName"
+                          name="playerLastName"
+                          placeholder="Last name"
+                          required
+                        />
+                      </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Label htmlFor="playerAge">Player Age *</Label>
                       <Input
-                        id="lastName"
-                        name="lastName"
-                        placeholder="Last name"
+                        id="playerAge"
+                        name="playerAge"
+                        type="number"
+                        min="3"
+                        max="99"
+                        placeholder="Enter player's age"
                         required
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Address *</Label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder="Enter your email address"
-                      required
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="Enter your phone number"
-                      required
-                    />
+                  {/* Parent / Guardian Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Parent / Guardian</h3>
+                    <div className="space-y-2">
+                      <Label htmlFor="guardianName">Full Name *</Label>
+                      <Input
+                        id="guardianName"
+                        name="guardianName"
+                        placeholder="Parent or guardian's full name"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address *</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="Enter email address"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number *</Label>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        placeholder="Enter phone number"
+                        required
+                      />
+                    </div>
                   </div>
 
                   <div className="space-y-2">
