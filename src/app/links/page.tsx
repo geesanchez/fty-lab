@@ -15,15 +15,10 @@ export const metadata: Metadata = {
 
 const links = [
   {
-    label: 'Book Training Session',
-    href: 'https://book-ftylab.as.me/',
-    external: true,
-    primary: true,
-  },
-  {
     label: 'Training Programs',
     href: '/programs',
     external: false,
+    primary: true,
   },
   {
     label: 'Contact Us',
