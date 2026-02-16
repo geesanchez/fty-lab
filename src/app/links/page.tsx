@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 
 const links = [
   {
-    label: 'Training Programs',
+    label: 'View Programs & Pricing',
     href: '/programs',
     external: false,
     primary: true,
   },
   {
-    label: 'Contact Us',
+    label: 'Sign Up / Contact Us',
     href: '/contact',
     external: false,
   },
