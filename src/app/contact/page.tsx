@@ -321,7 +321,7 @@ export default function Contact() {
                 <CardContent className="p-0">
                   <div className="aspect-video">
                     <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3179.123456789!2d-121.7569456!3d36.9101479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s121A+Hall+Rd%2C+Watsonville%2C+CA+95076!5e0!3m2!1sen!2sus!4v1234567890"
+                      src="https://www.google.com/maps?q=121A+Hall+Rd,+Watsonville,+CA+95076&output=embed"
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
@@ -342,40 +342,20 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <p className="font-semibold">From Highway 1 (North):</p>
-                    <p className="text-sm text-gray-600">Take Main St exit, turn left on Hall Rd. We're on the right side.</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold">From Highway 1 (South):</p>
-                    <p className="text-sm text-gray-600">Take Main St exit, turn right on Hall Rd. We're on the right side.</p>
+                    <p className="font-semibold">121A Hall Rd, Watsonville, CA 95076</p>
+                    <a
+                      href="https://www.google.com/maps/dir/?api=1&destination=121A+Hall+Rd,+Watsonville,+CA+95076"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-brand-gold hover:underline text-sm font-medium mt-2"
+                    >
+                      Get Directions on Google Maps
+                      <span aria-hidden="true" className="text-xs">↗</span>
+                    </a>
                   </div>
                   <div>
                     <p className="font-semibold">Parking:</p>
                     <p className="text-sm text-gray-600">Free parking available in front of the facility and adjacent lot.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="hover-gold-border map-info-card apple-hover">
-                <CardHeader>
-                  <CardTitle>Nearby Landmarks</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
-                    <span className="text-sm">Watsonville Community Hospital (0.5 mi)</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
-                    <span className="text-sm">Target Watsonville (0.8 mi)</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
-                    <span className="text-sm">Watsonville High School (1.2 mi)</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
-                    <span className="text-sm">Downtown Watsonville (1.5 mi)</span>
                   </div>
                 </CardContent>
               </Card>

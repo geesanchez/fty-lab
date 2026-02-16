@@ -14,7 +14,10 @@ export default function AcuityEmbed({ appointmentType, coachSlug, calendarId, he
   // Use coach slug for direct URLs, fall back to calendarId
   const src = buildAcuityEmbedDirectUrl({ appointmentType, coachSlug, calendarId }) || buildAcuityUrl({ appointmentType, coachSlug, calendarId });
   return (
-    <div className="w-full">
+    <div className="w-full relative">
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <p className="text-gray-400 text-sm">Loading scheduler...</p>
+      </div>
       <Script src="https://embed.acuityscheduling.com/js/embed.js" strategy="lazyOnload" />
       <iframe
         key={src}
@@ -23,7 +26,7 @@ export default function AcuityEmbed({ appointmentType, coachSlug, calendarId, he
         width="100%"
         height={height}
         frameBorder="0"
-        className="rounded-lg border"
+        className="rounded-lg border relative z-10 bg-white"
       />
     </div>
   );

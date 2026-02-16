@@ -20,7 +20,7 @@ export default function PickupPage() {
       </div>
 
       <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-        <Link href="https://book-ftylab.as.me/" target="_blank">
+        <Link href="https://book-ftylab.as.me/" target="_blank" rel="noopener noreferrer">
           Book Pick-up Session
         </Link>
       </Button>
