@@ -419,7 +419,7 @@ export default function About() {
           <p className="text-xl mb-8 text-gray-300">
             Get training tips, exclusive drills, and event updates delivered to your inbox
           </p>
-          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
+          <NewsletterSignup substackUrl="ftylab" darkMode={true} />
         </div>
       </section>
     </div>

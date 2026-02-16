@@ -310,7 +310,7 @@ export default function Programs() {
           <p className="text-xl mb-8 text-gray-300">
             Get training tips, exclusive drills, and updates on new programs
           </p>
-          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
+          <NewsletterSignup substackUrl="ftylab" darkMode={true} />
         </div>
       </section>
     </div>

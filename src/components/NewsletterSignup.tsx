@@ -10,7 +10,7 @@ interface NewsletterSignupProps {
 }
 
 export default function NewsletterSignup({ 
-  substackUrl = 'sanchez27gs', // Your actual Substack subdomain
+  substackUrl = 'ftylab',
   darkMode = true 
 }: NewsletterSignupProps) {
   const [email, setEmail] = useState('');

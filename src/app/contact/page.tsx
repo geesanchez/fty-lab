@@ -429,7 +429,7 @@ export default function Contact() {
           <p className="text-xl mb-8 text-gray-300">
             Stay updated with training tips, event announcements, and exclusive content
           </p>
-          <NewsletterSignup substackUrl="sanchez27gs" darkMode={true} />
+          <NewsletterSignup substackUrl="ftylab" darkMode={true} />
         </div>
       </section>
     </div>
