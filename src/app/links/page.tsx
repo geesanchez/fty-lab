@@ -21,6 +21,11 @@ const links = [
     primary: true,
   },
   {
+    label: 'Join the Waitlist',
+    href: '/waitlist',
+    external: false,
+  },
+  {
     label: 'Sign Up / Contact Us',
     href: '/contact',
     external: false,
