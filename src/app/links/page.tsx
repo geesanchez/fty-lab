@@ -25,20 +25,15 @@ const links = [
     external: false,
   },
   {
-    label: 'About Our Coaches',
-    href: '/about',
-    external: false,
-  },
-  {
-    label: 'FAQ',
-    href: '/faq',
-    external: false,
+    label: 'Find Us',
+    href: 'https://www.google.com/maps/dir/?api=1&destination=121A+Hall+Rd,+Watsonville,+CA+95076',
+    external: true,
   },
 ];
 
 export default function LinksPage() {
   return (
-    <div className="min-h-screen bg-brand-black flex flex-col items-center px-4 py-12">
+    <div className="min-h-[100dvh] bg-brand-black flex flex-col items-center px-4 py-12">
       {/* Profile */}
       <div className="flex flex-col items-center mb-8">
         <Image
