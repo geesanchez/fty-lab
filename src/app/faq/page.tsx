@@ -185,7 +185,7 @@ export default function FAQPage() {
         <div className="container mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Find answers to common questions about our programs, pricing, and facility.
+            Find answers to common questions about our programs, pricing, and facility
           </p>
         </div>
       </section>

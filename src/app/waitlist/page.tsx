@@ -41,7 +41,7 @@ export default function WaitlistPage() {
             <CardHeader>
               <CardTitle>Waitlist Form</CardTitle>
               <CardDescription>
-                Fill out the form below and we'll contact you when a spot becomes available.
+                Fill out the form below and we'll contact you when a spot becomes available
               </CardDescription>
             </CardHeader>
             <CardContent>
