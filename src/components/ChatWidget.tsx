@@ -19,7 +19,29 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Lock body scroll when chat is open on mobile
+  useEffect(() => {
+    if (isOpen) {
+      const scrollY = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.overflow = "hidden";
+
+      return () => {
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.overflow = "";
+        window.scrollTo(0, scrollY);
+      };
+    }
+  }, [isOpen]);
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
@@ -29,7 +51,7 @@ export default function ChatWidget() {
   // Focus input when panel opens
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
+      setTimeout(() => inputRef.current?.focus(), 150);
     }
   }, [isOpen]);
 
@@ -135,9 +157,12 @@ export default function ChatWidget() {
 
       {/* Chat panel */}
       {isOpen && (
-        <div className="fixed bottom-0 right-0 z-40 flex flex-col bg-neutral-950 shadow-2xl border border-neutral-800 sm:bottom-6 sm:right-6 sm:rounded-2xl sm:w-[380px] sm:h-[520px] w-full h-[100dvh] sm:max-h-[80vh]">
+        <div
+          className="fixed inset-0 z-50 flex flex-col bg-neutral-950 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:h-[520px] sm:max-h-[80vh] sm:rounded-2xl sm:border sm:border-neutral-800 sm:shadow-2xl"
+          style={{ height: "100dvh" }}
+        >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 shrink-0">
+          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 shrink-0 safe-top">
             <div className="flex items-center gap-2">
               <div className="h-2 w-2 rounded-full bg-green-500" />
               <span className="text-sm font-semibold text-white">
@@ -146,7 +171,7 @@ export default function ChatWidget() {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-neutral-400 hover:text-white transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
               aria-label="Close chat"
             >
               <X className="h-5 w-5" />
@@ -154,7 +179,10 @@ export default function ChatWidget() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+          <div
+            ref={messagesContainerRef}
+            className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3"
+          >
             {/* Welcome message */}
             <div className="flex justify-start">
               <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-800 px-4 py-2.5 text-sm text-neutral-100">
@@ -194,7 +222,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-neutral-800 px-4 py-3 shrink-0">
+          <div className="border-t border-neutral-800 px-4 py-3 shrink-0 safe-bottom">
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
@@ -218,6 +246,23 @@ export default function ChatWidget() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Inline styles for safe area insets */}
+      {isOpen && (
+        <style jsx global>{`
+          .safe-top {
+            padding-top: max(0.75rem, env(safe-area-inset-top));
+          }
+          .safe-bottom {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+          }
+          @media (min-width: 640px) {
+            .safe-top { padding-top: 0.75rem; }
+            .safe-bottom { padding-bottom: 0.75rem; }
+            [style*="100dvh"] { height: auto !important; }
+          }
+        `}</style>
       )}
     </>
   );
