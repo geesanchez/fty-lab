@@ -19,7 +19,6 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Lock body scroll when chat is open on mobile
@@ -30,6 +29,7 @@ export default function ChatWidget() {
       document.body.style.top = `-${scrollY}px`;
       document.body.style.left = "0";
       document.body.style.right = "0";
+      document.body.style.width = "100%";
       document.body.style.overflow = "hidden";
 
       return () => {
@@ -37,6 +37,7 @@ export default function ChatWidget() {
         document.body.style.top = "";
         document.body.style.left = "";
         document.body.style.right = "";
+        document.body.style.width = "";
         document.body.style.overflow = "";
         window.scrollTo(0, scrollY);
       };
@@ -59,7 +60,6 @@ export default function ChatWidget() {
     const trimmed = input.trim();
     if (!trimmed || isStreaming) return;
 
-    // Enforce conversation limit
     if (messages.length >= MAX_MESSAGES * 2) {
       setMessages((prev) => [
         ...prev,
@@ -97,14 +97,12 @@ export default function ChatWidget() {
         return;
       }
 
-      // Stream the response
       const reader = res.body?.getReader();
       if (!reader) throw new Error("No reader");
 
       const decoder = new TextDecoder();
       let assistantContent = "";
 
-      // Add empty assistant message that we'll stream into
       setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
       while (true) {
@@ -155,14 +153,20 @@ export default function ChatWidget() {
         </button>
       )}
 
-      {/* Chat panel */}
+      {/* Chat panel — mobile: full screen, desktop: floating card */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-neutral-950 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:h-[520px] sm:max-h-[80vh] sm:rounded-2xl sm:border sm:border-neutral-800 sm:shadow-2xl"
-          style={{ height: "100dvh" }}
+          className="fixed top-0 left-0 z-[100] flex flex-col bg-neutral-950 overflow-hidden sm:top-auto sm:left-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:h-[520px] sm:max-h-[80vh] sm:rounded-2xl sm:border sm:border-neutral-800 sm:shadow-2xl"
+          style={{
+            width: "100%",
+            height: "100dvh",
+          }}
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 shrink-0 safe-top">
+          <div
+            className="flex items-center justify-between border-b border-neutral-800 px-4 shrink-0"
+            style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))", paddingBottom: "0.75rem" }}
+          >
             <div className="flex items-center gap-2">
               <div className="h-2 w-2 rounded-full bg-green-500" />
               <span className="text-sm font-semibold text-white">
@@ -179,10 +183,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Messages */}
-          <div
-            ref={messagesContainerRef}
-            className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3"
-          >
+          <div className="flex-1 overflow-y-auto overscroll-contain overflow-x-hidden px-4 py-4 space-y-3">
             {/* Welcome message */}
             <div className="flex justify-start">
               <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-800 px-4 py-2.5 text-sm text-neutral-100">
@@ -222,7 +223,10 @@ export default function ChatWidget() {
           </div>
 
           {/* Input */}
-          <div className="border-t border-neutral-800 px-4 py-3 shrink-0 safe-bottom">
+          <div
+            className="border-t border-neutral-800 px-4 pt-3 shrink-0"
+            style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+          >
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
@@ -233,7 +237,7 @@ export default function ChatWidget() {
                 onKeyDown={handleKeyDown}
                 placeholder="Ask about programs, pricing, coaches..."
                 rows={1}
-                className="flex-1 resize-none rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-gold/50 transition-colors"
+                className="min-w-0 flex-1 resize-none rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-brand-gold/50 transition-colors"
               />
               <button
                 onClick={sendMessage}
@@ -248,19 +252,14 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {/* Inline styles for safe area insets */}
+      {/* Desktop overrides */}
       {isOpen && (
         <style jsx global>{`
-          .safe-top {
-            padding-top: max(0.75rem, env(safe-area-inset-top));
-          }
-          .safe-bottom {
-            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-          }
           @media (min-width: 640px) {
-            .safe-top { padding-top: 0.75rem; }
-            .safe-bottom { padding-bottom: 0.75rem; }
-            [style*="100dvh"] { height: auto !important; }
+            .fixed[style*="100dvh"] {
+              width: 380px !important;
+              height: 520px !important;
+            }
           }
         `}</style>
       )}
