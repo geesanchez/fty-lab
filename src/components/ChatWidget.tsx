@@ -21,29 +21,6 @@ export default function ChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Lock body scroll when chat is open on mobile
-  useEffect(() => {
-    if (isOpen) {
-      const scrollY = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      document.body.style.width = "100%";
-      document.body.style.overflow = "hidden";
-
-      return () => {
-        document.body.style.position = "";
-        document.body.style.top = "";
-        document.body.style.left = "";
-        document.body.style.right = "";
-        document.body.style.width = "";
-        document.body.style.overflow = "";
-        window.scrollTo(0, scrollY);
-      };
-    }
-  }, [isOpen]);
-
   // Auto-scroll to bottom when messages change
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -153,20 +130,11 @@ export default function ChatWidget() {
         </button>
       )}
 
-      {/* Chat panel — mobile: full screen, desktop: floating card */}
+      {/* Chat panel */}
       {isOpen && (
-        <div
-          className="fixed top-0 left-0 z-[100] flex flex-col bg-neutral-950 overflow-hidden sm:top-auto sm:left-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:h-[520px] sm:max-h-[80vh] sm:rounded-2xl sm:border sm:border-neutral-800 sm:shadow-2xl"
-          style={{
-            width: "100%",
-            height: "100dvh",
-          }}
-        >
+        <div className="fixed bottom-0 right-0 z-[100] flex flex-col w-full h-full max-h-[100dvh] bg-neutral-950 shadow-2xl sm:bottom-6 sm:right-6 sm:w-[380px] sm:h-[520px] sm:max-h-[80vh] sm:rounded-2xl sm:border sm:border-neutral-800 overflow-hidden">
           {/* Header */}
-          <div
-            className="flex items-center justify-between border-b border-neutral-800 px-4 shrink-0"
-            style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))", paddingBottom: "0.75rem" }}
-          >
+          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 shrink-0">
             <div className="flex items-center gap-2">
               <div className="h-2 w-2 rounded-full bg-green-500" />
               <span className="text-sm font-semibold text-white">
@@ -223,10 +191,7 @@ export default function ChatWidget() {
           </div>
 
           {/* Input */}
-          <div
-            className="border-t border-neutral-800 px-4 pt-3 shrink-0"
-            style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-          >
+          <div className="border-t border-neutral-800 px-4 py-3 shrink-0">
             <div className="flex items-end gap-2">
               <textarea
                 ref={inputRef}
@@ -250,18 +215,6 @@ export default function ChatWidget() {
             </div>
           </div>
         </div>
-      )}
-
-      {/* Desktop overrides */}
-      {isOpen && (
-        <style jsx global>{`
-          @media (min-width: 640px) {
-            .fixed[style*="100dvh"] {
-              width: 380px !important;
-              height: 520px !important;
-            }
-          }
-        `}</style>
       )}
     </>
   );
