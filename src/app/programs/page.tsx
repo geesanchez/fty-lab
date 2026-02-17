@@ -152,6 +152,54 @@ export default function Programs() {
 
           </div>
 
+          {/* Specialty Clinics */}
+          <div className="mt-20">
+            <h2 className="text-3xl font-bold mb-8 text-center scroll-reveal">Specialty Clinics</h2>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <Card className="hover-gold-border program-card apple-hover">
+                <CardHeader>
+                  <CardTitle className="text-2xl">Finishing Clinic</CardTitle>
+                  <Badge variant="secondary">Ages 9–11</Badge>
+                  <div className="text-4xl font-bold text-brand-gold">$30<span className="text-lg text-gray-500"> /session</span></div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-gray-600">
+                    Master the art of putting the ball in the back of the net. This 1 hour finishing clinic focuses on shooting technique, composure in front of goal, and clinical decision making under pressure. Limited to 12 players to ensure quality reps and individual coaching feedback. Perfect for players looking to become more dangerous in the final third.
+                  </p>
+                  <Button
+                    asChild
+                    className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                  >
+                    <a href="https://book-ftylab.as.me/" target="_blank" rel="noopener noreferrer">
+                      Book Now
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover-gold-border program-card apple-hover">
+                <CardHeader>
+                  <CardTitle className="text-2xl">Technical Session</CardTitle>
+                  <Badge variant="secondary">Ages 9–11</Badge>
+                  <div className="text-4xl font-bold text-brand-gold">$30<span className="text-lg text-gray-500"> /session</span></div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-gray-600">
+                    60 minutes of focused technical training designed for players ages 9–11. Sessions focus on ball mastery, passing, and foundational skills. Max 12 players per session.
+                  </p>
+                  <Button
+                    asChild
+                    className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
+                  >
+                    <a href="https://book-ftylab.as.me/" target="_blank" rel="noopener noreferrer">
+                      Book Now
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
           {/* CTA */}
           <div className="text-center mt-16 scroll-reveal">
             <h3 className="text-2xl font-bold mb-4">Ready to train?</h3>
