@@ -1,3 +1,25 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | FTY LAB - Soccer Training Watsonville, CA",
+  description: "FTY LAB privacy policy. Learn how we collect, use, and protect your personal information when you use our website or book soccer training sessions in Watsonville, CA.",
+  openGraph: {
+    title: "Privacy Policy - FTY LAB",
+    description: "Learn how FTY LAB collects, uses, and protects your personal information.",
+    url: "https://theftylab.com/privacy",
+    images: [{ url: "https://theftylab.com/opengraph-image", width: 1200, height: 630, alt: "FTY LAB - Elite Soccer Training" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy - FTY LAB",
+    description: "Learn how FTY LAB collects, uses, and protects your personal information.",
+    images: ["https://theftylab.com/opengraph-image"],
+  },
+  alternates: {
+    canonical: "https://theftylab.com/privacy",
+  },
+};
+
 export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-20 max-w-3xl">

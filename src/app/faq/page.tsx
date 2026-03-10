@@ -86,8 +86,8 @@ const FAQ_DATA: FAQCategory[] = [
         answer: 'Our coaches can incorporate goalkeeper-specific training into sessions. Contact us to discuss your specific needs.',
       },
       {
-        question: 'What makes FTY LAB different?',
-        answer: 'Our coaches are current and former professional players with international experience. We focus on small group sizes, technical development, and creating a positive learning environment.',
+        question: 'What makes FTY LAB different from other training programs?',
+        answer: 'Our coaches are active professional players with 300+ combined professional matches, including international caps and USL Championship experience. We keep groups small (max 12-15) so every player gets real coaching. And as a Watsonville-based facility run by local athletes, we are personally invested in developing players from our community.',
       },
     ],
   },
@@ -162,7 +162,7 @@ function FAQAccordion({ items }: { items: FAQItem[] }) {
             className="w-full px-4 py-3 text-left flex justify-between items-center hover:bg-gray-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
           >
             <span className="font-medium text-gray-900">{item.question}</span>
-            <span className="text-brand-gold text-xl" aria-hidden="true">
+            <span className="text-brand-gold-accessible text-xl font-bold" aria-hidden="true">
               {openIndex === idx ? '−' : '+'}
             </span>
           </button>
@@ -208,13 +208,18 @@ export default function FAQPage() {
       {/* Still Have Questions CTA */}
       <section className="py-16 px-4 bg-brand-black text-white">
         <div className="container mx-auto text-center max-w-2xl">
-          <h2 className="text-3xl font-bold mb-4">Still have questions?</h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to see the difference?</h2>
           <p className="text-gray-300 mb-8">
-            Can't find what you're looking for? Reach out and we'll get back to you within 24 hours.
+            Still have questions? We're happy to help. Or if you're ready to get started, book your first session today.
           </p>
-          <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-            <Link href="/contact">Contact Us</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+              <Link href="/contact">Book a Session</Link>
+            </Button>
+            <Button asChild variant="outline" className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black font-semibold">
+              <Link href="/programs">View Programs</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

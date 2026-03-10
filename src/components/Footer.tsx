@@ -54,6 +54,9 @@ export default function Footer() {
               <Link href="/contact" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 Contact
               </Link>
+              <Link href="/waitlist" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
+                Join Waitlist
+              </Link>
             </div>
           </div>
 

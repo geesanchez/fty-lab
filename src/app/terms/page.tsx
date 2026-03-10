@@ -1,3 +1,25 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | FTY LAB - Soccer Training Watsonville, CA",
+  description: "FTY LAB terms of service. Review our booking, cancellation, facility rules, and liability policies for soccer training sessions in Watsonville, CA.",
+  openGraph: {
+    title: "Terms of Service - FTY LAB",
+    description: "Review FTY LAB's booking, cancellation, and facility policies for soccer training sessions.",
+    url: "https://theftylab.com/terms",
+    images: [{ url: "https://theftylab.com/opengraph-image", width: 1200, height: 630, alt: "FTY LAB - Elite Soccer Training" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service - FTY LAB",
+    description: "Review FTY LAB's booking, cancellation, and facility policies for soccer training sessions.",
+    images: ["https://theftylab.com/opengraph-image"],
+  },
+  alternates: {
+    canonical: "https://theftylab.com/terms",
+  },
+};
+
 export default function TermsPage() {
   return (
     <div className="container mx-auto px-4 py-20 max-w-3xl">
