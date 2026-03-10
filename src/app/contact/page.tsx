@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useRef, useState } from 'react';
 import ScrollAnimations from '@/components/ScrollAnimations';
+import { MapPin, Phone, Mail, Smartphone } from 'lucide-react';
 import NewsletterSignup from '@/components/NewsletterSignup';
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID || '';
@@ -236,7 +237,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span aria-hidden="true">📍</span>
+                      <MapPin className="w-5 h-5 text-brand-gold" strokeWidth={1.5} aria-hidden="true" />
                       <span>Location</span>
                     </CardTitle>
                   </CardHeader>
@@ -254,7 +255,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span aria-hidden="true">📞</span>
+                      <Phone className="w-5 h-5 text-brand-gold" strokeWidth={1.5} aria-hidden="true" />
                       <span>Phone</span>
                     </CardTitle>
                   </CardHeader>
@@ -271,7 +272,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span aria-hidden="true">✉️</span>
+                      <Mail className="w-5 h-5 text-brand-gold" strokeWidth={1.5} aria-hidden="true" />
                       <span>Email</span>
                     </CardTitle>
                   </CardHeader>
@@ -288,7 +289,7 @@ export default function Contact() {
                 <Card className="hover-gold-border contact-detail-card apple-hover">
                   <CardHeader>
                     <CardTitle className="flex items-center space-x-2">
-                      <span aria-hidden="true">📱</span>
+                      <Smartphone className="w-5 h-5 text-brand-gold" strokeWidth={1.5} aria-hidden="true" />
                       <span>Social Media</span>
                     </CardTitle>
                   </CardHeader>

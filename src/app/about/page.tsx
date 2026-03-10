@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useRef } from 'react';
 import dynamic from 'next/dynamic';
+import { Target, Handshake, TrendingUp, Trophy, GraduationCap, BarChart3, Sparkles } from 'lucide-react';
 
 const ScrollAnimations = dynamic(() => import('@/components/ScrollAnimations'), { ssr: false });
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -59,22 +60,22 @@ export default function About() {
               </p>
               <div className="grid md:grid-cols-3 gap-8 mt-12">
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle" aria-hidden="true">
-                    <span>🎯</span>
+                  <div className="w-12 h-12 border-2 border-brand-gold/30 rounded-xl flex items-center justify-center bg-brand-gold/5 mx-auto mb-3" aria-hidden="true">
+                    <Target className="w-6 h-6 text-brand-gold" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-xl font-bold mb-2">Excellence</h3>
                   <p className="text-gray-600">Pursuing the highest standards in training and player development</p>
                 </div>
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle" aria-hidden="true">
-                    <span>🤝</span>
+                  <div className="w-12 h-12 border-2 border-brand-gold/30 rounded-xl flex items-center justify-center bg-brand-gold/5 mx-auto mb-3" aria-hidden="true">
+                    <Handshake className="w-6 h-6 text-brand-gold" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-xl font-bold mb-2">Community</h3>
                   <p className="text-gray-600">Building lasting relationships and supporting each player's journey</p>
                 </div>
                 <div className="value-card mission-card apple-hover">
-                  <div className="icon-circle" aria-hidden="true">
-                    <span>📈</span>
+                  <div className="w-12 h-12 border-2 border-brand-gold/30 rounded-xl flex items-center justify-center bg-brand-gold/5 mx-auto mb-3" aria-hidden="true">
+                    <TrendingUp className="w-6 h-6 text-brand-gold" strokeWidth={1.5} />
                   </div>
                   <h3 className="text-xl font-bold mb-2">Growth</h3>
                   <p className="text-gray-600">Continuous improvement for both players and coaches</p>
@@ -370,29 +371,29 @@ export default function About() {
 
           <div className="grid md:grid-cols-4 gap-8">
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                <span className="text-2xl">🏆</span>
+              <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                <Trophy className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
               </div>
               <h3 className="text-xl font-bold mb-2">200+ Players Trained</h3>
               <p className="text-gray-600">Players who've gone on to make varsity teams, club select squads, and competitive travel teams</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                <span className="text-2xl">👨‍🏫</span>
+              <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                <GraduationCap className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
               </div>
               <h3 className="text-xl font-bold mb-2">Active Pro Coaches</h3>
               <p className="text-gray-600">300+ combined professional matches, including international caps and USL Championship experience</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                <span className="text-2xl">📊</span>
+              <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                <BarChart3 className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
               </div>
               <h3 className="text-xl font-bold mb-2">Small Groups Only</h3>
               <p className="text-gray-600">Max 12-15 per session so every player gets individual coaching, corrections, and encouragement</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
-              <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                <span className="text-2xl">🌟</span>
+              <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                <Sparkles className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
               </div>
               <h3 className="text-xl font-bold mb-2">Watsonville Roots</h3>
               <p className="text-gray-600">Built by local athletes for local families. We're invested in this community's kids because we grew up here too.</p>

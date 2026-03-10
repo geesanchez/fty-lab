@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { Check } from 'lucide-react';
 
 interface NewsletterSignupProps {
   substackUrl?: string;
@@ -61,7 +62,7 @@ export default function NewsletterSignup({
       
       {status === 'success' ? (
         <p className="text-sm text-green-500" role="status" aria-live="polite">
-          <span aria-hidden="true">✓</span> Redirecting to Substack to complete your subscription...
+          <Check className="w-4 h-4 inline-block mr-1" aria-hidden="true" /> Redirecting to Substack to complete your subscription...
         </p>
       ) : (
         <p id="newsletter-hint" className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>

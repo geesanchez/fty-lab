@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { useRef } from 'react';
 import dynamic from 'next/dynamic';
+import { Clock } from 'lucide-react';
 
 const ScrollAnimations = dynamic(() => import('@/components/ScrollAnimations'), { ssr: false });
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -296,7 +297,7 @@ export default function Programs() {
             <Card className="hover-gold-border hours-card apple-hover">
               <CardHeader>
                 <CardTitle className="flex items-center justify-center space-x-2">
-                  <span>🕒</span>
+                  <Clock className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />
                   <span>Hours of Operation</span>
                 </CardTitle>
               </CardHeader>

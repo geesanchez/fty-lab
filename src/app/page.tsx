@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
+import { Dribbble, Users, Target, Trophy } from 'lucide-react';
 
 const ScrollAnimations = dynamic(() => import('@/components/ScrollAnimations'), { ssr: false });
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -226,8 +227,8 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                  <span className="text-2xl">⚽</span>
+                <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                  <Dribbble className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
                 </div>
                 <CardTitle>Real Pro Coaches</CardTitle>
               </CardHeader>
@@ -240,8 +241,8 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                  <span className="text-2xl">👥</span>
+                <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                  <Users className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
                 </div>
                 <CardTitle>Individual Attention</CardTitle>
               </CardHeader>
@@ -254,8 +255,8 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                  <span className="text-2xl">🎯</span>
+                <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                  <Target className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
                 </div>
                 <CardTitle>Skills That Show on Game Day</CardTitle>
               </CardHeader>
@@ -268,8 +269,8 @@ export default function HomePage() {
 
             <Card className="text-center hover-gold-border feature-card apple-hover">
               <CardHeader>
-                <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
-                  <span className="text-2xl">🏆</span>
+                <div className="w-14 h-14 border-2 border-brand-gold/30 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                  <Trophy className="w-7 h-7 text-brand-gold" strokeWidth={1.5} />
                 </div>
                 <CardTitle>Year-Round, Rain or Shine</CardTitle>
               </CardHeader>

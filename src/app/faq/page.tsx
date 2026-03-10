@@ -3,7 +3,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { DollarSign, Calendar, CircleDot, Building2, Users } from 'lucide-react';
 
 interface FAQItem {
   question: string;
@@ -12,14 +13,14 @@ interface FAQItem {
 
 interface FAQCategory {
   title: string;
-  icon: string;
+  icon: ReactNode;
   items: FAQItem[];
 }
 
 const FAQ_DATA: FAQCategory[] = [
   {
     title: 'Pricing & Packages',
-    icon: '💰',
+    icon: <DollarSign className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />,
     items: [
       {
         question: 'How much does training cost?',
@@ -41,7 +42,7 @@ const FAQ_DATA: FAQCategory[] = [
   },
   {
     title: 'Booking & Scheduling',
-    icon: '📅',
+    icon: <Calendar className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />,
     items: [
       {
         question: 'How do I book a session?',
@@ -67,7 +68,7 @@ const FAQ_DATA: FAQCategory[] = [
   },
   {
     title: 'Programs & Training',
-    icon: '⚽',
+    icon: <CircleDot className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />,
     items: [
       {
         question: 'What age groups do you train?',
@@ -93,7 +94,7 @@ const FAQ_DATA: FAQCategory[] = [
   },
   {
     title: 'Facility & Logistics',
-    icon: '🏟️',
+    icon: <Building2 className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />,
     items: [
       {
         question: 'Where are you located?',
@@ -123,7 +124,7 @@ const FAQ_DATA: FAQCategory[] = [
   },
   {
     title: 'Groups & Teams',
-    icon: '👥',
+    icon: <Users className="w-5 h-5 text-brand-gold" strokeWidth={1.5} />,
     items: [
       {
         question: 'How does group pricing work?',
@@ -196,7 +197,9 @@ export default function FAQPage() {
           {FAQ_DATA.map((category, idx) => (
             <div key={idx} className="mb-10">
               <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl">{category.icon}</span>
+                <div className="w-9 h-9 border-2 border-brand-gold/30 rounded-lg flex items-center justify-center bg-brand-gold/5" aria-hidden="true">
+                  {category.icon}
+                </div>
                 <h2 className="text-2xl font-bold">{category.title}</h2>
               </div>
               <FAQAccordion items={category.items} />
