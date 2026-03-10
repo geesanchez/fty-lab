@@ -1,5 +1,3 @@
-'use client';
-
 export default function TermsPage() {
   return (
     <div className="container mx-auto px-4 py-20 max-w-3xl">
@@ -60,7 +58,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-semibold text-black mb-2">Contact</h2>
           <p>
             Questions about these terms? Contact us at{' '}
-            <a href="mailto:ftylab831@gmail.com" className="text-brand-gold hover:underline">ftylab831@gmail.com</a>.
+            <a href="mailto:ftylab831@gmail.com" className="text-brand-gold-accessible hover:underline">ftylab831@gmail.com</a>.
           </p>
         </section>
       </div>

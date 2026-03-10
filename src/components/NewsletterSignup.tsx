@@ -34,7 +34,7 @@ export default function NewsletterSignup({
 
   return (
     <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col space-y-4" aria-label="Newsletter signup">
-      <div className="flex space-x-4">
+      <div className="flex flex-col sm:flex-row gap-4">
         <label htmlFor="newsletter-email" className="sr-only">Email address</label>
         <Input
           id="newsletter-email"

@@ -2,10 +2,11 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import ScrollAnimations from '@/components/ScrollAnimations';
+import dynamic from 'next/dynamic';
+
+const ScrollAnimations = dynamic(() => import('@/components/ScrollAnimations'), { ssr: false });
 import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function HomePage() {
@@ -14,7 +15,6 @@ export default function HomePage() {
   const featuresRef = useRef<HTMLElement>(null);
   const programsRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
-  const ctaRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const v = mobileVideoRef.current;
@@ -42,7 +42,7 @@ export default function HomePage() {
            {/* Mobile: Apple-style Scroll Overlay Effect - Hero Only */}
            <div className="lg:hidden relative">
              {/* Mobile Video Background - Contained to Hero */}
-             <div className="relative h-screen overflow-hidden">
+             <div className="relative h-[100dvh] overflow-hidden">
                {/* Animated gradient mesh */}
                <div className="hero-mesh"></div>
                <video
@@ -51,6 +51,7 @@ export default function HomePage() {
                  loop
                  muted
                  playsInline
+                 preload="metadata"
                  className="absolute inset-0 w-full h-full object-cover scale-110 animate-fade-in"
                  poster="/video-poster.jpg"
                >
@@ -60,8 +61,8 @@ export default function HomePage() {
              </div>
 
              {/* Text Content - Half Overlays Video, Half Below */}
-             <div className="relative -mt-[90vh] z-8">
-               <div className="min-h-screen bg-gradient-to-t from-brand-black via-brand-black/95 via-30% to-transparent px-6 pt-[40vh] pb-12 text-center space-y-8">
+             <div className="relative -mt-[90dvh] z-8">
+               <div className="min-h-[100dvh] bg-gradient-to-t from-brand-black via-brand-black/95 via-30% to-transparent px-6 pt-[40vh] pb-12 text-center space-y-8">
                  <div className="space-y-6">
                    <h1 className="font-display text-5xl md:text-6xl leading-none hero-text text-white hero-reveal hero-reveal-1">
                      <span className="block">TRAIN LIKE A PRO</span>
@@ -181,6 +182,7 @@ export default function HomePage() {
                      loop
                      muted
                      playsInline
+                     preload="metadata"
                      className="absolute inset-0 w-full h-full object-cover scale-[1.3] animate-fade-in"
                      poster="/video-poster.jpg"
                    >
@@ -295,7 +297,7 @@ export default function HomePage() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-xl">1-on-1 Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-500"> /session</span></div>
+                <div className="text-3xl font-bold text-brand-gold">$100<span className="text-lg text-gray-600"> /session</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Private training with maximum reps and fully customized coaching</p>
@@ -309,7 +311,7 @@ export default function HomePage() {
             <Card className="hover-gold-border program-card apple-hover">
               <CardHeader>
                 <CardTitle className="text-xl">2-on-1 Training</CardTitle>
-                <div className="text-3xl font-bold text-brand-gold">$50<span className="text-lg text-gray-500"> /player</span></div>
+                <div className="text-3xl font-bold text-brand-gold">$50<span className="text-lg text-gray-600"> /player</span></div>
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Partner training with high reps and detailed feedback</p>
@@ -326,7 +328,7 @@ export default function HomePage() {
               asChild
               variant="outline"
               size="lg"
-              className="border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black"
+              className="border-brand-gold text-brand-gold-accessible hover:bg-brand-gold hover:text-brand-black"
             >
               <Link href="/programs">
                 View All Programs

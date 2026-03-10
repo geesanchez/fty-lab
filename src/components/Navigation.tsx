@@ -121,6 +121,7 @@ export default function Navigation() {
                 alt="FTY LAB Logo"
                 width={48}
                 height={58}
+                priority
                 className={`transition-all duration-300 ${
                   isScrolled ? 'h-10 w-auto' : 'h-12 w-auto'
                 }`}
@@ -129,7 +130,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className={`hidden md:flex items-center ${isScrolled ? 'space-x-8' : 'space-x-10'}`}>
+          <div className={`hidden lg:flex items-center ${isScrolled ? 'space-x-6 lg:space-x-8' : 'space-x-6 lg:space-x-10'}`}>
             {menuItems.map((item) => (
               <Link
                 key={item.name}
@@ -152,7 +153,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 transition-colors duration-300 text-gray-700 hover:text-brand-black"
+            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors duration-300 text-gray-700 hover:text-brand-black"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -188,7 +189,7 @@ export default function Navigation() {
           <>
             {isMobileMenuOpen && (
               <div
-                className="fixed inset-0 z-[55] bg-black/40 md:hidden"
+                className="fixed inset-0 z-[55] bg-black/40 lg:hidden"
                 aria-hidden="true"
                 onClick={() => setIsMobileMenuOpen(false)}
               />
@@ -196,7 +197,7 @@ export default function Navigation() {
             <div
               id="mobile-menu"
               ref={menuRef}
-              className={`md:hidden fixed top-0 right-0 z-[60] h-full w-[85%] max-w-sm bg-white shadow-xl transition-transform duration-300 ease-out ${
+              className={`lg:hidden fixed top-0 right-0 z-[60] h-[100dvh] w-[85%] max-w-sm bg-white shadow-xl transition-transform duration-300 ease-out ${
                 isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
               }`}
               role="dialog"
@@ -210,7 +211,7 @@ export default function Navigation() {
                     <Image src="/ftylab-logo.png" alt="FTY LAB Logo" width={32} height={38} />
                   </Link>
                   <button
-                    className="p-2 text-gray-700 hover:text-brand-black"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-700 hover:text-brand-black"
                     onClick={() => setIsMobileMenuOpen(false)}
                     aria-label="Close menu"
                   >

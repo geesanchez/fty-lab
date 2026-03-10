@@ -182,7 +182,7 @@ export default function ChatWidget() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold text-black shadow-lg transition-transform hover:scale-105 active:scale-95"
+        className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold text-black shadow-lg transition-transform hover:scale-105 active:scale-95"
         aria-label="Open chat"
       >
         <MessageCircle className="h-6 w-6" />
@@ -254,7 +254,7 @@ export default function ChatWidget() {
             messages[messages.length - 1]?.role !== "assistant" && (
               <div className="flex justify-start">
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-neutral-800 px-4 py-2.5 text-sm text-neutral-400">
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-label="Loading response" />
                 </div>
               </div>
             )}
@@ -272,6 +272,7 @@ export default function ChatWidget() {
                 setInput(e.target.value.slice(0, MAX_INPUT_LENGTH))
               }
               onKeyDown={handleKeyDown}
+              aria-label="Type your message"
               placeholder="Ask about programs, pricing, coaches..."
               rows={1}
               className="min-w-0 flex-1 resize-none rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-base text-white placeholder-neutral-500 outline-none focus:border-brand-gold/50 transition-colors"

@@ -23,7 +23,7 @@ const bebasNeue = Bebas_Neue({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  maximumScale: 5,
   viewportFit: "cover",
 };
 
@@ -118,6 +118,12 @@ export default function RootLayout({
               addressRegion: 'CA',
               postalCode: '95076',
               addressCountry: 'US',
+            },
+            description: 'Elite soccer training facility in Watsonville, CA. Professional coaching for ages 5-18.',
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 36.9241,
+              longitude: -121.7530,
             },
             sameAs: [
               'https://www.instagram.com/fty.lab/',
