@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState } from 'react';
+import { Check } from 'lucide-react';
 
 const FORMSPREE_WAITLIST_ID = 'mdalzdkn';
 
@@ -47,7 +48,9 @@ export default function WaitlistPage() {
             <CardContent>
               {formStatus === 'success' ? (
                 <div className="text-center py-8" role="status" aria-live="polite">
-                  <div className="text-4xl mb-4" aria-hidden="true">✓</div>
+                  <div className="w-16 h-16 bg-green-50 rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
+                    <Check className="w-8 h-8 text-green-600" />
+                  </div>
                   <h3 className="text-xl font-semibold text-green-600 mb-2">You're on the List!</h3>
                   <p className="text-gray-600">We'll reach out as soon as a spot opens up.</p>
                   <Button
