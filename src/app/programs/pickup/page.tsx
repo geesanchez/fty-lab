@@ -1,6 +1,28 @@
+import type { Metadata } from "next";
 import { OFFERINGS } from '@/lib/acuity';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: "4v4 Pickup Soccer | FTY LAB - Drop-in Games in Watsonville, CA",
+  description: "Join 4v4 pickup soccer at FTY LAB for just $10/player. Up to 20 players per session, winner-stays-on format. Indoor facility in Watsonville, CA.",
+  keywords: "pickup soccer, 4v4 soccer, drop-in soccer, adult soccer Watsonville, indoor soccer games",
+  openGraph: {
+    title: "4v4 Pickup Soccer - FTY LAB",
+    description: "Drop-in 4v4 pickup soccer for $10/player. Up to 20 players, winner-stays-on format at our indoor Watsonville facility.",
+    url: "https://theftylab.com/programs/pickup",
+    images: [{ url: "https://theftylab.com/opengraph-image", width: 1200, height: 630, alt: "FTY LAB - Pickup Soccer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "4v4 Pickup Soccer - FTY LAB",
+    description: "Drop-in 4v4 pickup soccer for $10/player. Up to 20 players, winner-stays-on format at our indoor Watsonville facility.",
+    images: ["https://theftylab.com/opengraph-image"],
+  },
+  alternates: {
+    canonical: "https://theftylab.com/programs/pickup",
+  },
+};
 
 export default function PickupPage() {
   const config = OFFERINGS.pickup;

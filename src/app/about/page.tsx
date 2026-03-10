@@ -36,7 +36,7 @@ export default function About() {
         <div className="container mx-auto text-center relative z-10 py-20">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">About FTY LAB</h1>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto hero-text leading-relaxed">
-            More than just training - we're building the next generation of soccer players through elite coaching, proven methods, and a passion for the beautiful game.
+            Founded by local athletes who believe every young player in Watsonville deserves access to the same quality coaching you'd find at a professional academy.
           </p>
         </div>
         
@@ -363,9 +363,9 @@ export default function About() {
       {/* Why Choose FTY LAB */}
       <section ref={whyChooseRef} className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6 scroll-reveal">Why Choose FTY LAB?</h2>
+          <h2 className="text-4xl font-bold mb-6 scroll-reveal">What Sets Us Apart</h2>
           <p className="text-xl text-gray-600 mb-16 max-w-3xl mx-auto scroll-reveal">
-            We're not just another training facility. We're a community of passionate coaches and dedicated players working together to achieve soccer excellence.
+            Most training programs hire coaches. We are the coaches -- active professional players who bring real game experience to every session.
           </p>
 
           <div className="grid md:grid-cols-4 gap-8">
@@ -373,29 +373,29 @@ export default function About() {
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">🏆</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">Proven Results</h3>
-              <p className="text-gray-600">Over 100+ players trained with measurable skill improvement</p>
+              <h3 className="text-xl font-bold mb-2">200+ Players Trained</h3>
+              <p className="text-gray-600">Players who've gone on to make varsity teams, club select squads, and competitive travel teams</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">👨‍🏫</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">Expert Coaching</h3>
-              <p className="text-gray-600">Learn from current and former professional players</p>
+              <h3 className="text-xl font-bold mb-2">Active Pro Coaches</h3>
+              <p className="text-gray-600">300+ combined professional matches, including international caps and USL Championship experience</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">📊</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">Personalized Approach</h3>
-              <p className="text-gray-600">Small groups ensure individual attention and feedback</p>
+              <h3 className="text-xl font-bold mb-2">Small Groups Only</h3>
+              <p className="text-gray-600">Max 12-15 per session so every player gets individual coaching, corrections, and encouragement</p>
             </div>
             <div className="text-center why-choose-card apple-hover">
               <div className="w-16 h-16 bg-brand-gold rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
                 <span className="text-2xl">🌟</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">All Levels Welcome</h3>
-              <p className="text-gray-600">From beginners to competitive players, ages 5-18</p>
+              <h3 className="text-xl font-bold mb-2">Watsonville Roots</h3>
+              <p className="text-gray-600">Built by local athletes for local families. We're invested in this community's kids because we grew up here too.</p>
             </div>
           </div>
 
@@ -406,7 +406,7 @@ export default function About() {
               className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
             >
               <Link href="/contact">
-                Start Your Journey Today
+                Book Your First Session
               </Link>
             </Button>
           </div>

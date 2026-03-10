@@ -11,23 +11,32 @@ export const metadata: Metadata = {
     url: 'https://theftylab.com/links',
     images: [{ url: 'https://theftylab.com/ftylab-logo.png', width: 512, height: 512, alt: 'FTY LAB Logo' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FTY LAB - Links',
+    description: 'Train like a pro, with a pro. Small group & 1-on-1 sessions available in Watsonville, CA.',
+    images: ['https://theftylab.com/opengraph-image'],
+  },
+  alternates: {
+    canonical: 'https://theftylab.com/links',
+  },
 };
 
 const links = [
   {
-    label: 'View Programs & Pricing',
-    href: '/programs',
+    label: 'Book a Training Session',
+    href: '/contact',
     external: false,
     primary: true,
   },
   {
-    label: 'Join the Waitlist',
-    href: '/waitlist',
+    label: 'View Programs & Pricing',
+    href: '/programs',
     external: false,
   },
   {
-    label: 'Sign Up / Contact Us',
-    href: '/contact',
+    label: 'Join the Waitlist (Spots Limited)',
+    href: '/waitlist',
     external: false,
   },
   {

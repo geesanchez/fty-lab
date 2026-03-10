@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact FTY LAB - Book Your Training Session",
     description: "Ready to train? Contact us to book sessions. Located at 121A Hall Rd, Watsonville, CA. Call, email, or visit our facility.",
+    url: "https://theftylab.com/contact",
+    images: [{ url: "https://theftylab.com/opengraph-image", width: 1200, height: 630, alt: "FTY LAB - Elite Soccer Training" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact FTY LAB - Book Your Training Session",
+    description: "Ready to train? Contact us to book sessions. Located at 121A Hall Rd, Watsonville, CA. Call, email, or visit our facility.",
+    images: ["https://theftylab.com/opengraph-image"],
+  },
+  alternates: {
+    canonical: "https://theftylab.com/contact",
   },
 };
 

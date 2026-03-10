@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Soccer Training Programs - FTY LAB",
     description: "1-on-1 training, 2-on-1 sessions, group training, and field rentals. Professional coaching for ages 5-18 in Watsonville, CA.",
+    url: "https://theftylab.com/programs",
+    images: [{ url: "https://theftylab.com/opengraph-image", width: 1200, height: 630, alt: "FTY LAB - Elite Soccer Training" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Soccer Training Programs - FTY LAB",
+    description: "1-on-1 training, 2-on-1 sessions, group training, and field rentals. Professional coaching for ages 5-18 in Watsonville, CA.",
+    images: ["https://theftylab.com/opengraph-image"],
+  },
+  alternates: {
+    canonical: "https://theftylab.com/programs",
   },
 };
 

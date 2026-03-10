@@ -23,7 +23,7 @@ export default function WaitlistPage() {
         <div className="container mx-auto text-center relative z-10 py-20">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-black">Join the Waitlist</h1>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            Sessions are filling up fast. Sign up for the waitlist and we'll reach out as soon as a spot opens up.
+            Our most popular time slots are currently full. Join the waitlist to be the first to know when a spot opens -- families on the waitlist get priority access before we open new sessions to the public.
           </p>
         </div>
 

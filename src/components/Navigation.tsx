@@ -136,8 +136,8 @@ export default function Navigation() {
                 key={item.name}
                 href={item.href}
                 className={`relative text-sm font-medium tracking-wide transition-all duration-300 ${
-                  pathname === item.href 
-                    ? 'text-brand-gold' 
+                  pathname === item.href
+                    ? 'text-brand-gold-accessible'
                     : 'text-gray-700 hover:text-brand-black'
                 }`}
               >
@@ -227,8 +227,8 @@ export default function Navigation() {
                     key={item.name}
                     href={item.href}
                     className={`px-3 py-2 text-base font-medium rounded-lg transition-all duration-300 ${
-                      pathname === item.href 
-                        ? 'text-brand-gold bg-gray-50' 
+                      pathname === item.href
+                        ? 'text-brand-gold-accessible bg-gray-50'
                         : 'text-gray-700 hover:text-brand-black hover:bg-gray-50'
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}

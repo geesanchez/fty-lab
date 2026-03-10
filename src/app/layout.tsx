@@ -36,7 +36,11 @@ export const metadata: Metadata = {
       { url: "/ftylab-logo.png", type: "image/png", sizes: "192x192" },
     ],
     shortcut: "/favicon.ico",
-    apple: { url: "/ftylab-logo.png", sizes: "180x180" },
+    apple: [
+      { url: "/ftylab-logo.png", sizes: "180x180" },
+      { url: "/ftylab-logo.png", sizes: "152x152" },
+      { url: "/ftylab-logo.png", sizes: "120x120" },
+    ],
   },
   manifest: "/site.webmanifest",
   description: "Elite soccer training facility in Watsonville, CA. Train like a pro, with a pro. Professional coaching, small group training for ages 5-18.",

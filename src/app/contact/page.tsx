@@ -36,9 +36,9 @@ export default function Contact() {
         
         {/* Content */}
         <div className="container mx-auto text-center relative z-10 py-20">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">Contact Us</h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 hero-text text-black">Let's Get Your Player Started</h1>
           <p className="text-xl text-gray-700 max-w-3xl mx-auto hero-text leading-relaxed">
-            Ready to start your soccer journey? Get in touch with us today to learn more about our programs.
+            Tell us about your child and their goals. We'll recommend the right program and get them on the schedule. Most inquiries answered within a few hours.
           </p>
         </div>
         
@@ -60,7 +60,7 @@ export default function Contact() {
               <div className="scroll-reveal">
                 <h2 className="text-3xl font-bold mb-4">Send Us a Message</h2>
                 <p className="text-gray-600">
-                  Have questions about our programs? Fill out the form below and we'll get back to you within 24 hours.
+                  Tell us your child's age, experience level, and what you're looking for. We'll recommend the best program and help you book. We respond within a few hours during business days.
                 </p>
               </div>
 
@@ -74,7 +74,11 @@ export default function Contact() {
                 <CardContent className="space-y-6">
                   {formStatus === 'success' ? (
                     <div className="text-center py-8" role="status" aria-live="polite">
-                      <div className="text-4xl mb-4" aria-hidden="true">✓</div>
+                      <div className="w-16 h-16 bg-green-50 rounded-full mx-auto mb-4 flex items-center justify-center" aria-hidden="true">
+                        <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
                       <h3 className="text-xl font-semibold text-green-600 mb-2">Message Sent!</h3>
                       <p className="text-gray-600">We'll get back to you within 24 hours.</p>
                       <Button
@@ -198,11 +202,19 @@ export default function Contact() {
                         disabled={formStatus === 'submitting'}
                         className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                       >
-                        {formStatus === 'submitting' ? 'Sending...' : 'Send Message'}
+                        {formStatus === 'submitting' ? (
+                          <span className="inline-flex items-center gap-2">
+                            <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                            </svg>
+                            Sending...
+                          </span>
+                        ) : 'Send Message'}
                       </Button>
 
                       <p className="text-sm text-gray-500 text-center">
-                        We'll respond within 24 hours during business days
+                        We typically respond within a few hours during business days
                       </p>
                     </form>
                   )}
