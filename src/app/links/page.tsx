@@ -39,7 +39,7 @@ const links = [
 
 export default function LinksPage() {
   return (
-    <div className="min-h-[100dvh] bg-brand-black flex flex-col items-center px-4 py-12">
+    <div className="min-h-[100dvh] bg-brand-black flex flex-col items-center px-4 py-12 pb-[max(3rem,env(safe-area-inset-bottom))]">
       {/* Profile */}
       <div className="flex flex-col items-center mb-8">
         <Image

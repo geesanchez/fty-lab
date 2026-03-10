@@ -287,7 +287,7 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="FTY LAB on Instagram (opens in new window)"
-                        className="font-semibold text-brand-gold hover:underline inline-flex items-center gap-1"
+                        className="font-semibold text-brand-gold-accessible hover:underline inline-flex items-center gap-1"
                       >
                         @fty.lab
                         <span aria-hidden="true" className="text-xs">↗</span>
@@ -347,7 +347,7 @@ export default function Contact() {
                       href="https://www.google.com/maps/dir/?api=1&destination=121A+Hall+Rd,+Watsonville,+CA+95076"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-brand-gold hover:underline text-sm font-medium mt-2"
+                      className="inline-flex items-center gap-1 text-brand-gold-accessible hover:underline text-sm font-medium mt-2"
                     >
                       Get Directions on Google Maps
                       <span aria-hidden="true" className="text-xs">↗</span>

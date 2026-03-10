@@ -1,11 +1,12 @@
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useRef } from 'react';
-import ScrollAnimations from '@/components/ScrollAnimations';
+import dynamic from 'next/dynamic';
+
+const ScrollAnimations = dynamic(() => import('@/components/ScrollAnimations'), { ssr: false });
 import NewsletterSignup from '@/components/NewsletterSignup';
 
 export default function About() {
@@ -243,7 +244,7 @@ export default function About() {
             <div className="space-y-6 philosophy-card apple-hover">
               <Card className="hover-gold-border" style={{borderColor: 'hsl(var(--brand-gold))'}}>
                 <CardHeader>
-                  <CardTitle className="text-brand-gold">Our Methodology</CardTitle>
+                  <CardTitle className="text-brand-gold-accessible">Our Methodology</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-start space-x-3">

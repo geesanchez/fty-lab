@@ -33,6 +33,7 @@ const config: Config = {
         'brand': {
           black: 'hsl(0, 0%, 0%)',
           gold: '#B8860B', // Dark goldenrod from logo
+          'gold-accessible': '#7a5a0a', // WCAG AA compliant gold for text on white (5.47:1)
           white: 'hsl(0, 0%, 100%)',
           gray: 'hsl(0, 0%, 20%)',
         },

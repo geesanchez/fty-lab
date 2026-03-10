@@ -83,7 +83,7 @@ export default function WaitlistPage() {
                   {/* Player Information */}
                   <div className="space-y-4">
                     <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Player Information</h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="playerFirstName">First Name *</Label>
                         <Input

@@ -1,5 +1,3 @@
-'use client';
-
 import { OFFERINGS } from '@/lib/acuity';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -23,7 +21,7 @@ export default function RentalsPage() {
               <span className="font-medium">Multi-Session Package</span>
               <span className="block text-sm text-gray-500">3+ hours</span>
             </div>
-            <span className="font-semibold text-brand-gold">$150/hour</span>
+            <span className="font-semibold text-brand-gold-accessible">$150/hour</span>
           </li>
         </ul>
         <p className="text-sm text-gray-500 mt-4 pt-4 border-t">

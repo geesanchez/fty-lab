@@ -1,5 +1,3 @@
-'use client';
-
 import { OFFERINGS } from '@/lib/acuity';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';

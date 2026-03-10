@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-brand-black text-white py-12">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
@@ -39,19 +39,19 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Quick Links</h3>
             <div className="space-y-2">
-              <Link href="/" className="block text-gray-300 hover:text-brand-gold transition-colors">
+              <Link href="/" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 Home
               </Link>
-              <Link href="/about" className="block text-gray-300 hover:text-brand-gold transition-colors">
+              <Link href="/about" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 About
               </Link>
-              <Link href="/programs" className="block text-gray-300 hover:text-brand-gold transition-colors">
+              <Link href="/programs" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 Programs
               </Link>
-              <Link href="/faq" className="block text-gray-300 hover:text-brand-gold transition-colors">
+              <Link href="/faq" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 FAQ
               </Link>
-              <Link href="/contact" className="block text-gray-300 hover:text-brand-gold transition-colors">
+              <Link href="/contact" className="block py-1 text-gray-300 hover:text-brand-gold focus-visible:text-brand-gold focus-visible:outline-none transition-colors">
                 Contact
               </Link>
             </div>
@@ -83,7 +83,7 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-gray-400">
-            © 2025 FTY LAB. All rights reserved.
+            © 2026 FTY LAB. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/privacy" className="text-sm text-gray-400 hover:text-brand-gold transition-colors">
