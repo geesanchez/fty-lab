@@ -30,6 +30,11 @@ const links = [
     primary: true,
   },
   {
+    label: 'Reyes Del Barrio Tournament',
+    href: 'https://reyesdelbarrio.theftylab.com/',
+    external: true,
+  },
+  {
     label: 'View Programs & Pricing',
     href: '/programs',
     external: false,
