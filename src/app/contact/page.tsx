@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useRef, useState } from 'react';
+import { Turnstile } from 'react-turnstile';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import { MapPin, Phone, Mail, Smartphone } from 'lucide-react';
 import NewsletterSignup from '@/components/NewsletterSignup';
@@ -18,6 +19,7 @@ export default function Contact() {
   const mapRef = useRef<HTMLElement>(null);
   const faqRef = useRef<HTMLElement>(null);
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   return (
     <div className="min-h-screen bg-white">
@@ -104,9 +106,11 @@ export default function Contact() {
                         e.preventDefault();
                         setFormStatus('submitting');
                         try {
+                          const formData = new FormData(e.currentTarget);
+                          formData.append('cf-turnstile-response', turnstileToken || '');
                           const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
                             method: 'POST',
-                            body: new FormData(e.currentTarget),
+                            body: formData,
                             headers: { 'Accept': 'application/json' }
                           });
                           if (response.ok) {
@@ -198,9 +202,17 @@ export default function Contact() {
                         </p>
                       )}
 
+                      {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+                        <Turnstile
+                          sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                          onVerify={(token: string) => setTurnstileToken(token)}
+                          onExpire={() => setTurnstileToken(null)}
+                        />
+                      )}
+
                       <Button
                         type="submit"
-                        disabled={formStatus === 'submitting'}
+                        disabled={formStatus === 'submitting' || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken)}
                         className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                       >
                         {formStatus === 'submitting' ? (

@@ -1,5 +1,24 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest } from "next/server";
+import { z } from "zod";
+
+// ---------------------------------------------------------------------------
+// Zod schema for incoming chat request body
+// ---------------------------------------------------------------------------
+const MessageSchema = z.object({
+  role: z.enum(["user", "assistant"]),
+  content: z
+    .string()
+    .max(1000)
+    .transform((val) => val.slice(0, 500)),
+});
+
+const ChatRequestSchema = z.object({
+  messages: z
+    .array(MessageSchema)
+    .min(1)
+    .transform((msgs) => msgs.slice(-40)),
+});
 
 // ---------------------------------------------------------------------------
 // Rate limiting (in-memory, resets on deploy / restart)
@@ -171,41 +190,20 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // --- Parse body ---
+  // --- Parse & validate body ---
   let messages: { role: "user" | "assistant"; content: string }[];
   try {
     const body = await req.json();
-    messages = body.messages;
+    const result = ChatRequestSchema.safeParse(body);
 
-    if (!Array.isArray(messages) || messages.length === 0) {
+    if (!result.success) {
       return new Response(
-        JSON.stringify({ error: "Messages array is required." }),
+        JSON.stringify({ error: "Invalid request body." }),
         { status: 400, headers: { "Content-Type": "application/json" } },
       );
     }
 
-    // Limit conversation length
-    if (messages.length > 40) {
-      messages = messages.slice(-40);
-    }
-
-    // Validate & trim each message
-    for (const msg of messages) {
-      if (
-        !msg.role ||
-        !msg.content ||
-        !["user", "assistant"].includes(msg.role)
-      ) {
-        return new Response(
-          JSON.stringify({ error: "Invalid message format." }),
-          { status: 400, headers: { "Content-Type": "application/json" } },
-        );
-      }
-      // Truncate overly long user messages
-      if (msg.content.length > 500) {
-        msg.content = msg.content.slice(0, 500);
-      }
-    }
+    messages = result.data.messages;
   } catch {
     return new Response(
       JSON.stringify({ error: "Invalid request body." }),

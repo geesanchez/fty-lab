@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function RentalsPage() {
   const config = OFFERINGS.rentals;
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="min-h-screen bg-white container mx-auto px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
       <p className="text-gray-600 mb-6">Reserve our professional indoor facility for team training, events, or private sessions.</p>
 
