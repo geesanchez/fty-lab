@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: "1-on-1 Soccer Training | FTY LAB - Private Sessions in Watsonville, CA",
-  description: "Private 1-on-1 soccer training at FTY LAB. $100/session or save with packs: 4-pack $360, 8-pack $680, 12-pack $900. Personalized coaching for ages 5-18 in Watsonville, CA.",
+  description: "Private 1-on-1 soccer training at FTY LAB. $100/session or save with packs: 4-pack $360, 8-pack $680. Personalized coaching for ages 5-18 in Watsonville, CA.",
   keywords: "1-on-1 soccer training, private soccer coaching, personal soccer trainer, Watsonville soccer, youth soccer training",
   openGraph: {
     title: "1-on-1 Private Soccer Training - FTY LAB",
@@ -37,26 +37,14 @@ export default function OneOnOnePage() {
 
       <h2 className="text-xl font-semibold mb-4">Choose Your Training Plan</h2>
       <div className="grid sm:grid-cols-2 gap-4 mb-8 max-w-2xl">
-        {/* 12-Pack - Best Value */}
+        {/* 8-Pack - Best Value */}
         <div className="relative bg-brand-gold/5 border-2 border-brand-gold rounded-lg p-6">
           <Badge className="absolute -top-3 left-4 bg-brand-gold text-brand-black border-brand-gold">Best Value</Badge>
-          <div className="text-sm font-semibold text-gray-500 mb-1">12-Pack</div>
-          <div className="text-3xl font-bold text-brand-gold">$75<span className="text-base text-gray-500">/session</span></div>
-          <div className="text-sm text-gray-600 mt-1">$900 total</div>
-          <div className="mt-2 text-sm font-semibold text-green-700">Save $300 vs. single sessions</div>
-          <Button asChild className="w-full mt-4 bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-            <Link href="/contact">Get Started</Link>
-          </Button>
-        </div>
-
-        {/* 8-Pack - Most Popular */}
-        <div className="relative bg-gray-50 border-2 border-gray-200 rounded-lg p-6">
-          <Badge className="absolute -top-3 left-4 bg-gray-800 text-white border-gray-800">Most Popular</Badge>
           <div className="text-sm font-semibold text-gray-500 mb-1">8-Pack</div>
-          <div className="text-3xl font-bold">$85<span className="text-base text-gray-500">/session</span></div>
+          <div className="text-3xl font-bold text-brand-gold">$85<span className="text-base text-gray-500">/session</span></div>
           <div className="text-sm text-gray-600 mt-1">$680 total</div>
           <div className="mt-2 text-sm font-semibold text-green-700">Save $120 vs. single sessions</div>
-          <Button asChild variant="outline" className="w-full mt-4 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white font-semibold">
+          <Button asChild className="w-full mt-4 bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
             <Link href="/contact">Get Started</Link>
           </Button>
         </div>

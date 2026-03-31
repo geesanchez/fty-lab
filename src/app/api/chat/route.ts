@@ -88,7 +88,6 @@ PROGRAMS & PRICING
 - $100/session (60 min)
 - 4-Pack: $360 ($90/session)
 - 8-Pack: $680 ($85/session)
-- 12-Pack: $900 ($75/session)
 - Fully customized training tailored to the individual. Maximum reps and personalized coaching.
 
 2-on-1 Training:
@@ -96,9 +95,6 @@ PROGRAMS & PRICING
 - 8-Pack: $400 ($50/session)
 - 12-Pack: $540 ($45/session)
 - Focused partner training with high reps and detailed feedback.
-
-3-on-1 Training:
-- Contact us for pricing — available on request.
 
 Group Sessions:
 - 3–6 players: $40/player (60 min)
@@ -112,7 +108,7 @@ Group Sessions:
 - Winner-stays-on format, limited to 20 players per session.
 
 Field Rentals:
-- $200/hour (or $150/hour for 3+ hours)
+- $250/hour
 - Reserve the full facility for team training, events, birthday parties, or private sessions.
 - All equipment included.
 

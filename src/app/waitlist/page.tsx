@@ -170,7 +170,6 @@ export default function WaitlistPage() {
                       <option value="" disabled>Select a program</option>
                       <option value="1-on-1 Training">1-on-1 Training</option>
                       <option value="2-on-1 Training">2-on-1 Training</option>
-                      <option value="3-on-1 Training">3-on-1 Training</option>
                       <option value="Group Training">Group Training</option>
                       <option value="Pick-up Games">Pick-up Games</option>
                       <option value="Field Rental">Field Rental</option>

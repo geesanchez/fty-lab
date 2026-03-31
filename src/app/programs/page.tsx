@@ -62,7 +62,7 @@ export default function Programs() {
                 </div>
                 <CardHeader>
                   <CardTitle className="text-2xl">1-on-1 Training</CardTitle>
-                  <div className="text-lg text-gray-600">From <span className="text-4xl font-bold text-brand-gold">$75</span>/session with packs</div>
+                  <div className="text-lg text-gray-600">From <span className="text-4xl font-bold text-brand-gold">$85</span>/session with packs</div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
@@ -70,13 +70,8 @@ export default function Programs() {
                   </div>
                   <div className="bg-gray-50 rounded-lg p-4 space-y-2">
                     <div className="flex justify-between items-center">
-                      <span className="font-semibold text-sm">12-Pack</span>
-                      <span className="text-sm"><span className="font-bold text-brand-gold-accessible">$75/session</span> <span className="text-gray-400 line-through">$100</span></span>
-                    </div>
-                    <div className="text-xs text-green-700 font-semibold text-right">Save $300</div>
-                    <div className="flex justify-between items-center">
                       <span className="font-semibold text-sm">8-Pack</span>
-                      <span className="text-sm"><span className="font-bold">$85/session</span> <span className="text-gray-400 line-through">$100</span></span>
+                      <span className="text-sm"><span className="font-bold text-brand-gold-accessible">$85/session</span> <span className="text-gray-400 line-through">$100</span></span>
                     </div>
                     <div className="text-xs text-green-700 font-semibold text-right">Save $120</div>
                     <div className="flex justify-between items-center">
@@ -183,14 +178,10 @@ export default function Programs() {
               <Card className="hover-gold-border program-card apple-hover">
                 <CardHeader>
                   <CardTitle className="text-2xl">Field Rentals</CardTitle>
-                  <div className="text-lg text-gray-600">From <span className="text-4xl font-bold text-brand-gold">$150</span>/hour</div>
+                  <div className="text-4xl font-bold text-brand-gold">$250<span className="text-lg text-gray-500">/hour</span></div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-gray-600">Reserve the facility for team training, events, or private sessions. All equipment included.</p>
-                  <div className="bg-gray-50 rounded-lg p-3 space-y-1 text-sm">
-                    <div className="flex justify-between"><span className="font-semibold">3+ hours</span><span className="font-bold text-brand-gold-accessible">$150/hr</span></div>
-                    <div className="flex justify-between"><span>Single hour</span><span>$200/hr</span></div>
-                  </div>
                   <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                     <Link href="/contact">Reserve the Field</Link>
                   </Button>
