@@ -311,11 +311,11 @@ export default function HomePage() {
               </div>
               <CardHeader>
                 <CardTitle className="text-xl">1-on-1 Training</CardTitle>
-                <div className="text-lg text-gray-600">From <span className="text-3xl font-bold text-brand-gold">$75</span>/session</div>
+                <div className="text-lg text-gray-600">From <span className="text-3xl font-bold text-brand-gold">$85</span>/session</div>
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Your child gets 100% of the coach's attention. Fully customized to their strengths and growth areas.</p>
-                <p className="text-sm font-semibold text-green-700">Save up to $300 with training packs</p>
+                <p className="text-sm font-semibold text-green-700">Save up to $120 with training packs</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                   <Link href="/programs/one-on-one">View Plans</Link>
                 </Button>
@@ -329,7 +329,7 @@ export default function HomePage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-gray-600">Train with a friend or sibling. Competitive drills, partner work, and detailed coaching at half the cost of private sessions.</p>
-                <p className="text-sm font-semibold text-green-700">Save with 12-Pack at $45/player</p>
+                <p className="text-sm font-semibold text-green-700">Save with packs — 12-Pack at $45/player</p>
                 <Button asChild className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
                   <Link href="/programs/two-on-one">View Plans</Link>
                 </Button>

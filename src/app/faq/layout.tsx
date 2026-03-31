@@ -31,7 +31,7 @@ const faqJsonLd = {
       name: "How much does training cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "1-on-1: $100/session or packs from $75/session (4-pack $360, 8-pack $680, 12-pack $900). 2-on-1: $50/player or 8-pack $400, 12-pack $540. Groups: $25-40/player depending on size. Field rentals: $200/hour single, $150/hour for 3+ hours.",
+        text: "1-on-1: $100/session or packs from $85/session (4-pack $360, 8-pack $680). 2-on-1: $50/player or 8-pack $400, 12-pack $540. Groups: $25-40/player depending on size. Field rentals: $250/hour.",
       },
     },
     {
@@ -151,7 +151,7 @@ const faqJsonLd = {
       name: "Can I book training for my team?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes! We offer team training sessions and field rentals ($200/hour, or $150/hour for 3+ hours). All equipment included. Contact us to discuss your team's needs.",
+        text: "Yes! We offer team training sessions and field rentals ($250/hour). All equipment included. Contact us to discuss your team's needs.",
       },
     },
     {
