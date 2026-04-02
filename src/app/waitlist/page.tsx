@@ -13,6 +13,7 @@ const FORMSPREE_WAITLIST_ID = process.env.NEXT_PUBLIC_FORMSPREE_WAITLIST_ID || '
 export default function WaitlistPage() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileError, setTurnstileError] = useState(false);
 
   return (
     <div className="min-h-screen bg-white">
@@ -182,17 +183,19 @@ export default function WaitlistPage() {
                     </p>
                   )}
 
-                  {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && (
+                  {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileError && (
                     <Turnstile
                       sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
                       onVerify={(token: string) => setTurnstileToken(token)}
                       onExpire={() => setTurnstileToken(null)}
+                      onError={() => setTurnstileError(true)}
+                      onTimeout={() => setTurnstileError(true)}
                     />
                   )}
 
                   <Button
                     type="submit"
-                    disabled={formStatus === 'submitting' || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken)}
+                    disabled={formStatus === 'submitting' || (!!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken && !turnstileError)}
                     className="w-full bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold"
                   >
                     {formStatus === 'submitting' ? 'Submitting...' : 'Join Waitlist'}
