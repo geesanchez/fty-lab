@@ -7,11 +7,11 @@ const ContentSecurityPolicy = `
   img-src 'self' data: blob: *.google-analytics.com *.googletagmanager.com *.tidio.co *.tidiochat.com;
   font-src 'self' fonts.gstatic.com *.tidio.co *.tidiochat.com;
   frame-src 'self' acuityscheduling.com *.acuityscheduling.com google.com *.google.com challenges.cloudflare.com;
-  connect-src 'self' *.google-analytics.com *.analytics.google.com *.googletagmanager.com api.anthropic.com *.tidio.co *.tidiochat.com vitals.vercel-insights.com va.vercel-scripts.com *.formspree.io *.substackapi.com;
+  connect-src 'self' *.google-analytics.com *.analytics.google.com *.googletagmanager.com api.anthropic.com *.tidio.co *.tidiochat.com vitals.vercel-insights.com va.vercel-scripts.com formspree.io *.formspree.io *.substackapi.com;
   media-src 'self' blob:;
   object-src 'none';
   base-uri 'self';
-  form-action 'self' *.formspree.io;
+  form-action 'self' formspree.io *.formspree.io;
   frame-ancestors 'none';
 `;
 
