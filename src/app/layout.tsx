@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import ChatWidget from '@/components/ChatWidget';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -196,6 +197,7 @@ export default function RootLayout({
         </main>
         <Footer />
         {process.env.NEXT_PUBLIC_CHAT_ENABLED === "true" && <ChatWidget />}
+        <Analytics />
       </body>
     </html>
   );
