@@ -28,55 +28,57 @@ export const metadata: Metadata = {
 export default function OneOnOnePage() {
   const config = OFFERINGS.oneOnOne;
   return (
-    <div className="min-h-screen bg-white container mx-auto px-4 py-12">
-      <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
-      <p className="text-gray-600 mb-2">{config.description}</p>
-      <p className="text-lg text-gray-700 mb-8">
-        The fastest way to improve. Your child gets 100% of a professional coach's attention for a full hour -- customized drills, instant feedback, and a development plan built around their specific needs.
-      </p>
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-4 py-12">
+        <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
+        <p className="text-gray-600 mb-2">{config.description}</p>
+        <p className="text-lg text-gray-700 mb-8">
+          The fastest way to improve. Your child gets 100% of a professional coach's attention for a full hour -- customized drills, instant feedback, and a development plan built around their specific needs.
+        </p>
 
-      <h2 className="text-xl font-semibold mb-4">Choose Your Training Plan</h2>
-      <div className="grid sm:grid-cols-2 gap-4 mb-8 max-w-2xl">
-        {/* 8-Pack - Best Value */}
-        <div className="relative bg-brand-gold/5 border-2 border-brand-gold rounded-lg p-6">
-          <Badge className="absolute -top-3 left-4 bg-brand-gold text-brand-black border-brand-gold">Best Value</Badge>
-          <div className="text-sm font-semibold text-gray-500 mb-1">8-Pack</div>
-          <div className="text-3xl font-bold text-brand-gold">$85<span className="text-base text-gray-500">/session</span></div>
-          <div className="text-sm text-gray-600 mt-1">$680 total</div>
-          <div className="mt-2 text-sm font-semibold text-green-700">Save $120 vs. single sessions</div>
-          <Button asChild className="w-full mt-4 bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-            <Link href="/contact">Get Started</Link>
-          </Button>
+        <h2 className="text-xl font-semibold mb-4">Choose Your Training Plan</h2>
+        <div className="grid sm:grid-cols-2 gap-4 mb-8 max-w-2xl">
+          {/* 8-Pack - Best Value */}
+          <div className="relative bg-brand-gold/5 border-2 border-brand-gold rounded-lg p-6">
+            <Badge className="absolute -top-3 left-4 bg-brand-gold text-brand-black border-brand-gold">Best Value</Badge>
+            <div className="text-sm font-semibold text-gray-500 mb-1">8-Pack</div>
+            <div className="text-3xl font-bold text-brand-gold">$85<span className="text-base text-gray-500">/session</span></div>
+            <div className="text-sm text-gray-600 mt-1">$680 total</div>
+            <div className="mt-2 text-sm font-semibold text-green-700">Save $120 vs. single sessions</div>
+            <Button asChild className="w-full mt-4 bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+              <Link href="/contact">Get Started</Link>
+            </Button>
+          </div>
+
+          {/* 4-Pack */}
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+            <div className="text-sm font-semibold text-gray-500 mb-1">4-Pack</div>
+            <div className="text-3xl font-bold">$90<span className="text-base text-gray-500">/session</span></div>
+            <div className="text-sm text-gray-600 mt-1">$360 total</div>
+            <div className="mt-2 text-sm font-semibold text-green-700">Save $40 vs. single sessions</div>
+            <Button asChild variant="outline" className="w-full mt-4 font-semibold">
+              <Link href="/contact">Get Started</Link>
+            </Button>
+          </div>
+
+          {/* Single Session */}
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+            <div className="text-sm font-semibold text-gray-500 mb-1">Single Session</div>
+            <div className="text-3xl font-bold">$100<span className="text-base text-gray-500">/session</span></div>
+            <div className="text-sm text-gray-600 mt-1">No commitment</div>
+            <Button asChild variant="outline" className="w-full mt-4 font-semibold">
+              <Link href="/contact">Get Started</Link>
+            </Button>
+          </div>
         </div>
 
-        {/* 4-Pack */}
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-          <div className="text-sm font-semibold text-gray-500 mb-1">4-Pack</div>
-          <div className="text-3xl font-bold">$90<span className="text-base text-gray-500">/session</span></div>
-          <div className="text-sm text-gray-600 mt-1">$360 total</div>
-          <div className="mt-2 text-sm font-semibold text-green-700">Save $40 vs. single sessions</div>
-          <Button asChild variant="outline" className="w-full mt-4 font-semibold">
-            <Link href="/contact">Get Started</Link>
-          </Button>
-        </div>
-
-        {/* Single Session */}
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-          <div className="text-sm font-semibold text-gray-500 mb-1">Single Session</div>
-          <div className="text-3xl font-bold">$100<span className="text-base text-gray-500">/session</span></div>
-          <div className="text-sm text-gray-600 mt-1">No commitment</div>
-          <Button asChild variant="outline" className="w-full mt-4 font-semibold">
-            <Link href="/contact">Get Started</Link>
-          </Button>
-        </div>
+        <p className="text-sm text-gray-500 max-w-2xl mb-6">
+          All sessions are 60 minutes with a professional coach. Pack sessions can be scheduled at your convenience.
+        </p>
+        <p className="text-sm text-brand-gold font-medium max-w-2xl">
+          Our most popular program -- evening and weekend slots fill quickly. <Link href="/waitlist" className="underline hover:no-underline">Join our waitlist</Link> if your preferred time isn't available.
+        </p>
       </div>
-
-      <p className="text-sm text-gray-500 max-w-2xl mb-6">
-        All sessions are 60 minutes with a professional coach. Pack sessions can be scheduled at your convenience.
-      </p>
-      <p className="text-sm text-brand-gold font-medium max-w-2xl">
-        Our most popular program -- evening and weekend slots fill quickly. <Link href="/waitlist" className="underline hover:no-underline">Join our waitlist</Link> if your preferred time isn't available.
-      </p>
     </div>
   );
 }

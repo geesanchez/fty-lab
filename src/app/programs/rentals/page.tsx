@@ -27,26 +27,28 @@ export const metadata: Metadata = {
 export default function RentalsPage() {
   const config = OFFERINGS.rentals;
   return (
-    <div className="min-h-screen bg-white container mx-auto px-4 py-12">
-      <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
-      <p className="text-gray-600 mb-6">Reserve our professional indoor facility for team training, events, or private sessions.</p>
+    <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-4 py-12">
+        <h1 className="text-3xl md:text-4xl font-bold mb-2">{config.title}</h1>
+        <p className="text-gray-600 mb-6">Reserve our professional indoor facility for team training, events, or private sessions.</p>
 
-      <h2 className="text-xl font-semibold mb-4">Pricing</h2>
-      <div className="max-w-xs mb-8">
-        <div className="bg-gray-50 border-2 border-brand-gold rounded-lg p-6 text-center">
-          <div className="text-sm font-semibold text-gray-500 mb-1">1 Hour Field Rental</div>
-          <div className="text-3xl font-bold text-brand-gold">$250<span className="text-base text-gray-500">/hour</span></div>
+        <h2 className="text-xl font-semibold mb-4">Pricing</h2>
+        <div className="max-w-xs mb-8">
+          <div className="bg-gray-50 border-2 border-brand-gold rounded-lg p-6 text-center">
+            <div className="text-sm font-semibold text-gray-500 mb-1">1 Hour Field Rental</div>
+            <div className="text-3xl font-bold text-brand-gold">$250<span className="text-base text-gray-500">/hour</span></div>
+          </div>
         </div>
-      </div>
-      <p className="text-sm text-gray-500 mb-8 max-w-lg">
-        All equipment available for use. Contact us to discuss your needs and get a custom quote.
-      </p>
+        <p className="text-sm text-gray-500 mb-8 max-w-lg">
+          All equipment available for use. Contact us to discuss your needs and get a custom quote.
+        </p>
 
-      <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
-        <Link href="/contact">
-          Contact Us to Reserve
-        </Link>
-      </Button>
+        <Button asChild className="bg-brand-gold hover:bg-brand-gold/90 text-brand-black font-semibold">
+          <Link href="/contact">
+            Contact Us to Reserve
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }
