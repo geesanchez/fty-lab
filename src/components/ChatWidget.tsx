@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 
 interface Message {
@@ -12,6 +12,43 @@ const WELCOME_MESSAGE =
   "Hey! I'm the FTY LAB assistant. Ask me anything about our programs, pricing, coaches, or booking.";
 const MAX_MESSAGES = 20;
 const MAX_INPUT_LENGTH = 500;
+
+// The assistant writes **bold**, [links](https://...) and plain web addresses.
+// Show those three properly. Everything else stays plain text.
+const REPLY_PATTERN =
+  /\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)<>]*[^\s)<>.,;:!?'"*])/g;
+
+function formatReply(text: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  let end = 0;
+
+  for (const match of text.matchAll(REPLY_PATTERN)) {
+    const [whole, bold, label, labelUrl, bareUrl] = match;
+    const start = match.index ?? 0;
+    if (start > end) parts.push(text.slice(end, start));
+
+    if (bold) {
+      parts.push(<strong key={start}>{formatReply(bold)}</strong>);
+    } else {
+      const url = labelUrl ?? bareUrl;
+      parts.push(
+        <a
+          key={start}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-brand-gold underline underline-offset-2"
+        >
+          {label ? label.replaceAll("**", "") : url}
+        </a>,
+      );
+    }
+    end = start + whole.length;
+  }
+
+  if (end < text.length) parts.push(text.slice(end));
+  return parts;
+}
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -243,7 +280,7 @@ export default function ChatWidget() {
                     : "rounded-tl-sm bg-neutral-800 text-neutral-100"
                 }`}
               >
-                {msg.content}
+                {msg.role === "assistant" ? formatReply(msg.content) : msg.content}
               </div>
             </div>
           ))}
