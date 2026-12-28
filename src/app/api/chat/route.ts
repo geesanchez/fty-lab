@@ -48,6 +48,9 @@ function isRateLimited(ip: string): boolean {
   return entry.count > RATE_LIMIT;
 }
 
+const UNAVAILABLE_MESSAGE =
+  "Sorry, I can't answer right now. Please call or text (831) 359-1586 or email ftylab831@gmail.com.";
+
 // ---------------------------------------------------------------------------
 // System prompt — all FTY LAB knowledge lives here
 // ---------------------------------------------------------------------------
@@ -212,8 +215,10 @@ export async function POST(req: NextRequest) {
     const client = new Anthropic({ apiKey });
 
     const stream = await client.messages.stream({
-      model: "claude-sonnet-4-5-20250929",
-      max_tokens: 500,
+      model: "claude-sonnet-5-6",
+      // Newer Sonnet models think before they answer, and that counts toward
+      // max_tokens. 500 left too little room for the visible reply.
+      max_tokens: 1524,
       system: SYSTEM_PROMPT,
       messages,
     });
@@ -221,21 +226,28 @@ export async function POST(req: NextRequest) {
     // Convert the Anthropic SDK stream into a ReadableStream of text chunks
     const readable = new ReadableStream({
       async start(controller) {
+        const encoder = new TextEncoder();
+        let sentText = false;
         try {
           for await (const event of stream) {
             if (
               event.type === "content_block_delta" &&
               event.delta.type === "text_delta"
             ) {
-              controller.enqueue(
-                new TextEncoder().encode(event.delta.text),
-              );
+              controller.enqueue(encoder.encode(event.delta.text));
+              sentText = true;
             }
           }
-          controller.close();
-        } catch {
-          controller.close();
+        } catch (error) {
+          console.error(
+            "[chat] Reply failed",
+            error instanceof Error ? error.name : "unknown error",
+          );
         }
+        // The response has already started, so an API error can't change the
+        // status code. Send a message instead of leaving an empty bubble.
+        if (!sentText) controller.enqueue(encoder.encode(UNAVAILABLE_MESSAGE));
+        controller.close();
       },
     });
 
