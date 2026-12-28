@@ -6,12 +6,6 @@ Website and chat assistant for FTY LAB, an indoor soccer training facility in Wa
 
 <img src="docs/images/chat.png" width="320" alt="The FTY LAB chat assistant greeting a visitor, with a question about a 4-pack typed in the box.">
 
-<!--
-Replace this once the assistant is answering again:
-open the chat, ask "How much is a 4-pack of 1-on-1 sessions?", and capture the panel with the answer.
-Crop to the chat panel so no players are in the shot. Save over docs/images/chat.png.
--->
-
 ## What it does
 
 Parents can read about programs and prices, book a session, join the waitlist, or ask the chat assistant. The assistant works from the facility's own facts (programs, prices, coaches, hours and policies), which are written into its instructions. When it isn't sure, it's told to give the facility's phone number and email.
