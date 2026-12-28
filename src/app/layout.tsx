@@ -34,15 +34,11 @@ export const metadata: Metadata = {
   title: "FTY LAB - Elite Soccer Training in Watsonville, CA",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/ftylab-logo.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
     shortcut: "/favicon.ico",
-    apple: [
-      { url: "/ftylab-logo.png", sizes: "180x180" },
-      { url: "/ftylab-logo.png", sizes: "152x152" },
-      { url: "/ftylab-logo.png", sizes: "120x120" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
   description: "Elite soccer training facility in Watsonville, CA. Train like a pro, with a pro. Professional coaching, small group training for ages 5-18.",

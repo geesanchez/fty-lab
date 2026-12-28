@@ -82,7 +82,7 @@ export default async function Image() {
               fontSize: 18,
               fontWeight: 600,
               marginBottom: 24,
-              width: 'fit-content',
+              alignSelf: 'flex-start',
             }}
           >
             <span style={{ fontSize: 20 }}>⚽</span>
